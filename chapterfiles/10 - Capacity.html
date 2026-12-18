@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>Lesson 10: Capacity (क्षमता) — Grade 4 Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts */
+      --font-headline: 'Archivo', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Work Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Space Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --ink-border-thin: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #0f7648;
+      --positive-bg: #dff5ea;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error-bg: #fde8e8;
+      --focus: var(--primary);
+      --water-fill: #0078bf;
+      --water-foam: #64b5e8;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.03;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 18ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .kicker, .stamp {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stamp {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      line-height: 1.2;
+    }
+
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline);
+    }
+
+    .stamp-positive {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .stamp-tertiary {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 600;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .deva-inline {
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 700;
+    }
+
+    /* Riso Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-blue {
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block-yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block-sm {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-blue {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .input-control, .select-control {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .input-control:focus, .select-control:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--offset-sm);
+    }
+
+    .input-control.input-error {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .input-control.input-success {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    /* Header & Jump Nav */
+    .hero-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--ink-border);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hero-lead {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-2px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .metric-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .metric-figure {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-note {
+      font-size: 0.92rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Narrative Section Layout */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--ink-border);
+    }
+
+    .narrative-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Section 1: Unit Scale Explorer */
+    .scale-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .vessel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .vessel-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 112px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .vessel-card:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .vessel-card.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--offset-pink);
+    }
+
+    .vessel-size {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vessel-card.is-selected .vessel-size {
+      color: var(--on-surface);
+    }
+
+    .vessel-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .vessel-unit-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+
+    .scale-detail-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .overprint-chart {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    .overprint-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 74px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .overprint-track {
+      height: 18px;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .overprint-fill {
+      height: 100%;
+      background: var(--data-1);
+      mix-blend-mode: multiply;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .overprint-fill.series-2 {
+      background: var(--data-2);
+    }
+
+    /* Section 2: Conversion Bridge */
+    .conversion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .rule-cards {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .rule-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .rule-card.alt {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .formula-strip {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .converter-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .conversion-steps {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: var(--primary-container);
+    }
+
+    /* Section 3: Vertical Addition & Subtraction with Regrouping */
+    .regroup-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .column-board {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .vertical-math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vertical-math-table th {
+      text-align: right;
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .vertical-math-table td {
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1.35rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .vertical-math-table tr.op-sign-cell {
+      width: 48px;
+      text-align: center;
+    }
+
+    .vertical-math-table tr.regroup-row td {
+      font-size: 0.9rem;
+      color: var(--tertiary);
+      background: var(--surface-container-high);
+      border-bottom: 1px dashed var(--outline);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .vertical-math-table tr.answer-row td {
+      border-top: 2px solid var(--outline);
+      border-bottom: 3px double var(--outline);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 1.45rem;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .custom-math-form {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    .custom-row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Section 4: Interactive Canvas Liquid Measuring Lab */
+    .lab-wrapper {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .canvas-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .canvas-stage {
+      width: 100%;
+      min-height: 380px;
+      height: 390px;
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #liquid-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .gauge-readout-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .readout-box {
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+
+    .readout-value {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lab-controls-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .pot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .pot-btn {
+      min-height: 54px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pot-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    .pot-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .action-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .status-banner.is-success {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .status-banner.is-warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .pour-log {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .pour-log li {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Section 5: Practical Practice Quiz */
+    .quiz-scoreboard {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .score-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card:nth-child(even) {
+      box-shadow: var(--offset-blue);
+    }
+
+    .quiz-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .quiz-input-wrap {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .quiz-hint-box, .quiz-solution-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      display: none;
+      gap: var(--space-xs);
+    }
+
+    .quiz-hint-box.is-visible {
+      display: grid;
+      background: var(--surface-container-high);
+    }
+
+    .quiz-solution-box.is-visible {
+      display: grid;
+      background: var(--surface-container);
+    }
+
+    .quiz-feedback {
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 1.4em;
+    }
+
+    .quiz-feedback.is-correct {
+      color: var(--positive);
+    }
+
+    .quiz-feedback.is-wrong {
+      color: var(--error);
+    }
+
+    /* Footer / Sources */
+    .source-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--ink-border);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container Queries & Mobile Breakpoint */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .pot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .action-btn-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .scale-layout,
+      .conversion-grid,
+      .regroup-layout,
+      .lab-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .ink-block, .quiz-card, .lab-controls-panel, .column-board {
+        padding: var(--space-md);
+      }
+      .canvas-stage {
+        min-height: 320px;
+        height: 330px;
+      }
+      .overprint-row {
+        grid-template-columns: 76px minmax(0, 1fr) 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+      <div class="hero-meta-row">
+        <span class="stamp">Grade 4 Mathematics</span>
+        <span class="stamp stamp-yellow">Lesson 10 &middot; Capacity (<span class="deva-inline">क्षमता</span>)</span>
+      </div>
+      <h1 class="misregister display-title">Measuring Liquid Capacity</h1>
+      <p class="hero-lead">
+        A single 1-liter water bottle holds the exact same amount of liquid as five 200-ml teacups—and a rooftop tank holds 1,000 of those bottles. Explore standard units, practice converting and regrouping, pour liquids in the live measuring lab, and solve everyday word problems.
+      </p>
+      <nav class="jump-nav" aria-label="Lesson sections">
+        <a class="jump-link" href="#concept-units"><i data-lucide="beaker" aria-hidden="true"></i> 1. Units &amp; Scale</a>
+        <a class="jump-link" href="#concept-conversions"><i data-lucide="arrow-left-right" aria-hidden="true"></i> 2. Conversions</a>
+        <a class="jump-link" href="#concept-regrouping"><i data-lucide="calculator" aria-hidden="true"></i> 3. Add &amp; Subtract</a>
+        <a class="jump-link" href="#liquid-lab"><i data-lucide="droplets" aria-hidden="true"></i> 4. Liquid Lab</a>
+        <a class="jump-link" href="#practice-quiz"><i data-lucide="check-square" aria-hidden="true"></i> 5. Practice Quiz</a>
+      </nav>
+
+      <div class="hero-metrics">
+        <div class="metric-tile">
+          <span class="kicker">Core Equivalence</span>
+          <span class="metric-figure">1 l = 1000 ml</span>
+          <span class="metric-note">Every 1000 milliliters regroup into 1 full liter.</span>
+        </div>
+        <div class="metric-tile">
+          <span class="kicker">Conversion Rule</span>
+          <span class="metric-figure">&times; 1000 / &divide; 1000</span>
+          <span class="metric-note">Multiply l by 1000 for ml; divide ml by 1000 for l.</span>
+        </div>
+        <div class="metric-tile">
+          <span class="kicker">Standard Pots</span>
+          <span class="metric-figure">200 ml &ndash; 1000 l</span>
+          <span class="metric-note">From a teacup up to a household rooftop water tank.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: STANDARD UNITS & REAL-WORLD SCALE -->
+    <section id="concept-units" class="narrative-section">
+      <div class="section-header">
+        <span class="kicker">Concept Note 01</span>
+        <h2 class="misregister section-title">Milliliters measure sips; liters measure bottles and tanks</h2>
+        <p class="prose">
+          <strong>Capacity (<span class="deva-inline">क्षमता</span>)</strong> is the amount of liquid a container can hold when filled to the brim. We measure small amounts of liquid—like medicine, juice cups, or tea—in <span class="highlight-flood">milliliters (ml)</span>. We measure larger amounts—like milk jugs, petrol tanks, and water jars—in <span class="highlight-flood">liters (l)</span>.
+        </p>
+      </div>
+
+      <div class="scale-layout">
+        <div>
+          <p class="kicker" style="margin-bottom: var(--space-sm);">Select a container to inspect its scale</p>
+          <div class="vessel-grid" id="scale-vessel-grid">
+            <button type="button" class="vessel-card is-selected" data-vessel-id="cup200" onclick="selectScaleVessel('cup200')">
+              <span class="vessel-unit-tag">Milliliters</span>
+              <span class="vessel-size">200 ml</span>
+              <span class="vessel-name">Teacup / Glass</span>
+            </button>
+            <button type="button" class="vessel-card" data-vessel-id="bottle500" onclick="selectScaleVessel('bottle500')">
+              <span class="vessel-unit-tag">Half Liter</span>
+              <span class="vessel-size">500 ml</span>
+              <span class="vessel-name">Small Bottle</span>
+            </button>
+            <button type="button" class="vessel-card" data-vessel-id="bottle1" onclick="selectScaleVessel('bottle1')">
+              <span class="vessel-unit-tag">Standard Liter</span>
+              <span class="vessel-size">1 l</span>
+              <span class="vessel-name">1-Liter Bottle</span>
+            </button>
+            <button type="button" class="vessel-card" data-vessel-id="jug2" onclick="selectScaleVessel('jug2')">
+              <span class="vessel-unit-tag">Liters</span>
+              <span class="vessel-size">2 l</span>
+              <span class="vessel-name">Family Jug</span>
+            </button>
+            <button type="button" class="vessel-card" data-vessel-id="jar20" onclick="selectScaleVessel('jar20')">
+              <span class="vessel-unit-tag">Large Jar</span>
+              <span class="vessel-size">20 l</span>
+              <span class="vessel-name">Drinking Water Jar</span>
+            </button>
+            <button type="button" class="vessel-card" data-vessel-id="tank1000" onclick="selectScaleVessel('tank1000')">
+              <span class="vessel-unit-tag">Bulk Storage</span>
+              <span class="vessel-size">1000 l</span>
+              <span class="vessel-name">Rooftop Tank</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ink-block ink-block-yellow scale-detail-panel" id="scale-detail-panel">
+          <div class="hero-meta-row" style="justify-content: space-between;">
+            <span class="stamp" id="scale-badge">Milliliter Vessel</span>
+            <span class="mono-num" id="scale-exact-ml">200 ml</span>
+          </div>
+          <h3 class="subhead" id="scale-title">Teacup / Glass (200 ml)</h3>
+          <p class="prose" id="scale-description">
+            Ideal for serving tea, milk, or juice. Because 200 ml is less than 1 liter (1000 ml), we write it in milliliters. Five 200 ml cups make exactly 1 liter.
+          </p>
+
+          <div class="overprint-chart" aria-label="Comparison to 1 liter">
+            <div class="overprint-row">
+              <span>Selected</span>
+              <div class="overprint-track">
+                <div class="overprint-fill" id="scale-bar-selected" style="width: 20%;"></div>
+              </div>
+              <span id="scale-bar-selected-label">200 ml</span>
+            </div>
+            <div class="overprint-row">
+              <span>1 Liter</span>
+              <div class="overprint-track">
+                <div class="overprint-fill series-2" id="scale-bar-liter" style="width: 100%;"></div>
+              </div>
+              <span id="scale-bar-liter-label">1000 ml</span>
+            </div>
+          </div>
+
+          <div class="gauge-readout-row">
+            <div class="readout-box">
+              <span class="kicker">200 ml Cups Needed</span>
+              <span class="readout-value" id="scale-cups-count">1 cup</span>
+            </div>
+            <div class="readout-box">
+              <span class="kicker">1 l Bottles Needed</span>
+              <span class="readout-value" id="scale-bottles-count">1/5 of 1 l</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: UNIT CONVERSION RULES -->
+    <section id="concept-conversions" class="narrative-section">
+      <div class="section-header">
+        <span class="kicker">Concept Note 02</span>
+        <h2 class="misregister section-title">Multiply by 1000 for milliliters; divide by 1000 for liters</h2>
+        <p class="prose">
+          Because <span class="mono-num">1 l = 1000 ml</span>, converting between liters and milliliters always uses the number <strong>1000</strong>. Use the live conversion bridge below to see every step of the math.
+        </p>
+      </div>
+
+      <div class="conversion-grid">
+        <div class="rule-cards">
+          <div class="rule-card">
+            <span class="stamp">Rule A &middot; Bigger to Smaller Unit</span>
+            <h3 class="subhead">Liters (l) to Milliliters (ml)</h3>
+            <p class="prose">Multiply the number of liters by <strong>1000</strong>, then add any leftover milliliters.</p>
+            <div class="formula-strip">l &rarr; ml : (Liters &times; 1000) + Milliliters</div>
+            <p class="mono-num" style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              Example: 3 l 450 ml = (3 &times; 1000) + 450 = 3450 ml
+            </p>
+          </div>
+
+          <div class="rule-card alt">
+            <span class="stamp stamp-tertiary">Rule B &middot; Smaller to Bigger Unit</span>
+            <h3 class="subhead">Milliliters (ml) to Liters (l)</h3>
+            <p class="prose">Divide total milliliters by <strong>1000</strong>. The quotient is liters (l), and the remainder is milliliters (ml).</p>
+            <div class="formula-strip">ml &rarr; l : Total ml &divide; 1000 = l (quotient) &amp; ml (remainder)</div>
+            <p class="mono-num" style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              Example: 5000 ml &divide; 1000 = 5 l &nbsp;|&nbsp; 2750 ml = 2 l 750 ml
+            </p>
+          </div>
+        </div>
+
+        <div class="ink-block ink-block-blue" style="display: grid; gap: var(--space-md);">
+          <div class="hero-meta-row" style="justify-content: space-between;">
+            <span class="kicker">Interactive Conversion Bridge</span>
+            <div class="segmented-row">
+              <button type="button" class="btn btn-outline is-active" id="conv-mode-l2ml" onclick="setConversionMode('l2ml')">l &rarr; ml (&times; 1000)</button>
+              <button type="button" class="btn btn-outline" id="conv-mode-ml2l" onclick="setConversionMode('ml2l')">ml &rarr; l (&divide; 1000)</button>
+            </div>
+          </div>
+
+          <div id="conv-panel-l2ml" class="converter-inputs">
+            <div class="field-group">
+              <label class="field-label" for="conv-input-l">Liters (l)</label>
+              <input class="input-control" id="conv-input-l" type="number" min="0" max="9999" value="3" oninput="updateConversion()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="conv-input-ml">Milliliters (ml)</label>
+              <input class="input-control" id="conv-input-ml" type="number" min="0" max="9999" value="450" oninput="updateConversion()">
+            </div>
+          </div>
+
+          <div id="conv-panel-ml2l" class="converter-inputs" style="display: none;">
+            <div class="field-group">
+              <label class="field-label" for="conv-input-totalml">Total Milliliters (ml)</label>
+              <input class="input-control" id="conv-input-totalml" type="number" min="0" max="9999999" value="5000" oninput="updateConversion()">
+            </div>
+          </div>
+
+          <div class="preset-row" aria-label="Sample conversion presets">
+            <button type="button" class="chip-btn" onclick="loadConvPreset('l2ml', 1, 0)">1 l</button>
+            <button type="button" class="chip-btn" onclick="loadConvPreset('l2ml', 3, 450)">3 l 450 ml</button>
+            <button type="button" class="chip-btn" onclick="loadConvPreset('l2ml', 12, 50)">12 l 50 ml</button>
+            <button type="button" class="chip-btn" onclick="loadConvPreset('ml2l', 0, 5000)">5000 ml</button>
+            <button type="button" class="chip-btn" onclick="loadConvPreset('ml2l', 0, 2750)">2750 ml</button>
+          </div>
+
+          <div class="conversion-steps" id="conv-steps-output" aria-live="polite">
+            <span class="kicker">Step-by-step calculation</span>
+            <div class="mono-num" id="conv-step-1">3 l 450 ml = (3 &times; 1000 ml) + 450 ml</div>
+            <div class="mono-num" id="conv-step-2">= 3000 ml + 450 ml</div>
+            <div class="metric-figure" id="conv-step-result" style="font-size: 1.75rem; color: var(--primary);">= 3450 ml</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VERTICAL ADDITION & SUBTRACTION WITH REGROUPING -->
+    <section id="concept-regrouping" class="narrative-section">
+      <div class="section-header">
+        <span class="kicker">Concept Note 03</span>
+        <h2 class="misregister section-title">Vertical addition and subtraction regroup at 1000 ml = 1 l</h2>
+        <p class="prose">
+          Always keep <strong>liters (l)</strong> in the left column and <strong>milliliters (ml)</strong> in the right column. When adding, if the <span class="mono-num">ml</span> column reaches <span class="mono-num">1000</span> or more, carry <span class="mono-num">1 l</span> to the left. When subtracting, if the top <span class="mono-num">ml</span> is smaller than the bottom <span class="mono-num">ml</span>, borrow <span class="mono-num">1 l = 1000 ml</span> from the liters column.
+        </p>
+      </div>
+
+      <div class="regroup-layout">
+        <div class="ink-block" style="display: grid; gap: var(--space-md);">
+          <span class="kicker">Choose a worked example or enter your own</span>
+          <div class="segmented-row">
+            <button type="button" class="btn btn-outline is-active" id="regroup-preset-add" onclick="loadRegroupPreset('add')">Addition Carry (Dairy)</button>
+            <button type="button" class="btn btn-outline" id="regroup-preset-sub" onclick="loadRegroupPreset('sub')">Subtraction Borrow (Petrol)</button>
+            <button type="button" class="btn btn-outline" id="regroup-preset-custom" onclick="loadRegroupPreset('custom')">Custom Numbers</button>
+          </div>
+
+          <div class="custom-math-form" id="regroup-custom-form" style="display: none;">
+            <div class="custom-row-grid">
+              <div class="field-group">
+                <label class="field-label" for="rg-op">Operation</label>
+                <select class="select-control" id="rg-op" onchange="updateCustomRegroup()">
+                  <option value="+">Add (+)</option>
+                  <option value="-">Subtract (&minus;)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rg-l1">Top l</label>
+                <input class="input-control" id="rg-l1" type="number" min="0" max="999" value="12" oninput="updateCustomRegroup()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rg-ml1">Top ml</label>
+                <input class="input-control" id="rg-ml1" type="number" min="0" max="999" value="650" oninput="updateCustomRegroup()">
+              </div>
+            </div>
+            <div class="custom-row-grid">
+              <div class="field-group">
+                <label class="field-label" for="rg-l2">Bottom l</label>
+                <input class="input-control" id="rg-l2" type="number" min="0" max="999" value="8" oninput="updateCustomRegroup()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rg-ml2">Bottom ml</label>
+                <input class="input-control" id="rg-ml2" type="number" min="0" max="999" value="550" oninput="updateCustomRegroup()">
+              </div>
+            </div>
+            <p id="rg-custom-error" style="margin: 0; color: var(--error); font-weight: 700; font-size: 0.9rem; display: none;"></p>
+          </div>
+
+          <div class="conversion-steps" id="rg-explanation-box">
+            <span class="stamp stamp-yellow" id="rg-step-badge">Step 1 of 3</span>
+            <h3 class="subhead" id="rg-step-heading">Align l and ml in vertical columns</h3>
+            <p class="prose" id="rg-step-text" style="margin: 0;">
+              Write liters under the l column and milliliters under the ml column. Start solving from the ml column on the right.
+            </p>
+          </div>
+
+          <div class="step-controls">
+            <button type="button" class="btn btn-outline" id="rg-prev-btn" onclick="stepRegroup(-1)" disabled>Previous Step</button>
+            <button type="button" class="btn btn-primary" id="rg-next-btn" onclick="stepRegroup(1)">Next Step &rarr;</button>
+          </div>
+        </div>
+
+        <div class="column-board">
+          <div class="hero-meta-row" style="justify-content: space-between;">
+            <span class="kicker">Vertical Column Board</span>
+            <span class="stamp" id="rg-mode-tag">Addition &middot; Regrouping</span>
+          </div>
+
+          <table class="vertical-math-table" aria-label="Vertical liter and milliliter calculation">
+            <thead>
+              <tr>
+                <th style="width: 56px; text-align: center;">Op</th>
+                <th>Liters (l)</th>
+                <th>Milliliters (ml)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="regroup-row" id="rg-regroup-row">
+                <td style="text-align: center;">Regroup</td>
+                <td id="rg-carry-l">&mdash;</td>
+                <td id="rg-carry-ml">&mdash;</td>
+              </tr>
+              <tr>
+                <td style="text-align: center;"></td>
+                <td id="rg-row1-l">12 l</td>
+                <td id="rg-row1-ml">650 ml</td>
+              </tr>
+              <tr>
+                <td style="text-align: center;" id="rg-row2-op">+</td>
+                <td id="rg-row2-l">8 l</td>
+                <td id="rg-row2-ml">550 ml</td>
+              </tr>
+              <tr class="answer-row">
+                <td style="text-align: center;">=</td>
+                <td id="rg-ans-l">? l</td>
+                <td id="rg-ans-ml">? ml</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="status-banner" id="rg-summary-banner">
+            Click "Next Step" to watch the 1000 ml = 1 l regrouping happen.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE CANVAS LIQUID MEASURING LAB -->
+    <section id="liquid-lab" class="narrative-section">
+      <div class="section-header">
+        <span class="kicker">Interactive Canvas Playground</span>
+        <h2 class="misregister section-title">Pour between measuring pots and fill target containers</h2>
+        <p class="prose">
+          Pick any standard measuring pot—from a <span class="mono-num">200 ml</span> cup to a <span class="mono-num">1000 l</span> rooftop tank—then pour liquid back and forth between the <strong>Supply Vessel</strong> and the <strong>Target Vessel</strong>. Watch the animated water level gauges rise and fall in real time.
+        </p>
+      </div>
+
+      <div class="lab-wrapper card-wrapper">
+        <div class="lab-grid">
+          <div class="canvas-panel">
+            <div class="hero-meta-row" style="justify-content: space-between;">
+              <span class="stamp" id="lab-challenge-badge">Challenge: Fill 1 l 600 ml</span>
+              <span class="mono-num" id="lab-pot-badge">Active Pot: 500 ml</span>
+            </div>
+
+            <div class="canvas-stage">
+              <canvas id="liquid-canvas" aria-label="Interactive liquid measuring gauges"></canvas>
+            </div>
+
+            <div class="gauge-readout-row">
+              <div class="readout-box">
+                <span class="kicker">Supply Vessel</span>
+                <span class="readout-value" id="readout-supply">5 l 0 ml</span>
+                <span class="mono-num" id="readout-supply-sub" style="font-size: 0.8rem; color: var(--on-surface-variant);">5,000 ml / 5,000 ml</span>
+              </div>
+              <div class="readout-box">
+                <span class="kicker">Target Vessel</span>
+                <span class="readout-value" id="readout-target">0 l 0 ml</span>
+                <span class="mono-num" id="readout-target-sub" style="font-size: 0.8rem; color: var(--on-surface-variant);">0 ml / 2,000 ml</span>
+              </div>
+              <div class="readout-box">
+                <span class="kicker">Remaining Space</span>
+                <span class="readout-value" id="readout-remaining">2 l 0 ml</span>
+                <span class="mono-num" id="readout-goal-diff" style="font-size: 0.8rem; color: var(--tertiary);">Goal: 1 l 600 ml</span>
+              </div>
+            </div>
+
+            <div class="status-banner" id="lab-status-banner" aria-live="polite">
+              Select a measuring pot on the right and pour into the Target Vessel to reach 1 l 600 ml.
+            </div>
+          </div>
+
+          <div class="lab-controls-panel">
+            <div class="field-group">
+              <label class="field-label" for="lab-challenge-select">Target Container &amp; Goal</label>
+              <select class="select-control" id="lab-challenge-select" onchange="selectLabChallenge(this.value)">
+                <option value="bottle1">1 l Bottle (Goal: 1 l / 1000 ml)</option>
+                <option value="jug2" selected>2 l Jug (Goal: 1 l 600 ml)</option>
+                <option value="bucket5">5 l Bucket (Goal: 3 l 500 ml)</option>
+                <option value="jar20">20 l Drinking Jar (Goal: 20 l)</option>
+                <option value="tank1000">1000 l Rooftop Tank (Goal: 1000 l)</option>
+              </select>
+            </div>
+
+            <div>
+              <p class="field-label" style="margin: 0 0 var(--space-xs);">Select Measuring Pot</p>
+              <div class="pot-grid" id="lab-pot-grid">
+                <button type="button" class="pot-btn" data-pot-ml="200" onclick="selectLabPot(200)">
+                  <span>200 ml</span>
+                  <span style="font-size: 0.68rem; color: var(--on-surface-variant);">Cup</span>
+                </button>
+                <button type="button" class="pot-btn is-selected" data-pot-ml="500" onclick="selectLabPot(500)">
+                  <span>500 ml</span>
+                  <span style="font-size: 0.68rem; color: var(--on-surface-variant);">Beaker</span>
+                </button>
+                <button type="button" class="pot-btn" data-pot-ml="1000" onclick="selectLabPot(1000)">
+                  <span>1 l</span>
+                  <span style="font-size: 0.68rem; color: var(--on-surface-variant);">Bottle</span>
+                </button>
+                <button type="button" class="pot-btn" data-pot-ml="2000" onclick="selectLabPot(2000)">
+                  <span>2 l</span>
+                  <span style="font-size: 0.68rem; color: var(--on-surface-variant);">Pitcher</span>
+                </button>
+                <button type="button" class="pot-btn" data-pot-ml="20000" onclick="selectLabPot(20000)">
+                  <span>20 l</span>
+                  <span style="font-size: 0.68rem; color: var(--on-surface-variant);">Water Jar</span>
+                </button>
+                <button type="button" class="pot-btn" data-pot-ml="1000000" onclick="selectLabPot(1000000)">
+                  <span>1000 l</span>
+                  <span style="font-size: 0.68rem; color: var(--on-surface-variant);">Tank</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="field-label" style="margin: 0 0 var(--space-xs);">Pouring Actions</p>
+              <div class="action-btn-grid">
+                <button type="button" class="btn btn-primary" onclick="pourSupplyToTarget(1)">
+                  <i data-lucide="arrow-right" aria-hidden="true"></i> Pour A &rarr; B
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="pourTargetToSupply(1)">
+                  <i data-lucide="arrow-left" aria-hidden="true"></i> Pour B &rarr; A
+                </button>
+                <button type="button" class="btn btn-blue" onclick="pourDirectToTarget()">
+                  <i data-lucide="plus" aria-hidden="true"></i> Tap +Pot to B
+                </button>
+                <button type="button" class="btn btn-outline" onclick="scoopFromTarget()">
+                  <i data-lucide="minus" aria-hidden="true"></i> Scoop &minus;Pot
+                </button>
+              </div>
+            </div>
+
+            <div class="segmented-row">
+              <button type="button" class="btn btn-outline" onclick="pourSupplyToTarget(10)" id="lab-x10-btn" title="Pour 10 pots at once for large vessels">&times;10 Pour A &rarr; B</button>
+              <button type="button" class="btn btn-outline" onclick="refillSupply()">Refill Supply A</button>
+              <button type="button" class="btn btn-outline" onclick="resetLab()">Empty B</button>
+            </div>
+
+            <div>
+              <p class="field-label" style="margin: 0 0 var(--space-xs);">Recent Pour Log</p>
+              <ul class="pour-log" id="lab-pour-log">
+                <li>Lab ready. Choose a pot and pour into Target B.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRACTICAL PRACTICE QUIZ -->
+    <section id="practice-quiz" class="narrative-section">
+      <div class="section-header">
+        <span class="kicker">Practice &amp; Word Problems</span>
+        <h2 class="misregister section-title">Test conversions, regrouping, and real-world capacity</h2>
+        <p class="prose">
+          Solve these eight Grade 4 problems covering unit conversion, vertical addition and subtraction, dairy milk collection, petrol tank consumption, thermos tea sales, and wedding sarbat. Use a hint if you get stuck, check your answer immediately, and inspect the worked solution.
+        </p>
+      </div>
+
+      <div class="quiz-scoreboard">
+        <div class="score-stats-row">
+          <div>
+            <span class="kicker">Your Progress</span>
+            <div class="metric-figure" id="quiz-score-display">0 / 8 Correct</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <span class="stamp stamp-yellow" id="quiz-accuracy-badge">0% Complete</span>
+            <button type="button" class="btn btn-outline" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Quiz</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-label="Quiz completion progress">
+          <div class="progress-fill" id="quiz-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <footer class="source-footer">
+      <strong>Curriculum Grounding</strong>
+      <span>Built for Grade 4 Mathematics, Lesson 10: Capacity (<span class="deva-inline">क्षमता</span>), grounded in the Nepal Grade 4&ndash;5 Specification Grid and Grade 4 Mathematics curriculum standards (<span class="mono-num">1 l = 1000 ml</span>, unit conversion, regrouping operations, and applied word problems).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA & CONSTANTS (backtick strings for safety)
+       ========================================================================= */
+    const SCALE_VESSELS = {
+      cup200: {
+        id: `cup200`,
+        badge: `Milliliter Vessel`,
+        title: `Teacup / Glass (200 ml)`,
+        ml: 200,
+        exactLabel: `200 ml`,
+        description: `Ideal for serving tea, milk, or juice. Because 200 ml is less than 1 liter (1000 ml), we write it in milliliters. Five 200 ml cups make exactly 1 liter.`,
+        cupsText: `1 cup`,
+        bottlesText: `1/5 of 1 l`,
+        barSelectedPct: 20,
+        barLiterPct: 100,
+        barSelectedLabel: `200 ml`,
+        barLiterLabel: `1000 ml`
+      },
+      bottle500: {
+        id: `bottle500`,
+        badge: `Half Liter`,
+        title: `Small Water Bottle (500 ml)`,
+        ml: 500,
+        exactLabel: `500 ml`,
+        description: `Half of a liter! Two 500 ml bottles combine to make 1000 ml, which equals exactly 1 liter.`,
+        cupsText: `2.5 cups`,
+        bottlesText: `1/2 of 1 l`,
+        barSelectedPct: 50,
+        barLiterPct: 100,
+        barSelectedLabel: `500 ml`,
+        barLiterLabel: `1000 ml`
+      },
+      bottle1: {
+        id: `bottle1`,
+        badge: `Standard Liter`,
+        title: `1-Liter Bottle (1 l = 1000 ml)`,
+        ml: 1000,
+        exactLabel: `1 l (1000 ml)`,
+        description: `Our core benchmark unit. Milk packets, cooking oil pouches, and standard school water bottles commonly hold 1 liter (1000 ml).`,
+        cupsText: `5 cups`,
+        bottlesText: `1 bottle`,
+        barSelectedPct: 100,
+        barLiterPct: 100,
+        barSelectedLabel: `1000 ml`,
+        barLiterLabel: `1000 ml`
+      },
+      jug2: {
+        id: `jug2`,
+        badge: `Liter Vessel`,
+        title: `Family Kitchen Jug (2 l)`,
+        ml: 2000,
+        exactLabel: `2 l (2000 ml)`,
+        description: `Multiply 2 liters by 1000 to get 2000 ml. A 2-liter jug holds ten 200 ml teacups or four 500 ml bottles.`,
+        cupsText: `10 cups`,
+        bottlesText: `2 bottles`,
+        barSelectedPct: 100,
+        barLiterPct: 50,
+        barSelectedLabel: `2000 ml`,
+        barLiterLabel: `1000 ml`
+      },
+      jar20: {
+        id: `jar20`,
+        badge: `Large Jar`,
+        title: `Drinking Water Jar (20 l)`,
+        ml: 20000,
+        exactLabel: `20 l (20,000 ml)`,
+        description: `Household drinking water jars hold 20 liters, which equals 20,000 ml. It takes twenty 1-liter bottles to fill one jar.`,
+        cupsText: `100 cups`,
+        bottlesText: `20 bottles`,
+        barSelectedPct: 100,
+        barLiterPct: 5,
+        barSelectedLabel: `20,000 ml`,
+        barLiterLabel: `1,000 ml`
+      },
+      tank1000: {
+        id: `tank1000`,
+        badge: `Bulk Storage`,
+        title: `Rooftop Water Tank (1000 l)`,
+        ml: 1000000,
+        exactLabel: `1000 l (1,000,000 ml)`,
+        description: `A rooftop tank holds 1000 liters (one million milliliters). That equals fifty 20-liter drinking water jars or one thousand 1-liter bottles!`,
+        cupsText: `5,000 cups`,
+        bottlesText: `1,000 bottles`,
+        barSelectedPct: 100,
+        barLiterPct: 2,
+        barSelectedLabel: `1000 l`,
+        barLiterLabel: `20 l jar`
+      }
+    };
+
+    const LAB_CHALLENGES = {
+      bottle1: {
+        id: `bottle1`,
+        name: `1 l Bottle`,
+        targetCapMl: 1000,
+        supplyCapMl: 2000,
+        goalMl: 1000,
+        badge: `Challenge: Fill 1 l Bottle (1000 ml)`
+      },
+      jug2: {
+        id: `jug2`,
+        name: `2 l Jug`,
+        targetCapMl: 2000,
+        supplyCapMl: 5000,
+        goalMl: 1600,
+        badge: `Challenge: Fill 1 l 600 ml`
+      },
+      bucket5: {
+        id: `bucket5`,
+        name: `5 l Bucket`,
+        targetCapMl: 5000,
+        supplyCapMl: 10000,
+        goalMl: 3500,
+        badge: `Challenge: Fill 3 l 500 ml`
+      },
+      jar20: {
+        id: `jar20`,
+        name: `20 l Drinking Jar`,
+        targetCapMl: 20000,
+        supplyCapMl: 40000,
+        goalMl: 20000,
+        badge: `Challenge: Fill 20 l Jar`
+      },
+      tank1000: {
+        id: `tank1000`,
+        name: `1000 l Rooftop Tank`,
+        targetCapMl: 1000000,
+        supplyCapMl: 1000000,
+        goalMl: 1000000,
+        badge: `Challenge: Fill 1000 l Tank`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        category: `Unit Conversion`,
+        prompt: `Convert 6 l 450 ml into milliliters (ml).`,
+        type: `single`,
+        unitLabel: `Milliliters (ml)`,
+        answerMl: 6450,
+        hint: `Multiply the liters by 1000 (6 × 1000 = 6000 ml), then add 450 ml.`,
+        solution: `6 l 450 ml = (6 × 1000) ml + 450 ml = 6000 ml + 450 ml = 6450 ml.`
+      },
+      {
+        id: `q2`,
+        category: `Unit Conversion`,
+        prompt: `Convert 5000 milliliters (ml) into liters (l).`,
+        type: `single`,
+        unitLabel: `Liters (l)`,
+        answerMl: 5,
+        hint: `Divide 5000 by 1000 to convert milliliters into liters.`,
+        solution: `5000 ml = 5000 ÷ 1000 l = 5 l.`
+      },
+      {
+        id: `q3`,
+        category: `Unit Conversion`,
+        prompt: `Convert 3750 ml into liters (l) and milliliters (ml).`,
+        type: `compound`,
+        answerL: 3,
+        answerMl: 750,
+        hint: `Split 3750 ml into thousands and hundreds: 3000 ml + 750 ml.`,
+        solution: `3750 ml = 3000 ml + 750 ml = (3000 ÷ 1000) l + 750 ml = 3 l 750 ml.`
+      },
+      {
+        id: `q4`,
+        category: `Vertical Addition`,
+        prompt: `Add 14 l 750 ml and 9 l 550 ml.`,
+        type: `compound`,
+        answerL: 24,
+        answerMl: 300,
+        hint: `Add ml first: 750 + 550 = 1300 ml. Since 1300 ml ≥ 1000 ml, carry 1 l to the l column and keep 300 ml.`,
+        solution: `ml column: 750 + 550 = 1300 ml = 1 l 300 ml (carry 1 l). l column: 1 + 14 + 9 = 24 l. Total = 24 l 300 ml.`
+      },
+      {
+        id: `q5`,
+        category: `Vertical Subtraction`,
+        prompt: `Subtract 7 l 800 ml from 15 l 250 ml.`,
+        type: `compound`,
+        answerL: 7,
+        answerMl: 450,
+        hint: `You cannot subtract 800 ml from 250 ml. Borrow 1 l = 1000 ml from 15 l (leaving 14 l), so top ml becomes 1250 ml.`,
+        solution: `Borrow 1 l = 1000 ml from 15 l → 14 l 1250 ml. ml column: 1250 − 800 = 450 ml. l column: 14 − 7 = 7 l. Answer = 7 l 450 ml.`
+      },
+      {
+        id: `q6`,
+        category: `Word Problem · Dairy Milk`,
+        prompt: `A village dairy collects 24 l 750 ml of milk in the morning and 18 l 650 ml in the evening. How much total milk did the dairy collect?`,
+        type: `compound`,
+        answerL: 43,
+        answerMl: 400,
+        hint: `Add the morning and evening milk vertically. Regroup 750 ml + 650 ml = 1400 ml into 1 l 400 ml.`,
+        solution: `Morning: 24 l 750 ml + Evening: 18 l 650 ml. ml column: 750 + 650 = 1400 ml = 1 l 400 ml (carry 1 l). l column: 1 + 24 + 18 = 43 l. Total milk = 43 l 400 ml.`
+      },
+      {
+        id: `q7`,
+        category: `Word Problem · Petrol Tank`,
+        prompt: `A car's petrol tank holds 32 l 200 ml of petrol. During a trip, 14 l 650 ml of petrol is consumed. How much petrol is left in the tank?`,
+        type: `compound`,
+        answerL: 17,
+        answerMl: 550,
+        hint: `Subtract 14 l 650 ml from 32 l 200 ml. Borrow 1 l = 1000 ml from 32 l so 200 ml becomes 1200 ml.`,
+        solution: `Start: 32 l 200 ml → borrow 1 l → 31 l 1200 ml. ml column: 1200 − 650 = 550 ml. l column: 31 − 14 = 17 l. Petrol left = 17 l 550 ml.`
+      },
+      {
+        id: `q8`,
+        category: `Word Problem · Thermos Tea`,
+        prompt: `A tea vendor fills a thermos with 4 l 500 ml of tea and sells 2 l 750 ml in the morning. How much tea remains in the thermos?`,
+        type: `compound`,
+        answerL: 1,
+        answerMl: 750,
+        hint: `Subtract 2 l 750 ml from 4 l 500 ml. Borrow 1 l = 1000 ml from 4 l (leaving 3 l), making 1500 ml on top.`,
+        solution: `Initial tea: 4 l 500 ml → borrow 1 l → 3 l 1500 ml. ml column: 1500 − 750 = 750 ml. l column: 3 − 2 = 1 l. Remaining tea = 1 l 750 ml (enough for seven 250 ml cups!).`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    const appState = {
+      selectedScaleVessel: `cup200`,
+      convMode: `l2ml`,
+      convL: 3,
+      convMl: 450,
+      convTotalMl: 5000,
+      regroupPreset: `add`,
+      regroupStep: 1,
+      regroupCustom: { op: `+`, l1: 12, ml1: 650, l2: 8, ml2: 550 },
+      lab: {
+        challengeId: `jug2`,
+        potMl: 500,
+        supplyMl: 5000,
+        targetMl: 0,
+        logs: [`Lab ready. Choose a pot and pour into Target B.`]
+      },
+      quiz: {
+        answers: {},
+        checked: {},
+        hints: {},
+        solutions: {}
+      }
+    };
+
+    /* =========================================================================
+       STATE PERSISTENCE HELPERS
+       ========================================================================= */
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function formatLitMl(totalMl) {
+      const safe = Math.max(0, Math.round(totalMl));
+      const l = Math.floor(safe / 1000);
+      const ml = safe % 1000;
+      return l + ` l ` + ml + ` ml`;
+    }
+
+    function formatMlNumber(n) {
+      return Math.round(n).toLocaleString(`en-US`) + ` ml`;
+    }
+
+    /* =========================================================================
+       SECTION 1: SCALE EXPLORER
+       ========================================================================= */
+    function selectScaleVessel(vesselId) {
+      const data = SCALE_VESSELS[vesselId];
+      if (!data) return;
+      appState.selectedScaleVessel = vesselId;
+
+      const cards = document.querySelectorAll(`#scale-vessel-grid .vessel-card`);
+      cards.forEach(function (card) {
+        if (card.dataset.vesselId === vesselId) {
+          card.classList.add(`is-selected`);
+        } else {
+          card.classList.remove(`is-selected`);
+        }
+      });
+
+      const badge = document.getElementById(`scale-badge`);
+      const exactEl = document.getElementById(`scale-exact-ml`);
+      const titleEl = document.getElementById(`scale-title`);
+      const descEl = document.getElementById(`scale-description`);
+      const cupsEl = document.getElementById(`scale-cups-count`);
+      const bottlesEl = document.getElementById(`scale-bottles-count`);
+      const barSel = document.getElementById(`scale-bar-selected`);
+      const barLit = document.getElementById(`scale-bar-liter`);
+      const lblSel = document.getElementById(`scale-bar-selected-label`);
+      const lblLit = document.getElementById(`scale-bar-liter-label`);
+
+      if (badge) badge.textContent = data.badge;
+      if (exactEl) exactEl.textContent = data.exactLabel;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.description;
+      if (cupsEl) cupsEl.textContent = data.cupsText;
+      if (bottlesEl) bottlesEl.textContent = data.bottlesText;
+      if (barSel) barSel.style.width = data.barSelectedPct + `%`;
+      if (barLit) barLit.style.width = data.barLiterPct + `%`;
+      if (lblSel) lblSel.textContent = data.barSelectedLabel;
+      if (lblLit) lblLit.textContent = data.barLiterLabel;
+
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 2: CONVERSION BRIDGE
+       ========================================================================= */
+    function setConversionMode(mode) {
+      appState.convMode = mode;
+      const btnL2Ml = document.getElementById(`conv-mode-l2ml`);
+      const btnMl2L = document.getElementById(`conv-mode-ml2l`);
+      const panelL2Ml = document.getElementById(`conv-panel-l2ml`);
+      const panelMl2L = document.getElementById(`conv-panel-ml2l`);
+
+      if (btnL2Ml) btnL2Ml.classList.toggle(`is-active`, mode === `l2ml`);
+      if (btnMl2L) btnMl2L.classList.toggle(`is-active`, mode === `ml2l`);
+      if (panelL2Ml) panelL2Ml.style.display = mode === `l2ml` ? `grid` : `none`;
+      if (panelMl2L) panelMl2L.style.display = mode === `ml2l` ? `grid` : `none`;
+
+      updateConversion();
+    }
+
+    function loadConvPreset(mode, lVal, mlVal) {
+      const inL = document.getElementById(`conv-input-l`);
+      const inMl = document.getElementById(`conv-input-ml`);
+      const inTotal = document.getElementById(`conv-input-totalml`);
+
+      if (mode === `l2ml`) {
+        if (inL) inL.value = lVal;
+        if (inMl) inMl.value = mlVal;
+      } else {
+        if (inTotal) inTotal.value = mlVal;
+      }
+      setConversionMode(mode);
+    }
+
+    function updateConversion() {
+      const step1 = document.getElementById(`conv-step-1`);
+      const step2 = document.getElementById(`conv-step-2`);
+      const resEl = document.getElementById(`conv-step-result`);
+
+      if (appState.convMode === `l2ml`) {
+        const inL = document.getElementById(`conv-input-l`);
+        const inMl = document.getElementById(`conv-input-ml`);
+        const lVal = Math.max(0, parseInt(inL ? inL.value : `0`, 10) || 0);
+        const mlVal = Math.max(0, parseInt(inMl ? inMl.value : `0`, 10) || 0);
+        appState.convL = lVal;
+        appState.convMl = mlVal;
+
+        const baseMl = lVal * 1000;
+        const total = baseMl + mlVal;
+        if (step1) step1.textContent = lVal + ` l ` + mlVal + ` ml = (` + lVal + ` × 1000 ml) + ` + mlVal + ` ml`;
+        if (step2) step2.textContent = `= ` + baseMl.toLocaleString(`en-US`) + ` ml + ` + mlVal + ` ml`;
+        if (resEl) resEl.textContent = `= ` + total.toLocaleString(`en-US`) + ` ml`;
+      } else {
+        const inTotal = document.getElementById(`conv-input-totalml`);
+        const totalMl = Math.max(0, parseInt(inTotal ? inTotal.value : `0`, 10) || 0);
+        appState.convTotalMl = totalMl;
+
+        const lPart = Math.floor(totalMl / 1000);
+        const mlPart = totalMl % 1000;
+        if (step1) step1.textContent = totalMl.toLocaleString(`en-US`) + ` ml = ` + (lPart * 1000).toLocaleString(`en-US`) + ` ml + ` + mlPart + ` ml`;
+        if (step2) step2.textContent = `= (` + (lPart * 1000).toLocaleString(`en-US`) + ` ÷ 1000) l + ` + mlPart + ` ml`;
+        if (resEl) resEl.textContent = `= ` + lPart + ` l ` + mlPart + ` ml`;
+      }
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 3: VERTICAL ADDITION & SUBTRACTION WITH REGROUPING
+       ========================================================================= */
+    function loadRegroupPreset(preset) {
+      appState.regroupPreset = preset;
+      appState.regroupStep = 1;
+
+      const btnAdd = document.getElementById(`regroup-preset-add`);
+      const btnSub = document.getElementById(`regroup-preset-sub`);
+      const btnCus = document.getElementById(`regroup-preset-custom`);
+      const cusForm = document.getElementById(`regroup-custom-form`);
+
+      if (btnAdd) btnAdd.classList.toggle(`is-active`, preset === `add`);
+      if (btnSub) btnSub.classList.toggle(`is-active`, preset === `sub`);
+      if (btnCus) btnCus.classList.toggle(`is-active`, preset === `custom`);
+      if (cusForm) cusForm.style.display = preset === `custom` ? `grid` : `none`;
+
+      if (preset === `add`) {
+        appState.regroupCustom = { op: `+`, l1: 12, ml1: 650, l2: 8, ml2: 550 };
+      } else if (preset === `sub`) {
+        appState.regroupCustom = { op: `-`, l1: 25, ml1: 300, l2: 9, ml2: 750 };
+      } else {
+        const opEl = document.getElementById(`rg-op`);
+        const l1El = document.getElementById(`rg-l1`);
+        const ml1El = document.getElementById(`rg-ml1`);
+        const l2El = document.getElementById(`rg-l2`);
+        const ml2El = document.getElementById(`rg-ml2`);
+        if (opEl) opEl.value = appState.regroupCustom.op;
+        if (l1El) l1El.value = appState.regroupCustom.l1;
+        if (ml1El) ml1El.value = appState.regroupCustom.ml1;
+        if (l2El) l2El.value = appState.regroupCustom.l2;
+        if (ml2El) ml2El.value = appState.regroupCustom.ml2;
+      }
+
+      renderRegroupBoard();
+      persistState();
+    }
+
+    function updateCustomRegroup() {
+      const opEl = document.getElementById(`rg-op`);
+      const l1El = document.getElementById(`rg-l1`);
+      const ml1El = document.getElementById(`rg-ml1`);
+      const l2El = document.getElementById(`rg-l2`);
+      const ml2El = document.getElementById(`rg-ml2`);
+
+      const op = opEl ? opEl.value : `+`;
+      const l1 = Math.max(0, parseInt(l1El ? l1El.value : `0`, 10) || 0);
+      const ml1 = Math.min(999, Math.max(0, parseInt(ml1El ? ml1El.value : `0`, 10) || 0));
+      const l2 = Math.max(0, parseInt(l2El ? l2El.value : `0`, 10) || 0);
+      const ml2 = Math.min(999, Math.max(0, parseInt(ml2El ? ml2El.value : `0`, 10) || 0));
+
+      appState.regroupCustom = { op: op, l1: l1, ml1: ml1, l2: l2, ml2: ml2 };
+      appState.regroupStep = 1;
+      renderRegroupBoard();
+      persistState();
+    }
+
+    function stepRegroup(delta) {
+      const next = appState.regroupStep + delta;
+      if (next < 1 || next > 3) return;
+      appState.regroupStep = next;
+      renderRegroupBoard();
+      persistState();
+    }
+
+    function renderRegroupBoard() {
+      const cfg = appState.regroupCustom;
+      const step = appState.regroupStep;
+      const errEl = document.getElementById(`rg-custom-error`);
+      const modeTag = document.getElementById(`rg-mode-tag`);
+      const carryL = document.getElementById(`rg-carry-l`);
+      const carryMl = document.getElementById(`rg-carry-ml`);
+      const row1L = document.getElementById(`rg-row1-l`);
+      const row1Ml = document.getElementById(`rg-row1-ml`);
+      const row2Op = document.getElementById(`rg-row2-op`);
+      const row2L = document.getElementById(`rg-row2-l`);
+      const row2Ml = document.getElementById(`rg-row2-ml`);
+      const ansL = document.getElementById(`rg-ans-l`);
+      const ansMl = document.getElementById(`rg-ans-ml`);
+      const stepBadge = document.getElementById(`rg-step-badge`);
+      const stepHead = document.getElementById(`rg-step-heading`);
+      const stepText = document.getElementById(`rg-step-text`);
+      const summary = document.getElementById(`rg-summary-banner`);
+      const prevBtn = document.getElementById(`rg-prev-btn`);
+      const nextBtn = document.getElementById(`rg-next-btn`);
+
+      const total1 = cfg.l1 * 1000 + cfg.ml1;
+      const total2 = cfg.l2 * 1000 + cfg.ml2;
+      const invalidSub = cfg.op === `-` && total1 < total2;
+
+      if (errEl) {
+        if (invalidSub) {
+          errEl.style.display = `block`;
+          errEl.textContent = `For subtraction, the top amount must be greater than or equal to the bottom amount.`;
+        } else {
+          errEl.style.display = `none`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = step <= 1;
+      if (nextBtn) nextBtn.disabled = step >= 3 || invalidSub;
+
+      if (row1L) row1L.textContent = cfg.l1 + ` l`;
+      if (row1Ml) row1Ml.textContent = cfg.ml1 + ` ml`;
+      if (row2Op) row2Op.textContent = cfg.op === `+` ? `+` : `−`;
+      if (row2L) row2L.textContent = cfg.l2 + ` l`;
+      if (row2Ml) row2Ml.textContent = cfg.ml2 + ` ml`;
+      if (modeTag) modeTag.textContent = cfg.op === `+` ? `Addition · Regrouping` : `Subtraction · Borrowing`;
+      if (stepBadge) stepBadge.textContent = `Step ` + step + ` of 3`;
+
+      if (invalidSub) {
+        if (carryL) carryL.textContent = `—`;
+        if (carryMl) carryMl.textContent = `—`;
+        if (ansL) ansL.textContent = `—`;
+        if (ansMl) ansMl.textContent = `—`;
+        if (summary) summary.textContent = `Increase Top l or Top ml so the top quantity is at least as large as the bottom quantity.`;
+        return;
+      }
+
+      if (cfg.op === `+`) {
+        const mlSum = cfg.ml1 + cfg.ml2;
+        const carry = Math.floor(mlSum / 1000);
+        const remMl = mlSum % 1000;
+        const lSum = cfg.l1 + cfg.l2 + carry;
+
+        if (step === 1) {
+          if (carryL) carryL.textContent = `—`;
+          if (carryMl) carryMl.textContent = `—`;
+          if (ansL) ansL.textContent = `? l`;
+          if (ansMl) ansMl.textContent = `? ml`;
+          if (stepHead) stepHead.textContent = `Align l and ml in vertical columns`;
+          if (stepText) stepText.textContent = `Write liters on the left and milliliters on the right. Always start adding from the ml column.`;
+          if (summary) summary.textContent = `Step 1: Ready to add ` + cfg.ml1 + ` ml + ` + cfg.ml2 + ` ml.`;
+        } else if (step === 2) {
+          if (carryL) carryL.textContent = carry > 0 ? `+` + carry + ` l carried` : `No carry`;
+          if (carryMl) carryMl.textContent = carry > 0 ? mlSum + ` ml = ` + carry + ` l ` + remMl + ` ml` : mlSum + ` ml`;
+          if (ansL) ansL.textContent = `? l`;
+          if (ansMl) ansMl.textContent = remMl + ` ml`;
+          if (stepHead) stepHead.textContent = carry > 0 ? `Add ml and carry 1000 ml = 1 l` : `Add the ml column`;
+          if (stepText) {
+            stepText.textContent = carry > 0
+              ? cfg.ml1 + ` + ` + cfg.ml2 + ` = ` + mlSum + ` ml. Regroup ` + (carry * 1000) + ` ml into +` + carry + ` l above the liters column, and write ` + remMl + ` ml below.`
+              : cfg.ml1 + ` + ` + cfg.ml2 + ` = ` + mlSum + ` ml. Because it is under 1000 ml, no carrying is needed.`;
+          }
+          if (summary) summary.textContent = `ml column solved: ` + remMl + ` ml` + (carry > 0 ? ` (carried +` + carry + ` l to liters).` : `.`);
+        } else {
+          if (carryL) carryL.textContent = carry > 0 ? `+` + carry + ` l carried` : `No carry`;
+          if (carryMl) carryMl.textContent = carry > 0 ? mlSum + ` ml → ` + remMl + ` ml` : mlSum + ` ml`;
+          if (ansL) ansL.textContent = lSum + ` l`;
+          if (ansMl) ansMl.textContent = remMl + ` ml`;
+          if (stepHead) stepHead.textContent = `Add the liters column for the total`;
+          if (stepText) {
+            stepText.textContent = (carry > 0 ? carry + ` + ` : ``) + cfg.l1 + ` + ` + cfg.l2 + ` = ` + lSum + ` l. Combine both columns for the final answer: ` + lSum + ` l ` + remMl + ` ml.`;
+          }
+          if (summary) summary.textContent = `Final Answer: ` + lSum + ` l ` + remMl + ` ml.`;
+        }
+      } else {
+        const needsBorrow = cfg.ml1 < cfg.ml2;
+        const adjL1 = needsBorrow ? cfg.l1 - 1 : cfg.l1;
+        const adjMl1 = needsBorrow ? cfg.ml1 + 1000 : cfg.ml1;
+        const diffMl = adjMl1 - cfg.ml2;
+        const diffL = adjL1 - cfg.l2;
+
+        if (step === 1) {
+          if (carryL) carryL.textContent = `—`;
+          if (carryMl) carryMl.textContent = `—`;
+          if (ansL) ansL.textContent = `? l`;
+          if (ansMl) ansMl.textContent = `? ml`;
+          if (stepHead) stepHead.textContent = `Align l and ml to compare top and bottom`;
+          if (stepText) {
+            stepText.textContent = needsBorrow
+              ? `Look at the ml column: ` + cfg.ml1 + ` ml is smaller than ` + cfg.ml2 + ` ml, so we will need to borrow 1 l = 1000 ml.`
+              : `Look at the ml column: ` + cfg.ml1 + ` ml is larger than or equal to ` + cfg.ml2 + ` ml, so we can subtract directly.`;
+          }
+          if (summary) summary.textContent = `Step 1: Compare ` + cfg.ml1 + ` ml and ` + cfg.ml2 + ` ml.`;
+        } else if (step === 2) {
+          if (carryL) carryL.textContent = needsBorrow ? cfg.l1 + ` l → ` + adjL1 + ` l` : `No borrow`;
+          if (carryMl) carryMl.textContent = needsBorrow ? `+1000 → ` + adjMl1 + ` ml` : cfg.ml1 + ` ml`;
+          if (ansL) ansL.textContent = `? l`;
+          if (ansMl) ansMl.textContent = diffMl + ` ml`;
+          if (stepHead) stepHead.textContent = needsBorrow ? `Borrow 1 l = 1000 ml and subtract ml` : `Subtract the ml column`;
+          if (stepText) {
+            stepText.textContent = needsBorrow
+              ? `Borrow 1 l from ` + cfg.l1 + ` l (leaving ` + adjL1 + ` l). Add 1000 ml to ` + cfg.ml1 + ` ml to get ` + adjMl1 + ` ml. Now subtract: ` + adjMl1 + ` − ` + cfg.ml2 + ` = ` + diffMl + ` ml.`
+              : cfg.ml1 + ` − ` + cfg.ml2 + ` = ` + diffMl + ` ml.`;
+          }
+          if (summary) summary.textContent = `ml column solved: ` + diffMl + ` ml.`;
+        } else {
+          if (carryL) carryL.textContent = needsBorrow ? cfg.l1 + ` l → ` + adjL1 + ` l` : `No borrow`;
+          if (carryMl) carryMl.textContent = needsBorrow ? `+1000 → ` + adjMl1 + ` ml` : cfg.ml1 + ` ml`;
+          if (ansL) ansL.textContent = diffL + ` l`;
+          if (ansMl) ansMl.textContent = diffMl + ` ml`;
+          if (stepHead) stepHead.textContent = `Subtract the liters column`;
+          if (stepText) stepText.textContent = adjL1 + ` − ` + cfg.l2 + ` = ` + diffL + ` l. Final answer: ` + diffL + ` l ` + diffMl + ` ml.`;
+          if (summary) summary.textContent = `Final Answer: ` + diffL + ` l ` + diffMl + ` ml.`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       SECTION 4: INTERACTIVE CANVAS LIQUID MEASURING LAB
+       ========================================================================= */
+    const canvasAnim = {
+      supplyVisualRatio: 1,
+      targetVisualRatio: 0,
+      streamActive: false,
+      streamDir: 1, // 1 = A->B, -1 = B->A
+      streamTimer: 0,
+      wavePhase: 0,
+      rafId: null,
+      colors: null
+    };
+
+    function getCanvasTokens() {
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        bg: styles.getPropertyValue(`--background`).trim() || `#f7f3ea`,
+        surface: styles.getPropertyValue(`--surface-container-low`).trim() || `#ffffff`,
+        surfaceMuted: styles.getPropertyValue(`--surface-container`).trim() || `#efe8d8`,
+        ink: styles.getPropertyValue(`--on-surface`).trim() || `#1d2a5a`,
+        inkSoft: styles.getPropertyValue(`--on-surface-variant`).trim() || `#3d4775`,
+        primary: styles.getPropertyValue(`--primary`).trim() || `#006aa8`,
+        water: styles.getPropertyValue(`--water-fill`).trim() || `#0078bf`,
+        waterFoam: styles.getPropertyValue(`--water-foam`).trim() || `#64b5e8`,
+        pink: styles.getPropertyValue(`--secondary`).trim() || `#ff52b4`,
+        magenta: styles.getPropertyValue(`--tertiary`).trim() || `#d00074`,
+        yellow: styles.getPropertyValue(`--primary-container`).trim() || `#ffe800`,
+        positive: styles.getPropertyValue(`--positive`).trim() || `#0f7648`,
+        outlineVar: styles.getPropertyValue(`--outline-variant`).trim() || `#c3c6d9`
+      };
+    }
+
+    function selectLabChallenge(challengeId) {
+      const ch = LAB_CHALLENGES[challengeId];
+      if (!ch) return;
+      appState.lab.challengeId = challengeId;
+      appState.lab.supplyMl = ch.supplyCapMl;
+      appState.lab.targetMl = 0;
+      appState.lab.logs = [`Loaded ` + ch.name + `. Goal: ` + formatLitMl(ch.goalMl) + `.`];
+
+      const sel = document.getElementById(`lab-challenge-select`);
+      if (sel) sel.value = challengeId;
+
+      setLabBanner(`Ready! Pour into Target B (` + ch.name + `) to reach ` + formatLitMl(ch.goalMl) + `.`, `neutral`);
+      updateLabReadouts();
+      persistState();
+    }
+
+    function selectLabPot(potMl) {
+      appState.lab.potMl = potMl;
+      const buttons = document.querySelectorAll(`#lab-pot-grid .pot-btn`);
+      buttons.forEach(function (btn) {
+        const val = parseInt(btn.dataset.potMl, 10);
+        btn.classList.toggle(`is-selected`, val === potMl);
+      });
+      const potBadge = document.getElementById(`lab-pot-badge`);
+      if (potBadge) {
+        potBadge.textContent = `Active Pot: ` + (potMl >= 1000 ? (potMl / 1000) + ` l` : potMl + ` ml`);
+      }
+      persistState();
+    }
+
+    function setLabBanner(msg, tone) {
+      const banner = document.getElementById(`lab-status-banner`);
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.remove(`is-success`, `is-warning`);
+      if (tone === `success`) banner.classList.add(`is-success`);
+      if (tone === `warning`) banner.classList.add(`is-warning`);
+    }
+
+    function pushLabLog(entry) {
+      appState.lab.logs.unshift(entry);
+      if (appState.lab.logs.length > 4) appState.lab.logs.length = 4;
+      const list = document.getElementById(`lab-pour-log`);
+      if (!list) return;
+      list.innerHTML = ``;
+      appState.lab.logs.forEach(function (item) {
+        const li = document.createElement(`li`);
+        li.textContent = item;
+        list.appendChild(li);
+      });
+    }
+
+    function triggerStream(dir) {
+      canvasAnim.streamActive = true;
+      canvasAnim.streamDir = dir;
+      canvasAnim.streamTimer = 28;
+    }
+
+    function pourSupplyToTarget(multiplier) {
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (!ch) return;
+      const potAmount = appState.lab.potMl * multiplier;
+      const space = ch.targetCapMl - appState.lab.targetMl;
+
+      if (appState.lab.supplyMl <= 0) {
+        setLabBanner(`Supply Vessel A is empty! Click "Refill Supply A" or pour back from B.`, `warning`);
+        return;
+      }
+      if (space <= 0) {
+        setLabBanner(`Target Vessel B is already full! Pour back to A or scoop out.`, `warning`);
+        return;
+      }
+      if (potAmount > space) {
+        setLabBanner(`Overflow check: Only ` + formatLitMl(space) + ` of space remains in B. Pick a smaller measuring pot!`, `warning`);
+        return;
+      }
+      const actual = Math.min(potAmount, appState.lab.supplyMl);
+      appState.lab.supplyMl -= actual;
+      appState.lab.targetMl += actual;
+
+      triggerStream(1);
+      pushLabLog(`A → B: Poured ` + formatLitMl(actual) + ` (Target now ` + formatLitMl(appState.lab.targetMl) + `)`);
+      checkLabGoal(ch);
+      updateLabReadouts();
+      persistState();
+    }
+
+    function pourTargetToSupply(multiplier) {
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (!ch) return;
+      const potAmount = appState.lab.potMl * multiplier;
+      if (appState.lab.targetMl <= 0) {
+        setLabBanner(`Target Vessel B is empty—nothing to pour back!`, `warning`);
+        return;
+      }
+      const supplySpace = ch.supplyCapMl - appState.lab.supplyMl;
+      const actual = Math.min(potAmount, appState.lab.targetMl, supplySpace);
+      if (actual <= 0) {
+        setLabBanner(`Supply Vessel A is full! Use "Scoop -Pot" to remove liquid from B.`, `warning`);
+        return;
+      }
+      appState.lab.targetMl -= actual;
+      appState.lab.supplyMl += actual;
+
+      triggerStream(-1);
+      pushLabLog(`B → A: Poured back ` + formatLitMl(actual) + ` (Target now ` + formatLitMl(appState.lab.targetMl) + `)`);
+      checkLabGoal(ch);
+      updateLabReadouts();
+      persistState();
+    }
+
+    function pourDirectToTarget() {
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (!ch) return;
+      const space = ch.targetCapMl - appState.lab.targetMl;
+      if (appState.lab.potMl > space) {
+        setLabBanner(`Overflow check: Only ` + formatLitMl(space) + ` of space remains in B. Switch to a smaller pot!`, `warning`);
+        return;
+      }
+      appState.lab.targetMl += appState.lab.potMl;
+      triggerStream(1);
+      pushLabLog(`Tap +` + formatLitMl(appState.lab.potMl) + ` → Target B (` + formatLitMl(appState.lab.targetMl) + `)`);
+      checkLabGoal(ch);
+      updateLabReadouts();
+      persistState();
+    }
+
+    function scoopFromTarget() {
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (!ch) return;
+      if (appState.lab.targetMl <= 0) {
+        setLabBanner(`Target Vessel B is already empty.`, `warning`);
+        return;
+      }
+      const removed = Math.min(appState.lab.potMl, appState.lab.targetMl);
+      appState.lab.targetMl -= removed;
+      pushLabLog(`Scooped −` + formatLitMl(removed) + ` from Target B (` + formatLitMl(appState.lab.targetMl) + `)`);
+      checkLabGoal(ch);
+      updateLabReadouts();
+      persistState();
+    }
+
+    function refillSupply() {
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (!ch) return;
+      appState.lab.supplyMl = ch.supplyCapMl;
+      pushLabLog(`Refilled Supply Vessel A to ` + formatLitMl(ch.supplyCapMl) + `.`);
+      setLabBanner(`Supply Vessel A refilled to ` + formatLitMl(ch.supplyCapMl) + `.`, `neutral`);
+      updateLabReadouts();
+      persistState();
+    }
+
+    function resetLab() {
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (!ch) return;
+      appState.lab.targetMl = 0;
+      pushLabLog(`Emptied Target Vessel B.`);
+      setLabBanner(`Target Vessel B emptied. Try reaching ` + formatLitMl(ch.goalMl) + `!`, `neutral`);
+      updateLabReadouts();
+      persistState();
+    }
+
+    function checkLabGoal(ch) {
+      if (appState.lab.targetMl === ch.goalMl) {
+        setLabBanner(`Target reached! Exact match: ` + formatLitMl(ch.goalMl) + ` (` + ch.goalMl.toLocaleString(`en-US`) + ` ml).`, `success`);
+      } else if (appState.lab.targetMl > ch.goalMl) {
+        const over = appState.lab.targetMl - ch.goalMl;
+        setLabBanner(`Slightly over the goal by ` + formatLitMl(over) + `. Pour back or scoop out!`, `warning`);
+      } else {
+        const need = ch.goalMl - appState.lab.targetMl;
+        setLabBanner(`Need ` + formatLitMl(need) + ` more to hit the target (` + formatLitMl(ch.goalMl) + `).`, `neutral`);
+      }
+    }
+
+    function updateLabReadouts() {
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (!ch) return;
+
+      const badge = document.getElementById(`lab-challenge-badge`);
+      const supEl = document.getElementById(`readout-supply`);
+      const supSub = document.getElementById(`readout-supply-sub`);
+      const tgtEl = document.getElementById(`readout-target`);
+      const tgtSub = document.getElementById(`readout-target-sub`);
+      const remEl = document.getElementById(`readout-remaining`);
+      const goalDiff = document.getElementById(`readout-goal-diff`);
+
+      if (badge) badge.textContent = ch.badge;
+      if (supEl) supEl.textContent = formatLitMl(appState.lab.supplyMl);
+      if (supSub) supSub.textContent = appState.lab.supplyMl.toLocaleString(`en-US`) + ` / ` + ch.supplyCapMl.toLocaleString(`en-US`) + ` ml`;
+      if (tgtEl) tgtEl.textContent = formatLitMl(appState.lab.targetMl);
+      if (tgtSub) tgtSub.textContent = appState.lab.targetMl.toLocaleString(`en-US`) + ` / ` + ch.targetCapMl.toLocaleString(`en-US`) + ` ml`;
+
+      const remSpace = Math.max(0, ch.targetCapMl - appState.lab.targetMl);
+      if (remEl) remEl.textContent = formatLitMl(remSpace);
+      if (goalDiff) goalDiff.textContent = `Goal: ` + formatLitMl(ch.goalMl);
+    }
+
+    function setupCanvasSize() {
+      const canvas = document.getElementById(`liquid-canvas`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(280, Math.floor(rect.height));
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+    }
+
+    function drawVessel(ctx, x, y, w, h, fillRatio, label, capMl, curMl, goalRatio, tokens) {
+      // Vessel outer container
+      ctx.save();
+      ctx.fillStyle = tokens.surface;
+      ctx.strokeStyle = tokens.ink;
+      ctx.lineWidth = 3;
+
+      // Riso offset shadow behind vessel
+      ctx.fillStyle = tokens.pink;
+      ctx.fillRect(x + 5, y + 5, w, h);
+
+      ctx.fillStyle = tokens.surface;
+      ctx.fillRect(x, y, w, h);
+
+      // Liquid clip region
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x + 2, y + 2, w - 4, h - 4);
+      ctx.clip();
+
+      const clampedRatio = Math.max(0, Math.min(1, fillRatio));
+      const fillHeight = (h - 4) * clampedRatio;
+      const waterTop = y + h - 2 - fillHeight;
+
+      if (fillHeight > 1) {
+        // Liquid wave surface
+        ctx.beginPath();
+        ctx.moveTo(x + 2, y + h);
+        ctx.lineTo(x + 2, waterTop);
+        const waveAmp = clampedRatio > 0.02 && clampedRatio < 0.99 ? 3.5 : 0;
+        const segments = 16;
+        for (let i = 0; i <= segments; i++) {
+          const px = x + 2 + ((w - 4) * i) / segments;
+          const py = waterTop + Math.sin(canvasAnim.wavePhase + i * 0.6) * waveAmp;
+          ctx.lineTo(px, py);
+        }
+        ctx.lineTo(x + w - 2, y + h);
+        ctx.closePath();
+        ctx.fillStyle = tokens.water;
+        ctx.fill();
+
+        // Top meniscus foam stripe
+        ctx.beginPath();
+        for (let i = 0; i <= segments; i++) {
+          const px = x + 2 + ((w - 4) * i) / segments;
+          const py = waterTop + Math.sin(canvasAnim.wavePhase + i * 0.6) * waveAmp;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = tokens.waterFoam;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Graduated gauge tick marks (25%, 50%, 75%)
+      ctx.font = `700 11px "Space Mono", monospace`;
+      ctx.textBaseline = `middle`;
+      ctx.textAlign = `left`;
+      for (let t = 1; t <= 3; t++) {
+        const ratio = t * 0.25;
+        const ty = y + h - h * ratio;
+        ctx.beginPath();
+        ctx.moveTo(x, ty);
+        ctx.lineTo(x + 14, ty);
+        ctx.strokeStyle = tokens.ink;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const tickMl = Math.round(capMl * ratio);
+        const tickStr = tickMl >= 1000 ? (tickMl / 1000) + ` l` : tickMl + ` ml`;
+        ctx.fillStyle = (clampedRatio >= ratio) ? tokens.surface : tokens.ink;
+        ctx.fillText(tickStr, x + 18, ty);
+      }
+
+      // Target goal dashed line
+      if (goalRatio !== null && goalRatio >= 0 && goalRatio <= 1) {
+        const gy = y + h - (h - 4) * goalRatio - 2;
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x - 6, gy);
+        ctx.lineTo(x + w + 6, gy);
+        ctx.strokeStyle = Math.abs(curMl - capMl * goalRatio) < 1 ? tokens.positive : tokens.magenta;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = Math.abs(curMl - capMl * goalRatio) < 1 ? tokens.positive : tokens.magenta;
+        ctx.font = `700 11px "Space Mono", monospace`;
+        ctx.textAlign = `right`;
+        ctx.fillText(`GOAL`, x + w - 8, gy - 9);
+      }
+
+      // Redraw crisp outer border on top
+      ctx.strokeStyle = tokens.ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x, y, w, h);
+
+      // Top label
+      ctx.fillStyle = tokens.ink;
+      ctx.font = `700 13px "Space Mono", monospace`;
+      ctx.textAlign = `center`;
+      ctx.fillText(label, x + w / 2, y - 16);
+
+      // Bottom capacity readout inside canvas
+      const curStr = formatLitMl(curMl);
+      ctx.fillStyle = tokens.primary;
+      ctx.font = `700 14px "Space Mono", monospace`;
+      ctx.fillText(curStr, x + w / 2, y + h + 22);
+
+      ctx.restore();
+    }
+
+    function renderLiquidCanvas() {
+      const canvas = document.getElementById(`liquid-canvas`);
+      if (!canvas) return;
+      setupCanvasSize();
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+
+      if (!canvasAnim.colors) {
+        canvasAnim.colors = getCanvasTokens();
+      }
+      const tokens = canvasAnim.colors;
+      const ch = LAB_CHALLENGES[appState.lab.challengeId] || LAB_CHALLENGES.jug2;
+
+      const targetSupRatio = ch.supplyCapMl > 0 ? appState.lab.supplyMl / ch.supplyCapMl : 0;
+      const targetTgtRatio = ch.targetCapMl > 0 ? appState.lab.targetMl / ch.targetCapMl : 0;
+
+      const reduceMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      const lerpSpeed = reduceMotion ? 1 : 0.14;
+      canvasAnim.supplyVisualRatio += (targetSupRatio - canvasAnim.supplyVisualRatio) * lerpSpeed;
+      canvasAnim.targetVisualRatio += (targetTgtRatio - canvasAnim.targetVisualRatio) * lerpSpeed;
+
+      if (!reduceMotion) {
+        canvasAnim.wavePhase += 0.06;
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      // Clean warm background
+      ctx.fillStyle = tokens.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padX = Math.max(24, w * 0.08);
+      const gap = Math.max(36, w * 0.12);
+      const vesselW = Math.min(180, (w - padX * 2 - gap) / 2);
+      const vesselH = Math.max(180, h - 105);
+      const totalWidth = vesselW * 2 + gap;
+      const startX = (w - totalWidth) / 2;
+      const vesselY = 46;
+
+      const leftX = startX;
+      const rightX = startX + vesselW + gap;
+
+      // Pouring stream animation between vessels
+      if (canvasAnim.streamActive && canvasAnim.streamTimer > 0) {
+        canvasAnim.streamTimer -= 1;
+        const fromX = canvasAnim.streamDir > 0 ? leftX + vesselW : rightX;
+        const toX = canvasAnim.streamDir > 0 ? rightX + vesselW * 0.25 : leftX + vesselW * 0.75;
+        const ctrlX = (fromX + toX) / 2;
+        const startY = vesselY + 14;
+        const endY = vesselY + vesselH - 20;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(fromX, startY);
+        ctx.quadraticCurveTo(ctrlX, startY - 22, toX, endY);
+        ctx.strokeStyle = tokens.water;
+        ctx.lineWidth = 6;
+        ctx.lineCap = `round`;
+        ctx.stroke();
+        ctx.restore();
+
+        if (canvasAnim.streamTimer <= 0) {
+          canvasAnim.streamActive = false;
+        }
+      }
+
+      // Connector label between vessels
+      ctx.fillStyle = tokens.inkSoft;
+      ctx.font = `700 11px "Space Mono", monospace`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`POUR`, leftX + vesselW + gap / 2, vesselY + vesselH / 2 - 10);
+      ctx.fillText(`⇄`, leftX + vesselW + gap / 2, vesselY + vesselH / 2 + 10);
+
+      drawVessel(
+        ctx,
+        leftX,
+        vesselY,
+        vesselW,
+        vesselH,
+        canvasAnim.supplyVisualRatio,
+        `SUPPLY A (` + (ch.supplyCapMl / 1000) + ` l)`,
+        ch.supplyCapMl,
+        appState.lab.supplyMl,
+        null,
+        tokens
+      );
+
+      const goalRatio = ch.goalMl / ch.targetCapMl;
+      drawVessel(
+        ctx,
+        rightX,
+        vesselY,
+        vesselW,
+        vesselH,
+        canvasAnim.targetVisualRatio,
+        `TARGET B (` + ch.name + `)`,
+        ch.targetCapMl,
+        appState.lab.targetMl,
+        goalRatio,
+        tokens
+      );
+
+      ctx.restore();
+      canvasAnim.rafId = requestAnimationFrame(renderLiquidCanvas);
+    }
+
+    function startCanvasLoop() {
+      if (canvasAnim.rafId) {
+        cancelAnimationFrame(canvasAnim.rafId);
+      }
+      renderLiquidCanvas();
+    }
+
+    /* =========================================================================
+       SECTION 5: PRACTICE QUIZ
+       ========================================================================= */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        const card = document.createElement(`article`);
+        card.className = `quiz-card`;
+        card.id = `quiz-card-` + q.id;
+
+        const savedAns = appState.quiz.answers[q.id] || {};
+        const status = appState.quiz.checked[q.id]; // 'correct' | 'wrong' | undefined
+        const hintOpen = Boolean(appState.quiz.hints[q.id]);
+        const solOpen = Boolean(appState.quiz.solutions[q.id]);
+
+        let statusBadgeHtml = `<span class="stamp stamp-yellow">Not Checked</span>`;
+        if (status === `correct`) statusBadgeHtml = `<span class="stamp stamp-positive">Correct</span>`;
+        else if (status === `wrong`) statusBadgeHtml = `<span class="stamp stamp-tertiary">Try Again</span>`;
+
+        let inputsHtml = ``;
+        if (q.type === `single`) {
+          const val = savedAns.val !== undefined ? savedAns.val : ``;
+          const cls = status === `correct` ? `input-success` : (status === `wrong` ? `input-error` : ``);
+          inputsHtml = `
+            <div class="field-group">
+              <label class="field-label" for="input-${q.id}-single">${q.unitLabel}</label>
+              <input class="input-control ${cls}" id="input-${q.id}-single" type="number" min="0" value="${val}" oninput="saveQuizInput('${q.id}', 'single', this.value)" style="width: min(165px, 100%);">
+            </div>
+          `;
+        } else {
+          const valL = savedAns.l !== undefined ? savedAns.l : ``;
+          const valMl = savedAns.ml !== undefined ? savedAns.ml : ``;
+          const cls = status === `correct` ? `input-success` : (status === `wrong` ? `input-error` : ``);
+          inputsHtml = `
+            <div class="field-group">
+              <label class="field-label" for="input-${q.id}-l">Liters (l)</label>
+              <input class="input-control ${cls}" id="input-${q.id}-l" type="number" min="0" value="${valL}" oninput="saveQuizInput('${q.id}', 'l', this.value)" style="width: min(120px, 100%);">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-${q.id}-ml">Milliliters (ml)</label>
+              <input class="input-control ${cls}" id="input-${q.id}-ml" type="number" min="0" max="999" value="${valMl}" oninput="saveQuizInput('${q.id}', 'ml', this.value)" style="width: min(140px, 100%);">
+            </div>
+          `;
+        }
+
+        const feedbackText = status === `correct`
+          ? `Spot on! Well done.`
+          : (status === `wrong` ? `Not quite—check your 1000 ml = 1 l regrouping or use a hint.` : ``);
+        const feedbackCls = status === `correct` ? `is-correct` : (status === `wrong` ? `is-wrong` : ``);
+
+        card.innerHTML = `
+          <div class="quiz-card-top">
+            <span class="stamp">Question ${idx + 1} &middot; ${q.category}</span>
+            ${statusBadgeHtml}
+          </div>
+          <p class="prose" style="font-weight: 600;">${q.prompt}</p>
+          <div class="quiz-answer-row">
+            <div class="quiz-input-wrap">${inputsHtml}</div>
+            <button type="button" class="btn btn-primary" onclick="checkQuizQuestion('${q.id}')">Check Answer</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleQuizHint('${q.id}')">${hintOpen ? `Hide Hint` : `Show Hint`}</button>
+            <button type="button" class="btn btn-outline" onclick="toggleQuizSolution('${q.id}')">${solOpen ? `Hide Solution` : `Worked Solution`}</button>
+          </div>
+          <div class="quiz-feedback ${feedbackCls}" id="feedback-${q.id}" aria-live="polite">${feedbackText}</div>
+          <div class="quiz-hint-box ${hintOpen ? `is-visible` : ``}" id="hint-${q.id}">
+            <span class="kicker">Hint</span>
+            <p class="prose" style="margin: 0;">${q.hint}</p>
+          </div>
+          <div class="quiz-solution-box ${solOpen ? `is-visible` : ``}" id="solution-${q.id}">
+            <span class="kicker">Worked Solution</span>
+            <p class="mono-num" style="margin: 0; font-size: 0.95rem;">${q.solution}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateQuizScoreboard();
+    }
+
+    function saveQuizInput(qId, field, value) {
+      if (!appState.quiz.answers[qId]) appState.quiz.answers[qId] = {};
+      if (field === `single`) appState.quiz.answers[qId].val = value;
+      if (field === `l`) appState.quiz.answers[qId].l = value;
+      if (field === `ml`) appState.quiz.answers[qId].ml = value;
+      persistState();
+    }
+
+    function checkQuizQuestion(qId) {
+      const q = QUIZ_QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+
+      let isCorrect = false;
+      if (q.type === `single`) {
+        const el = document.getElementById(`input-` + qId + `-single`);
+        const raw = el ? el.value.trim() : ``;
+        if (raw === ``) {
+          const fb = document.getElementById(`feedback-` + qId);
+          if (fb) {
+            fb.textContent = `Please enter a number before checking.`;
+            fb.className = `quiz-feedback is-wrong`;
+          }
+          return;
+        }
+        const val = parseInt(raw, 10);
+        saveQuizInput(qId, `single`, raw);
+        isCorrect = val === q.answerMl;
+      } else {
+        const elL = document.getElementById(`input-` + qId + `-l`);
+        const elMl = document.getElementById(`input-` + qId + `-ml`);
+        const rawL = elL ? elL.value.trim() : ``;
+        const rawMl = elMl ? elMl.value.trim() : ``;
+        if (rawL === `` && rawMl === ``) {
+          const fb = document.getElementById(`feedback-` + qId);
+          if (fb) {
+            fb.textContent = `Please enter liters and milliliters before checking.`;
+            fb.className = `quiz-feedback is-wrong`;
+          }
+          return;
+        }
+        const lNum = parseInt(rawL || `0`, 10);
+        const mlNum = parseInt(rawMl || `0`, 10);
+        saveQuizInput(qId, `l`, rawL);
+        saveQuizInput(qId, `ml`, rawMl);
+        isCorrect = (lNum === q.answerL && mlNum === q.answerMl);
+      }
+
+      appState.quiz.checked[qId] = isCorrect ? `correct` : `wrong`;
+      if (isCorrect) {
+        appState.quiz.solutions[qId] = true;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function toggleQuizHint(qId) {
+      appState.quiz.hints[qId] = !appState.quiz.hints[qId];
+      renderQuiz();
+      persistState();
+    }
+
+    function toggleQuizSolution(qId) {
+      appState.quiz.solutions[qId] = !appState.quiz.solutions[qId];
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizScoreboard() {
+      const total = QUIZ_QUESTIONS.length;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        if (appState.quiz.checked[q.id] === `correct`) correctCount += 1;
+      });
+      const pct = Math.round((correctCount / total) * 100);
+
+      const scoreEl = document.getElementById(`quiz-score-display`);
+      const accEl = document.getElementById(`quiz-accuracy-badge`);
+      const barEl = document.getElementById(`quiz-progress-bar`);
+
+      if (scoreEl) scoreEl.textContent = correctCount + ` / ` + total + ` Correct`;
+      if (accEl) accEl.textContent = pct + `% Complete`;
+      if (barEl) barEl.style.width = pct + `%`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Quiz`;
+      }
+      appState.quiz = { answers: {}, checked: {}, hints: {}, solutions: {} };
+      renderQuiz();
+      persistState();
+    }
+
+    /* =========================================================================
+       INITIALIZATION & STATE RESTORE
+       ========================================================================= */
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+
+      if (saved.selectedScaleVessel && SCALE_VESSELS[saved.selectedScaleVessel]) {
+        appState.selectedScaleVessel = saved.selectedScaleVessel;
+      }
+      if (saved.convMode === `l2ml` || saved.convMode === `ml2l`) {
+        appState.convMode = saved.convMode;
+      }
+      if (typeof saved.convL === `number`) appState.convL = saved.convL;
+      if (typeof saved.convMl === `number`) appState.convMl = saved.convMl;
+      if (typeof saved.convTotalMl === `number`) appState.convTotalMl = saved.convTotalMl;
+
+      if (saved.regroupPreset) appState.regroupPreset = saved.regroupPreset;
+      if (typeof saved.regroupStep === `number`) appState.regroupStep = saved.regroupStep;
+      if (saved.regroupCustom && typeof saved.regroupCustom === `object`) {
+        appState.regroupCustom = saved.regroupCustom;
+      }
+
+      if (saved.lab && typeof saved.lab === `object`) {
+        if (saved.lab.challengeId && LAB_CHALLENGES[saved.lab.challengeId]) {
+          appState.lab.challengeId = saved.lab.challengeId;
+        }
+        if (typeof saved.lab.potMl === `number`) appState.lab.potMl = saved.lab.potMl;
+        if (typeof saved.lab.supplyMl === `number`) appState.lab.supplyMl = saved.lab.supplyMl;
+        if (typeof saved.lab.targetMl === `number`) appState.lab.targetMl = saved.lab.targetMl;
+        if (Array.isArray(saved.lab.logs) && saved.lab.logs.length > 0) {
+          appState.lab.logs = saved.lab.logs.slice(0, 4);
+        }
+      }
+
+      if (saved.quiz && typeof saved.quiz === `object`) {
+        appState.quiz.answers = saved.quiz.answers || {};
+        appState.quiz.checked = saved.quiz.checked || {};
+        appState.quiz.hints = saved.quiz.hints || {};
+        appState.quiz.solutions = saved.quiz.solutions || {};
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        }
+      } catch (err) {
+        /* fallback to defaults */
+      }
+
+      // Sync Scale Explorer
+      selectScaleVessel(appState.selectedScaleVessel);
+
+      // Sync Conversion Bridge inputs & mode
+      const inL = document.getElementById(`conv-input-l`);
+      const inMl = document.getElementById(`conv-input-ml`);
+      const inTot = document.getElementById(`conv-input-totalml`);
+      if (inL) inL.value = appState.convL;
+      if (inMl) inMl.value = appState.convMl;
+      if (inTot) inTot.value = appState.convTotalMl;
+      setConversionMode(appState.convMode);
+
+      // Sync Regroup Explorer
+      const savedStep = appState.regroupStep;
+      loadRegroupPreset(appState.regroupPreset);
+      appState.regroupStep = savedStep;
+      renderRegroupBoard();
+
+      // Sync Canvas Lab
+      const chSel = document.getElementById(`lab-challenge-select`);
+      if (chSel) chSel.value = appState.lab.challengeId;
+      selectLabPot(appState.lab.potMl);
+      const list = document.getElementById(`lab-pour-log`);
+      if (list) {
+        list.innerHTML = ``;
+        appState.lab.logs.forEach(function (item) {
+          const li = document.createElement(`li`);
+          li.textContent = item;
+          list.appendChild(li);
+        });
+      }
+      updateLabReadouts();
+      const ch = LAB_CHALLENGES[appState.lab.challengeId];
+      if (ch) checkLabGoal(ch);
+      startCanvasLoop();
+
+      // Sync Quiz
+      renderQuiz();
+
+      // Render Lucide Icons
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      window.addEventListener(`resize`, setupCanvasSize);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
