@@ -1,4 +1,4 @@
-// Add one object per lesson. Keep href paths relative to index.html.
+// Chapter cards are generated from this registry by the landing page.
 export const chapters = [
   {
     id: 'plane-surfaces',
@@ -19,5 +19,55 @@ export const chapters = [
     theme: 'multiplication',
     icon: '×',
     art: ['6 × 4', '24', '÷']
+  },
+  {
+    id: 'fractions-decimals-percentages',
+    label: 'CHAPTER 06',
+    title: 'Fractions, Decimals & Percentages',
+    description: 'See how fractions, decimals and percentages describe parts of a whole with visual activities and practice.',
+    href: './chapterfiles/6%20-%20Fraction,%20Decimal%20and%20Percentage.html',
+    theme: 'fractions',
+    icon: '½',
+    art: ['½', '0.5', '50%']
+  },
+  {
+    id: 'capacity',
+    label: 'LESSON 10',
+    title: 'Capacity',
+    description: 'Learn liters and milliliters, convert units, measure liquids and solve everyday capacity problems.',
+    href: './chapterfiles/10%20-%20Capacity.html',
+    theme: 'measurement',
+    icon: '♧',
+    art: ['1 L', '500 ml', '💧']
+  },
+  {
+    id: 'weight',
+    label: 'LESSON 11',
+    title: 'Weight',
+    description: 'Explore grams, kilograms and quintals, use weighing tools, convert units and practise calculations.',
+    href: './chapterfiles/11%20Weight.html',
+    theme: 'measurement',
+    icon: '⚖',
+    art: ['g', 'kg', 'q']
+  },
+  {
+    id: 'perimeter-area',
+    label: 'CHAPTER 12',
+    title: 'Perimeter & Area',
+    description: 'Measure the boundary around shapes and the space inside them using interactive visual activities.',
+    href: './chapterfiles/12%20Perimeter%20and%20Area.html',
+    theme: 'geometry',
+    icon: '▱',
+    art: ['P', 'A', '□']
+  },
+  {
+    id: 'algebra',
+    label: 'CHAPTER 15',
+    title: 'Algebra',
+    description: 'Meet variables, expressions and equations, then solve number mysteries with interactive activities.',
+    href: './chapterfiles/15%20Algebra.html',
+    theme: 'general',
+    icon: 'x',
+    art: ['x', '+', '=']
   }
 ];
