@@ -1,1 +1,402 @@
-Welcome Class 4
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a3b" />
+  <title>Maths Magic — Class 4</title>
+  <style>
+    :root {
+      --navy: #101a3b;
+      --ink: #182448;
+      --muted: #65708f;
+      --pink: #ff719b;
+      --yellow: #ffd66e;
+      --cyan: #72e1e8;
+      --violet: #a995ff;
+      --paper: #fffdf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    .hero {
+      min-height: 760px;
+      min-height: min(900px, 100svh);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(90, 112, 206, .45), transparent 30%),
+        radial-gradient(circle at 85% 72%, rgba(131, 83, 190, .35), transparent 28%),
+        linear-gradient(135deg, #101a3b 0%, #182653 48%, #30265d 100%);
+    }
+    #name-cloud {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      display: block;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 180px;
+      background: linear-gradient(transparent, rgba(16,26,59,.75));
+      z-index: -1;
+      pointer-events: none;
+    }
+    .topbar {
+      width: min(1180px, calc(100% - 44px));
+      margin: auto;
+      padding: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--yellow), var(--pink));
+      color: #282044; font-size: 23px; box-shadow: 0 8px 25px #080e2866;
+    }
+    .brand span:last-child { font-size: 18px; }
+    .top-note {
+      color: #d7defd; font-size: 13px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-content {
+      width: min(1180px, calc(100% - 44px));
+      margin: 62px auto 0;
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
+      border: 1px solid #ffffff38; border-radius: 999px;
+      background: #ffffff12; color: #e8eaff; font-size: 12px;
+      font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      max-width: 660px; margin: 22px 0 16px;
+      font-size: clamp(48px, 7.5vw, 92px);
+      line-height: .98; letter-spacing: -.075em; font-weight: 950;
+      text-shadow: 0 8px 35px #080e2855;
+    }
+    h1 .highlight {
+      display: block;
+      background: linear-gradient(90deg, #ffe28a, #ff9fbc 48%, #9eeef0);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-copy {
+      max-width: 440px; color: #d8def8; font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.65; margin: 0 0 28px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; pointer-events: auto; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 52px; padding: 0 22px; border-radius: 16px; border: 0;
+      text-decoration: none; font-weight: 900; cursor: pointer; transition: .2s ease;
+    }
+    .btn-primary {
+      color: #252044; background: linear-gradient(135deg, #ffe28a, #ffb4a2);
+      box-shadow: 0 12px 28px #070d2855;
+    }
+    .btn-secondary { color: white; background: #ffffff14; border: 1px solid #ffffff42; }
+    .btn:hover { transform: translateY(-3px); filter: brightness(1.05); }
+    .cloud-hint {
+      position: absolute; right: max(24px, calc((100vw - 1180px)/2)); bottom: 34px;
+      z-index: 2; color: #d7def5; font-size: 12px; letter-spacing: .04em;
+      background: #ffffff12; border: 1px solid #ffffff26; padding: 10px 14px;
+      border-radius: 999px; backdrop-filter: blur(10px);
+    }
+    .scroll-cue {
+      position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+      color: #cbd3f3; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 9px; opacity: .8;
+    }
+    .scroll-cue i { width: 22px; height: 32px; border: 1px solid #ffffff70; border-radius: 99px; position: relative; }
+    .scroll-cue i::after { content: ""; position: absolute; width: 3px; height: 6px; border-radius: 9px; background: white; top: 6px; left: 8px; animation: scroll 1.5s infinite; }
+    @keyframes scroll { to { transform: translateY(10px); opacity: 0; } }
+
+    .section { width: min(1120px, calc(100% - 40px)); margin: auto; padding: 88px 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 36px; }
+    .kicker { color: #8a6ce0; text-transform: uppercase; font-weight: 900; font-size: 12px; letter-spacing: .14em; }
+    h2 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -.055em; margin: 10px 0; color: #1d2850; }
+    .section-head p { color: var(--muted); line-height: 1.7; margin: 0; }
+    .adventures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .adventure {
+      position: relative; overflow: hidden; min-height: 205px; padding: 24px;
+      border-radius: 26px; text-decoration: none; color: #20294b;
+      border: 1px solid #e9eaf2; box-shadow: 0 12px 35px #26335b0b;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .adventure:hover { transform: translateY(-7px) rotate(-.5deg); box-shadow: 0 20px 45px #26335b18; }
+    .adventure .emoji { font-size: 42px; display: block; margin-bottom: 18px; }
+    .adventure h3 { margin: 0 0 7px; font-size: 20px; letter-spacing: -.04em; }
+    .adventure p { margin: 0; color: #65708c; font-size: 14px; line-height: 1.5; }
+    .adventure::after { content: attr(data-symbol); position: absolute; right: 14px; bottom: -26px; font-size: 110px; opacity: .12; transform: rotate(-12deg); }
+    .a1 { background: #fff1ce; } .a2 { background: #dff7f3; } .a3 { background: #eee8ff; }
+    .a4 { background: #ffe6ec; } .a5 { background: #e3efff; } .a6 { background: #e9f5d9; }
+    .challenge {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center;
+      background: #f0edff; border-radius: 32px; padding: clamp(26px, 5vw, 52px);
+    }
+    .challenge h2 { margin-top: 8px; }
+    .challenge p { color: #66708c; line-height: 1.7; }
+    .question-card {
+      background: white; padding: 26px; border-radius: 24px; text-align: center;
+      box-shadow: 0 14px 40px #423b7517; transform: rotate(2deg);
+    }
+    .question-card small { color: #8b79d7; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .question { font-size: 42px; font-weight: 950; letter-spacing: -.06em; margin: 16px 0; color: #242d54; }
+    .answers { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+    .answer {
+      border: 1px solid #e5e6ef; background: #fafaff; color: #333d61;
+      padding: 10px 17px; border-radius: 12px; font-weight: 900; cursor: pointer;
+    }
+    .answer:hover { background: #e8e3ff; border-color: #b6a6ff; }
+    #feedback { min-height: 24px; font-size: 13px; font-weight: 800; margin-top: 13px; color: #6d5ac4; }
+    footer { padding: 30px 20px; text-align: center; color: #7b829b; font-size: 13px; border-top: 1px solid #ececf2; }
+    @media (max-width: 760px) {
+      .hero { min-height: 820px; }
+      .top-note { display: none; }
+      .hero-content { margin-top: 62px; }
+      .hero-copy { max-width: 350px; }
+      .cloud-hint { bottom: 70px; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
+      .scroll-cue { display: none; }
+      .adventures { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .adventure { min-height: 190px; padding: 18px; }
+      .challenge { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px) {
+      .hero { min-height: 790px; }
+      .topbar, .hero-content { width: calc(100% - 32px); }
+      .hero-content { margin-top: 48px; }
+      .adventures { grid-template-columns: 1fr 1fr; }
+      .adventure h3 { font-size: 16px; }
+      .adventure p { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <canvas id="name-cloud" aria-label="Animated 3D cloud of student names"></canvas>
+    <nav class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>Maths Magic</span></div>
+      <div class="top-note">A little learning · A lot of wonder</div>
+    </nav>
+
+    <main class="hero-content">
+      <div class="eyebrow">✦ Class 4 · The adventure starts here</div>
+      <h1>Big ideas.<span class="highlight">Brilliant minds.</span></h1>
+      <p class="hero-copy">Welcome to our magical maths classroom! Explore numbers, solve puzzles, and discover how much fun learning can be.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#adventures">Explore Maths <span>↗</span></a>
+        <a class="btn btn-secondary" href="#challenge">Try a challenge <span>✦</span></a>
+      </div>
+    </main>
+    <div class="cloud-hint">✧ Our class, floating together in 3D ✧</div>
+    <div class="scroll-cue"><i></i> Scroll to explore</div>
+  </header>
+
+  <section class="section" id="adventures">
+    <div class="section-head">
+      <div class="kicker">Choose your next adventure</div>
+      <h2>Maths is everywhere!</h2>
+      <p>Every topic is a new world to explore. Pick a path and become a maths explorer.</p>
+    </div>
+    <div class="adventures">
+      <a class="adventure a1" href="#challenge" data-symbol="123"><span class="emoji">🔢</span><h3>Number Kingdom</h3><p>Meet big numbers and discover their secrets.</p></a>
+      <a class="adventure a2" href="#challenge" data-symbol="+"><span class="emoji">🏝️</span><h3>Addition Island</h3><p>Bring numbers together and make a bigger total.</p></a>
+      <a class="adventure a3" href="#challenge" data-symbol="×"><span class="emoji">⛰️</span><h3>Multiplication Mountain</h3><p>Climb the times tables, one step at a time.</p></a>
+      <a class="adventure a4" href="#challenge" data-symbol="÷"><span class="emoji">🌳</span><h3>Division Forest</h3><p>Share fairly and solve clever puzzles.</p></a>
+      <a class="adventure a5" href="#challenge" data-symbol="△"><span class="emoji">🚀</span><h3>Geometry Galaxy</h3><p>Discover shapes, patterns and amazing angles.</p></a>
+      <a class="adventure a6" href="#challenge" data-symbol="📏"><span class="emoji">📏</span><h3>Measurement World</h3><p>Explore length, weight, time and capacity.</p></a>
+    </div>
+  </section>
+
+  <section class="section" id="challenge" style="padding-top:0">
+    <div class="challenge">
+      <div>
+        <div class="kicker">A tiny brain workout</div>
+        <h2>Ready for today's challenge?</h2>
+        <p>Take a guess, give it a try, and keep your maths mind shining. Every great mathematician starts with one question!</p>
+      </div>
+      <div class="question-card">
+        <small>Quick maths challenge</small>
+        <div class="question">8 × 7 = ?</div>
+        <div class="answers">
+          <button class="answer" data-answer="54">54</button>
+          <button class="answer" data-answer="56">56</button>
+          <button class="answer" data-answer="64">64</button>
+        </div>
+        <div id="feedback" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Made with ✦ for curious Class 4 mathematicians.</footer>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+    import { students } from './students.js';
+
+    const canvas = document.querySelector('#name-cloud');
+    const hero = document.querySelector('.hero');
+    const isMobile = matchMedia('(max-width: 760px)').matches;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+    renderer.setSize(hero.clientWidth, hero.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, hero.clientWidth / hero.clientHeight, 0.1, 100);
+    camera.position.z = 18;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 2.1));
+    const keyLight = new THREE.PointLight(0xffffff, 2.2);
+    keyLight.position.set(2, 7, 10);
+    scene.add(keyLight);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const palette = ['#ffd66e', '#ff83a8', '#7ce5e7', '#b6a2ff', '#ffffff', '#a9edbd', '#ffad72'];
+    const names = (Array.isArray(students) ? students : [])
+      .map(name => String(name).trim()).filter(Boolean);
+
+    // Use demo labels only until the teacher replaces the sample roster.
+    const roster = names.length ? names : ['Add names in students.js', 'Your class name cloud', 'Maths Magic'];
+
+    function makeNameSprite(label, color, index) {
+      const isHint = label.length > 23;
+      const fontSize = isHint ? 38 : 54;
+      const padding = 28;
+      const measure = document.createElement('canvas');
+      const ctx = measure.getContext('2d');
+      ctx.font = `900 ${fontSize}px Trebuchet MS, Arial, sans-serif`;
+      const width = Math.ceil(ctx.measureText(label).width + padding * 2);
+      const height = fontSize + padding * 1.6;
+      measure.width = width * 2;
+      measure.height = height * 2;
+      const c = measure.getContext('2d');
+      c.scale(2, 2);
+      c.font = `900 ${fontSize}px Trebuchet MS, Arial, sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.shadowColor = color;
+      c.shadowBlur = 18;
+      c.lineWidth = 5;
+      c.strokeStyle = 'rgba(15, 23, 55, .45)';
+      c.strokeText(label, width / 2, height / 2 + 1);
+      c.fillStyle = color;
+      c.fillText(label, width / 2, height / 2);
+
+      const texture = new THREE.CanvasTexture(measure);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
+      const sprite = new THREE.Sprite(material);
+      const scale = isHint ? 0.0046 : 0.0042;
+      sprite.scale.set(width * scale, height * scale, 1);
+      sprite.userData = {
+        baseX: (Math.random() - .5) * (isMobile ? 12 : 22),
+        baseY: (Math.random() - .5) * (isMobile ? 9 : 11),
+        baseZ: (Math.random() - .5) * 5,
+        phase: Math.random() * Math.PI * 2,
+        speed: .25 + Math.random() * .35,
+        index
+      };
+      group.add(sprite);
+      return sprite;
+    }
+
+    const sprites = roster.map((name, i) => makeNameSprite(name, palette[i % palette.length], i));
+
+    // Decorative floating maths symbols add depth without competing with names.
+    const symbols = ['+', '×', '÷', '=', 'π', '△', '7', '9'];
+    const symbolSprites = [];
+    symbols.forEach((symbol, i) => {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.font = '900 82px Arial';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = palette[(i + 2) % palette.length];
+      ctx.globalAlpha = .38;
+      ctx.fillText(symbol, 64, 66);
+      const texture = new THREE.CanvasTexture(c);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
+      sprite.scale.set(.75, .75, 1);
+      sprite.position.set((Math.random() - .5) * 22, (Math.random() - .5) * 13, -2 - Math.random() * 3);
+      sprite.userData.phase = Math.random() * 6;
+      group.add(sprite);
+      symbolSprites.push(sprite);
+    });
+
+    let pointerX = 0, pointerY = 0;
+    hero.addEventListener('pointermove', event => {
+      const rect = hero.getBoundingClientRect();
+      pointerX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+      pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+    }, { passive: true });
+
+    function resize() {
+      const w = hero.clientWidth, h = hero.clientHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(hero);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = reducedMotion ? 0 : clock.getElapsedTime();
+      sprites.forEach((sprite, i) => {
+        const d = sprite.userData;
+        sprite.position.x = d.baseX + Math.sin(t * d.speed + d.phase) * .42;
+        sprite.position.y = d.baseY + Math.cos(t * d.speed * .8 + d.phase) * .32;
+        sprite.position.z = d.baseZ;
+        sprite.material.rotation = Math.sin(t * .35 + d.phase) * .035;
+      });
+      symbolSprites.forEach(sprite => {
+        sprite.position.y += reducedMotion ? 0 : Math.sin(t * .45 + sprite.userData.phase) * .0018;
+        sprite.material.rotation = Math.sin(t * .25 + sprite.userData.phase) * .08;
+      });
+      group.rotation.y += ((pointerX * .075) - group.rotation.y) * .025;
+      group.rotation.x += ((-pointerY * .045) - group.rotation.x) * .025;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    document.querySelectorAll('.answer').forEach(button => {
+      button.addEventListener('click', () => {
+        const feedback = document.querySelector('#feedback');
+        const correct = button.dataset.answer === '56';
+        feedback.textContent = correct ? '🎉 Brilliant! 8 × 7 = 56!' : '✨ Good try! Have another go.';
+        feedback.style.color = correct ? '#21966b' : '#8a6ce0';
+      });
+    });
+  </script>
+</body>
+</html>
