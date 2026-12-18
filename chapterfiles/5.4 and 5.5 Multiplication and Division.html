@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>Grade 4 Mathematics — Chapter 5: Multiplication &amp; Division</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Semantic & Soft Ink Fills */
+      --positive: #0d6e49;
+      --positive-bg: #dff5ec;
+      --warning: #8f5300;
+      --warning-bg: #fff2cc;
+      --error-bg: #fde8e9;
+      --blue-tint: #e3f2fc;
+      --magenta-tint: #fce5f2;
+      --orange-tint: #fceae1;
+      --focus: #006aa8;
+
+      /* Fonts */
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --ink-border-thin: 1.5px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-outline: 3px 3px 0 var(--outline);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.4rem, 1.3rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography & Riso Treatments */
+    h1, h2, h3, h4, p { margin: 0; }
+
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 18ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 600;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      line-height: 1.2;
+    }
+
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline);
+    }
+
+    .stamp-navy {
+      background: var(--on-surface);
+      color: var(--on-primary);
+    }
+
+    .kicker-magenta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .mono-fig {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Riso Ink Block */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-blue {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-yellow {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    /* Buttons */
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm-outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+
+    .btn-outline[aria-pressed="true"],
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .input-box {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    select.input-box {
+      padding-right: var(--space-xl);
+    }
+
+    .input-box:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--offset-sm);
+    }
+
+    input[type="range"].riso-range {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .masthead-intro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      box-shadow: 2px 2px 0 var(--outline);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(1px, 1px);
+    }
+
+    .key-figures-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.35rem);
+      line-height: 1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    /* Explainer Cards Grid */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+
+    .concept-card-wrap {
+      container-type: inline-size;
+      display: flex;
+    }
+
+    .concept-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .concept-card-wrap:nth-child(even) .concept-card {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .concept-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .concept-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .concept-stage {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Repeated Addition Visuals */
+    .groups-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .group-pill {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      min-width: 78px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .group-pill.active-group {
+      background: var(--blue-tint);
+      box-shadow: 2px 2px 0 var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .dot-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      max-width: 92px;
+    }
+
+    .dot-unit {
+      width: 0.5625rem;
+      height: 0.5625rem;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+    }
+
+    .group-pill.active-group .dot-unit {
+      background: var(--data-2);
+    }
+
+    .equation-banner {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    /* Standard Algorithm Table */
+    .algo-grid {
+      display: inline-grid;
+      gap: 2px;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      margin: 0 auto;
+    }
+
+    .algo-cell {
+      width: 2.2rem;
+      height: 2.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-radius: var(--rounded);
+    }
+
+    .algo-head {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      height: 1.5rem;
+      border-bottom: 1.5px solid var(--outline-variant);
+    }
+
+    .algo-carry {
+      font-size: 0.75rem;
+      height: 1.4rem;
+      color: var(--tertiary);
+    }
+
+    .algo-rule {
+      grid-column: 1 / -1;
+      height: 2px;
+      background: var(--outline);
+      margin: 2px 0;
+    }
+
+    .algo-highlight-blue {
+      background: var(--blue-tint);
+      color: var(--primary);
+    }
+
+    .algo-highlight-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline);
+    }
+
+    .algo-highlight-magenta {
+      background: var(--magenta-tint);
+      color: var(--tertiary);
+    }
+
+    /* Mini Lattice Card */
+    .mini-lattice-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-lattice-svg {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Repeated Subtraction Bar */
+    .sub-track {
+      display: flex;
+      height: 36px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+
+    .sub-chunk {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-right: 1.5px solid var(--outline);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .sub-chunk:last-child { border-right: none; }
+    .sub-chunk-taken { background: var(--blue-tint); color: var(--on-surface); }
+    .sub-chunk-rem { background: var(--primary-container); color: var(--on-primary-container); }
+    .sub-chunk-left { background: var(--surface-container-low); color: var(--on-surface-variant); }
+
+    .sub-log {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .sub-step-chip {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      padding: 2px var(--space-sm);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+
+    /* Division Anatomy Diagram */
+    .div-anatomy-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .term-badge {
+      padding: var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .term-dividend { background: var(--blue-tint); }
+    .term-divisor { background: var(--magenta-tint); }
+    .term-quotient { background: var(--positive-bg); }
+    .term-remainder { background: var(--primary-container); }
+
+    .dot-groups-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .dot-row-pill {
+      display: inline-flex;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--rounded);
+      background: var(--blue-tint);
+    }
+
+    .dot-rem-pill {
+      display: inline-flex;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px dashed var(--tertiary);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+    }
+
+    .dot-rem-unit {
+      width: 0.5625rem;
+      height: 0.5625rem;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+    }
+
+    /* Verification Formula Box */
+    .verify-formula-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .status-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .status-bad {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Canvas Playground */
+    .playground-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .canvas-stage-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      min-height: 440px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #math-canvas {
+      display: block;
+      width: 100%;
+      height: 440px;
+      cursor: pointer;
+    }
+
+    .playground-controls-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .dual-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .partial-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .partial-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      background: var(--surface-container-low);
+    }
+
+    .partial-item.is-active {
+      border-color: var(--outline);
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+
+    /* Practice Quiz */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .quiz-progress-track {
+      flex: 1 1 220px;
+      height: 16px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-card:nth-child(even) {
+      box-shadow: var(--offset-blue);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: translate(1px, -1px);
+    }
+
+    .quiz-opt-btn.opt-selected-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .quiz-opt-btn.opt-selected-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-opt-btn.opt-reveal-correct {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid currentColor;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .solution-drawer {
+      padding: var(--space-md);
+      border-top: 2px solid var(--outline);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .solution-steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 420px) {
+      .dual-inputs { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .masthead { grid-template-columns: 1fr; }
+      .playground-shell { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .key-figures-stack { grid-template-columns: 1fr; }
+      .dual-inputs { grid-template-columns: 1fr; }
+      .canvas-wrapper { min-height: 340px; }
+      #math-canvas { height: 340px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-intro">
+        <span class="stamp">Grade 4 Mathematics · Chapter 5</span>
+        <h1 class="misregister display-title">Multiplication &amp; Division</h1>
+        <p class="prose">
+          Basic operations unlock how quantities scale up and split apart cleanly.
+          Explore <span class="highlight-flood">six core strategies</span> from repeated
+          addition to the division check formula, manipulate arrays and lattice grids on a
+          live canvas, and test your skills with worked Grade 4 problems.
+        </p>
+        <nav class="nav-strip" aria-label="Chapter sections">
+          <a class="nav-link" href="#concepts">1. Six Key Concepts</a>
+          <a class="nav-link" href="#playground">2. Canvas Playground</a>
+          <a class="nav-link" href="#quiz">3. Practice Quiz</a>
+        </nav>
+      </div>
+
+      <aside class="key-figures-stack" aria-label="Chapter key relationships">
+        <div class="stat-tile">
+          <span class="kicker-magenta">Inverse Pair</span>
+          <span class="stat-value mono-fig">a × b ↔ ÷</span>
+          <span class="prose-muted">Multiplication combines equal groups; division shares them back.</span>
+        </div>
+        <div class="stat-tile">
+          <span class="kicker-magenta">Remainder Rule</span>
+          <span class="stat-value mono-fig">R &lt; Divisor</span>
+          <span class="prose-muted">Leftovers can never equal or exceed the divisor.</span>
+        </div>
+        <div class="stat-tile">
+          <span class="kicker-magenta">Golden Check</span>
+          <span class="stat-value mono-fig">D = d×Q+R</span>
+          <span class="prose-muted">Verify any division in seconds using multiplication and addition.</span>
+        </div>
+        <div class="stat-tile">
+          <span class="kicker-magenta">Model Problem</span>
+          <span class="stat-value mono-fig">345 × 45</span>
+          <span class="prose-muted">45 soaps per carton across 345 cartons equals 15,525 soaps.</span>
+        </div>
+      </aside>
+    </header>
+
+    <!-- SECTION 1: SIX INTERACTIVE VISUAL EXPLAINER CARDS -->
+    <section id="concepts" class="section-block" aria-labelledby="concepts-heading">
+      <div class="section-head">
+        <span class="stamp">Part 01 · Interactive Concept Cards</span>
+        <h2 id="concepts-heading" class="misregister section-title">Six Ways to See Multiplication &amp; Division</h2>
+        <p class="prose-muted">
+          Step through each mechanism below. Adjust the numbers, add or subtract one group at a time,
+          and observe how place value drives every algorithm.
+        </p>
+      </div>
+
+      <div class="concepts-grid">
+
+        <!-- CARD 1: REPEATED ADDITION -->
+        <article class="concept-card-wrap">
+          <div class="concept-card">
+            <div class="concept-top">
+              <div class="concept-header-row">
+                <span class="kicker-magenta">Concept 01 · Foundation</span>
+                <span class="stamp stamp-yellow">Repeated Addition</span>
+              </div>
+              <h3 class="subhead">Multiplication Counts Equal Groups Fast</h3>
+              <p class="prose-muted">
+                When every group holds the exact same count, adding the group size over and over
+                gives the same total as multiplying <strong>Groups × Items per Group</strong>.
+              </p>
+            </div>
+
+            <div class="concept-stage">
+              <div class="controls-row">
+                <div class="field">
+                  <label class="field-label" for="rep-groups">Groups (2–6)</label>
+                  <input class="input-box" id="rep-groups" type="number" min="2" max="6" value="4" oninput="updateRepeatedAddition()">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="rep-size">Items Each (2–15)</label>
+                  <input class="input-box" id="rep-size" type="number" min="2" max="15" value="12" oninput="updateRepeatedAddition()">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="stepRepeatedAddition()">
+                  <i data-lucide="plus"></i> Add Next Group
+                </button>
+                <button type="button" class="btn btn-outline" onclick="resetRepeatedAddition()">Reset</button>
+              </div>
+
+              <div id="rep-groups-visual" class="groups-cluster" aria-live="polite"></div>
+              <div id="rep-equation" class="equation-banner" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: STANDARD ALGORITHM -->
+        <article class="concept-card-wrap">
+          <div class="concept-card">
+            <div class="concept-top">
+              <div class="concept-header-row">
+                <span class="kicker-magenta">Concept 02 · Place Value</span>
+                <span class="stamp">Standard Algorithm</span>
+              </div>
+              <h3 class="subhead">Multiply by Ones, Then Tens, Then Add</h3>
+              <p class="prose-muted">
+                To multiply multi-digit numbers vertically, split the bottom factor by place value.
+                Always write a <span class="highlight-flood">0 placeholder</span> in the ones column
+                before multiplying by the tens digit!
+              </p>
+            </div>
+
+            <div class="concept-stage">
+              <div class="controls-row">
+                <div class="field">
+                  <label class="field-label" for="std-preset">Problem Preset</label>
+                  <select class="input-box" id="std-preset" onchange="setStdPreset(this.value)">
+                    <option value="24x13">24 × 13 (2-Digit × 2-Digit)</option>
+                    <option value="345x45" selected>345 × 45 (Soap Cartons)</option>
+                    <option value="128x32">128 × 32 (3-Digit × 2-Digit)</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="nextStdStep()">
+                  <i data-lucide="arrow-right"></i> Next Step
+                </button>
+                <button type="button" class="btn btn-outline" onclick="resetStdStep()">Reset</button>
+              </div>
+
+              <div id="std-algo-board" style="text-align:center; overflow-x:auto;"></div>
+              <div id="std-algo-caption" class="equation-banner" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: LATTICE MULTIPLICATION -->
+        <article class="concept-card-wrap">
+          <div class="concept-card">
+            <div class="concept-top">
+              <div class="concept-header-row">
+                <span class="kicker-magenta">Concept 03 · Diagonal Grid</span>
+                <span class="stamp">Lattice Multiplication</span>
+              </div>
+              <h3 class="subhead">Diagonals Automatically Align Place Values</h3>
+              <p class="prose-muted">
+                Each box holds one single-digit product split into <strong>Tens (upper)</strong> and
+                <strong>Ones (lower)</strong>. Adding down the slanted bands automatically keeps
+                ones, tens, hundreds, and thousands in separate lanes.
+              </p>
+            </div>
+
+            <div class="concept-stage">
+              <div class="controls-row">
+                <button type="button" class="btn btn-outline" id="lat-card-s0" onclick="setMiniLatticeStep(0)" aria-pressed="true">1. Setup</button>
+                <button type="button" class="btn btn-outline" id="lat-card-s1" onclick="setMiniLatticeStep(1)" aria-pressed="false">2. Fill Cells</button>
+                <button type="button" class="btn btn-outline" id="lat-card-s2" onclick="setMiniLatticeStep(2)" aria-pressed="false">3. Sum Diagonals</button>
+                <a class="btn btn-secondary" href="#playground" onclick="loadPlaygroundPreset(24, 36, 'lattice')">Open in Canvas</a>
+              </div>
+
+              <div class="mini-lattice-wrap">
+                <svg id="mini-lattice-svg" class="mini-lattice-svg" viewBox="0 0 220 220" role="img" aria-label="Mini lattice multiplication diagram for 24 times 36"></svg>
+                <div style="flex:1 1 180px; display:flex; flex-direction:column; gap:var(--space-xs);">
+                  <div class="kicker-magenta">Example: 24 × 36</div>
+                  <div id="mini-lattice-note" class="equation-banner" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 4: REPEATED SUBTRACTION DIVISION -->
+        <article class="concept-card-wrap">
+          <div class="concept-card">
+            <div class="concept-top">
+              <div class="concept-header-row">
+                <span class="kicker-magenta">Concept 04 · Equal Grouping</span>
+                <span class="stamp stamp-yellow">Repeated Subtraction</span>
+              </div>
+              <h3 class="subhead">Division Counts How Many Equal Groups Fit</h3>
+              <p class="prose-muted">
+                Start with the whole amount and subtract the group size repeatedly until what remains
+                is smaller than one full group. Every subtraction adds <strong>1</strong> to the quotient.
+              </p>
+            </div>
+
+            <div class="concept-stage">
+              <div class="controls-row">
+                <div class="field">
+                  <label class="field-label" for="sub-preset">Division Case</label>
+                  <select class="input-box" id="sub-preset" onchange="setSubPreset(this.value)">
+                    <option value="24/6">24 ÷ 6 (Exact Split)</option>
+                    <option value="29/6" selected>29 ÷ 6 (With Remainder)</option>
+                    <option value="45/12">45 ÷ 12 (Larger Divisor)</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary" id="sub-step-btn" onclick="stepRepeatedSubtraction()">
+                  <i data-lucide="minus"></i> Subtract Group
+                </button>
+                <button type="button" class="btn btn-outline" onclick="resetRepeatedSubtraction()">Reset</button>
+              </div>
+
+              <div id="sub-track" class="sub-track" aria-live="polite"></div>
+              <div id="sub-log" class="sub-log" aria-live="polite"></div>
+              <div id="sub-summary" class="equation-banner" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 5: DIVIDEND / DIVISOR / QUOTIENT / REMAINDER -->
+        <article class="concept-card-wrap">
+          <div class="concept-card">
+            <div class="concept-top">
+              <div class="concept-header-row">
+                <span class="kicker-magenta">Concept 05 · Four Terms</span>
+                <span class="stamp">Division Anatomy</span>
+              </div>
+              <h3 class="subhead">Know Every Role in a Division Problem</h3>
+              <p class="prose-muted">
+                Adjust the Dividend and Divisor to watch the <strong>Quotient</strong> (full groups)
+                and <strong>Remainder</strong> (leftovers) update live. Notice the remainder is always
+                strictly less than the divisor.
+              </p>
+            </div>
+
+            <div class="concept-stage">
+              <div class="dual-inputs">
+                <div class="field">
+                  <label class="field-label" for="anat-dividend">Dividend (10–48)</label>
+                  <input class="input-box" id="anat-dividend" type="number" min="10" max="48" value="27" oninput="updateAnatomy()">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="anat-divisor">Divisor (2–9)</label>
+                  <input class="input-box" id="anat-divisor" type="number" min="2" max="9" value="4" oninput="updateAnatomy()">
+                </div>
+              </div>
+
+              <div id="anat-terms" class="div-anatomy-box" aria-live="polite"></div>
+              <div id="anat-dots" class="dot-groups-grid" aria-live="polite"></div>
+              <div id="anat-rule-note" class="equation-banner" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 6: VERIFICATION FORMULA -->
+        <article class="concept-card-wrap">
+          <div class="concept-card">
+            <div class="concept-top">
+              <div class="concept-header-row">
+                <span class="kicker-magenta">Concept 06 · Error Checker</span>
+                <span class="stamp stamp-yellow">Verification Formula</span>
+              </div>
+              <h3 class="subhead">Prove Your Answer: Dividend = Divisor × Quotient + Remainder</h3>
+              <p class="prose-muted">
+                How do you know a division answer is right without a calculator? Multiply the
+                <strong>Divisor × Quotient</strong>, add the <strong>Remainder</strong>, and confirm
+                two rules: the sum equals the Dividend and <strong>Remainder &lt; Divisor</strong>.
+              </p>
+            </div>
+
+            <div class="concept-stage">
+              <div class="controls-row">
+                <div class="field">
+                  <label class="field-label" for="ver-dividend">Dividend</label>
+                  <input class="input-box" id="ver-dividend" type="number" min="1" max="999" value="350" oninput="updateVerification()">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ver-divisor">Divisor</label>
+                  <input class="input-box" id="ver-divisor" type="number" min="1" max="99" value="8" oninput="updateVerification()">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ver-quotient">Test Quotient</label>
+                  <input class="input-box" id="ver-quotient" type="number" min="0" max="999" value="43" oninput="updateVerification()">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ver-remainder">Test Remainder</label>
+                  <input class="input-box" id="ver-remainder" type="number" min="0" max="99" value="6" oninput="updateVerification()">
+                </div>
+              </div>
+
+              <div class="controls-row">
+                <button type="button" class="btn btn-outline" onclick="loadVerifyCase(350, 8, 43, 6)">Valid: 350 ÷ 8</button>
+                <button type="button" class="btn btn-outline" onclick="loadVerifyCase(350, 8, 42, 14)">Catch Big Remainder</button>
+                <button type="button" class="btn btn-outline" onclick="loadVerifyCase(275, 12, 22, 11)">Valid: 275 ÷ 12</button>
+              </div>
+
+              <div id="ver-formula-bar" class="verify-formula-bar" aria-live="polite"></div>
+              <div id="ver-status" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE HTML5 CANVAS PLAYGROUND -->
+    <section id="playground" class="section-block" aria-labelledby="playground-heading">
+      <div class="section-head">
+        <span class="stamp">Part 02 · Interactive HTML5 Canvas</span>
+        <h2 id="playground-heading" class="misregister section-title">Canvas Explorer: Array Models &amp; Lattice Grids</h2>
+        <p class="prose-muted">
+          Switch between geometric <strong>Array &amp; Area Models</strong> and step-by-step
+          <strong>Lattice Multiplication</strong>. Click cells directly on the canvas to inspect
+          individual partial products or diagonal place-value sums.
+        </p>
+      </div>
+
+      <div class="playground-shell">
+        <div class="canvas-stage-card">
+          <div class="controls-row" style="justify-content:space-between;">
+            <div class="controls-row">
+              <button type="button" class="btn btn-outline btn-tab" id="mode-array-btn" onclick="setPlaygroundMode('array')" aria-pressed="true">
+                <i data-lucide="grid-3x3"></i> Array &amp; Area Model
+              </button>
+              <button type="button" class="btn btn-outline btn-tab" id="mode-lattice-btn" onclick="setPlaygroundMode('lattice')" aria-pressed="false">
+                <i data-lucide="layers"></i> Lattice Grid
+              </button>
+            </div>
+            <span id="canvas-mode-badge" class="stamp stamp-navy">Array Mode</span>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="math-canvas" aria-label="Interactive multiplication visualization canvas"></canvas>
+          </div>
+
+          <div id="canvas-inspector" class="equation-banner" aria-live="polite">
+            Click or hover any region on the canvas to inspect its partial product.
+          </div>
+        </div>
+
+        <aside class="playground-controls-card" aria-label="Canvas controls">
+          <div class="kicker-magenta">Curriculum Presets</div>
+          <div class="preset-strip">
+            <button type="button" class="btn btn-outline" onclick="loadPlaygroundPreset(6, 8, 'array')">6 × 8 Array</button>
+            <button type="button" class="btn btn-outline" onclick="loadPlaygroundPreset(14, 12, 'array')">14 × 12 Area</button>
+            <button type="button" class="btn btn-outline" onclick="loadPlaygroundPreset(24, 36, 'lattice')">24 × 36 Lattice</button>
+            <button type="button" class="btn btn-secondary" onclick="loadPlaygroundPreset(345, 45, 'lattice')">345 × 45 Soaps</button>
+          </div>
+
+          <div class="dual-inputs">
+            <div class="field">
+              <label class="field-label" for="pg-num-a">Top Number (A)</label>
+              <input class="input-box" id="pg-num-a" type="number" min="2" max="999" value="14" oninput="syncFactorANumber(this.value)">
+              <input class="riso-range" id="pg-slider-a" type="range" min="2" max="45" value="14" aria-label="Slider for top number A" oninput="syncFactorASlider(this.value)">
+            </div>
+            <div class="field">
+              <label class="field-label" for="pg-num-b">Side Number (B)</label>
+              <input class="input-box" id="pg-num-b" type="number" min="2" max="99" value="12" oninput="syncFactorBNumber(this.value)">
+              <input class="riso-range" id="pg-slider-b" type="range" min="2" max="45" value="12" aria-label="Slider for side number B" oninput="syncFactorBSlider(this.value)">
+            </div>
+          </div>
+
+          <!-- Array-specific controls -->
+          <div id="array-only-controls" class="controls-row">
+            <button type="button" class="btn btn-outline" id="array-style-btn" onclick="toggleArrayStyle()">
+              View: Place-Value Area
+            </button>
+          </div>
+
+          <!-- Lattice-specific controls -->
+          <div id="lattice-only-controls" style="display:none; flex-direction:column; gap:var(--space-sm);">
+            <div class="controls-row">
+              <button type="button" class="btn btn-outline" onclick="prevLatticeStep()">
+                <i data-lucide="chevron-left"></i> Prev
+              </button>
+              <button type="button" class="btn btn-primary" onclick="nextLatticeStep()">
+                Next <i data-lucide="chevron-right"></i>
+              </button>
+              <button type="button" class="btn btn-secondary" id="lattice-play-btn" onclick="toggleLatticePlay()">
+                <i data-lucide="play"></i> Play
+              </button>
+              <button type="button" class="btn btn-outline" onclick="showAllLatticeSteps()">Show All</button>
+            </div>
+            <div id="lattice-step-status" class="kicker-magenta">Step 0 of 0</div>
+          </div>
+
+          <div style="border-top:2px solid var(--outline); padding-top:var(--space-md); display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div class="kicker-magenta">Live Product Breakdown</div>
+            <div class="stat-value mono-fig" id="pg-total-readout">14 × 12 = 168</div>
+            <div id="pg-partials-list" class="partial-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRACTICAL PRACTICE QUIZ -->
+    <section id="quiz" class="section-block" aria-labelledby="quiz-heading">
+      <div class="section-head">
+        <span class="stamp">Part 03 · Practice &amp; Verification</span>
+        <h2 id="quiz-heading" class="misregister section-title">Grade 4 Chapter 5 Practice Quiz</h2>
+        <p class="prose-muted">
+          Solve eight practical questions covering repeated addition, standard and lattice
+          multiplication, repeated subtraction, division anatomy, and real Grade 4 word problems.
+          Selecting an option scores immediately and reveals the full step-by-step solution.
+        </p>
+      </div>
+
+      <div class="quiz-topbar">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <span class="kicker-magenta">Instant Scoreboard</span>
+          <span class="subhead mono-fig" id="quiz-score-label">0 / 8 Correct (0 Answered)</span>
+        </div>
+        <div class="quiz-progress-track" aria-label="Quiz completion progress">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-outline" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Quiz</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="quiz-list"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <div>
+        <strong>Chapter 5 Study Guide · Basic Operations</strong> — Multiplication &amp; Division interactive reference.
+      </div>
+      <div>
+        Grounded in Grade 4 Mathematics Chapter 5 curriculum concepts and Grade 4–5 Specification Grid model problems.
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE & THEME UTILITIES
+       ============================================================ */
+    const appState = {
+      repGroups: 4,
+      repSize: 12,
+      repActiveCount: 4,
+      stdPreset: '345x45',
+      stdStep: 0,
+      miniLatticeStep: 0,
+      subPreset: '29/6',
+      subStepsDone: 0,
+      anatDividend: 27,
+      anatDivisor: 4,
+      verDividend: 350,
+      verDivisor: 8,
+      verQuotient: 43,
+      verRemainder: 6,
+      pgMode: 'array',
+      pgA: 14,
+      pgB: 12,
+      pgArrayShowDots: false,
+      pgHighlightRegion: -1,
+      latticeStep: 999,
+      quizAnswers: {}
+    };
+
+    let latticePlayTimer = null;
+    let latticeHitBoxes = [];
+    let arrayHitBoxes = [];
+
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        bg: cs.getPropertyValue('--background').trim(),
+        card: cs.getPropertyValue('--surface-container-low').trim(),
+        surface: cs.getPropertyValue('--surface-container').trim(),
+        yellowSoft: cs.getPropertyValue('--surface-container-high').trim(),
+        ink: cs.getPropertyValue('--on-surface').trim(),
+        inkVar: cs.getPropertyValue('--on-surface-variant').trim(),
+        outline: cs.getPropertyValue('--outline').trim(),
+        outlineVar: cs.getPropertyValue('--outline-variant').trim(),
+        blue: cs.getPropertyValue('--primary').trim(),
+        yellow: cs.getPropertyValue('--primary-container').trim(),
+        pink: cs.getPropertyValue('--secondary').trim(),
+        magenta: cs.getPropertyValue('--tertiary').trim(),
+        data1: cs.getPropertyValue('--data-1').trim(),
+        data2: cs.getPropertyValue('--data-2').trim(),
+        data3: cs.getPropertyValue('--data-3').trim(),
+        data4: cs.getPropertyValue('--data-4').trim(),
+        blueTint: cs.getPropertyValue('--blue-tint').trim(),
+        magentaTint: cs.getPropertyValue('--magenta-tint').trim(),
+        orangeTint: cs.getPropertyValue('--orange-tint').trim(),
+        positive: cs.getPropertyValue('--positive').trim()
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore persistence errors in offline preview */
+        }
+      }
+    }
+
+    /* ============================================================
+       CARD 1: REPEATED ADDITION
+       ============================================================ */
+    function updateRepeatedAddition() {
+      const gInput = document.getElementById('rep-groups');
+      const sInput = document.getElementById('rep-size');
+      if (!gInput || !sInput) return;
+
+      let g = parseInt(gInput.value, 10);
+      let s = parseInt(sInput.value, 10);
+      if (isNaN(g)) g = 4;
+      if (isNaN(s)) s = 12;
+      g = Math.max(2, Math.min(6, g));
+      s = Math.max(2, Math.min(15, s));
+
+      appState.repGroups = g;
+      appState.repSize = s;
+      if (appState.repActiveCount > g || appState.repActiveCount < 1) {
+        appState.repActiveCount = g;
+      }
+      renderRepeatedAddition();
+      persistState();
+    }
+
+    function stepRepeatedAddition() {
+      if (appState.repActiveCount >= appState.repGroups) {
+        appState.repActiveCount = 1;
+      } else {
+        appState.repActiveCount += 1;
+      }
+      renderRepeatedAddition();
+      persistState();
+    }
+
+    function resetRepeatedAddition() {
+      appState.repActiveCount = 1;
+      renderRepeatedAddition();
+      persistState();
+    }
+
+    function renderRepeatedAddition() {
+      const visual = document.getElementById('rep-groups-visual');
+      const eq = document.getElementById('rep-equation');
+      if (!visual || !eq) return;
+
+      const g = appState.repGroups;
+      const s = appState.repSize;
+      const active = appState.repActiveCount;
+
+      let html = '';
+      for (let i = 1; i <= g; i++) {
+        const isActive = i <= active;
+        let dots = '';
+        for (let d = 0; d < s; d++) {
+          dots += `<span class="dot-unit"></span>`;
+        }
+        html += `
+          <div class="group-pill ${isActive ? 'active-group' : ''}">
+            <span class="kicker-magenta">Group ${i}</span>
+            <div class="dot-matrix">${dots}</div>
+            <span class="mono-fig" style="font-size:0.85rem; font-weight:700;">${s}</span>
+          </div>
+        `;
+      }
+      visual.innerHTML = html;
+
+      const activeTerms = Array(active).fill(String(s)).join(' + ');
+      const runningTotal = active * s;
+      const fullTotal = g * s;
+      eq.innerHTML = `
+        <div>Added so far (${active} of ${g} groups): <strong>${activeTerms} = ${runningTotal}</strong></div>
+        <div style="margin-top:4px; color:var(--primary);">Multiplication shortcut: ${g} × ${s} = ${fullTotal}</div>
+      `;
+    }
+
+    /* ============================================================
+       CARD 2: STANDARD ALGORITHM
+       ============================================================ */
+    const STD_PRESETS = {
+      '24x13': { a: 24, b: 13 },
+      '345x45': { a: 345, b: 45 },
+      '128x32': { a: 128, b: 32 }
+    };
+
+    function setStdPreset(key) {
+      if (!STD_PRESETS[key]) return;
+      appState.stdPreset = key;
+      appState.stdStep = 0;
+      renderStandardAlgorithm();
+      persistState();
+    }
+
+    function nextStdStep() {
+      appState.stdStep = (appState.stdStep + 1) % 4;
+      renderStandardAlgorithm();
+      persistState();
+    }
+
+    function resetStdStep() {
+      appState.stdStep = 0;
+      renderStandardAlgorithm();
+      persistState();
+    }
+
+    function renderStandardAlgorithm() {
+      const board = document.getElementById('std-algo-board');
+      const caption = document.getElementById('std-algo-caption');
+      if (!board || !caption) return;
+
+      const preset = STD_PRESETS[appState.stdPreset] || STD_PRESETS['345x45'];
+      const a = preset.a;
+      const b = preset.b;
+      const onesDigit = b % 10;
+      const tensDigit = Math.floor(b / 10);
+      const p1 = a * onesDigit;
+      const p2 = a * tensDigit * 10;
+      const total = a * b;
+      const step = appState.stdStep;
+
+      const cols = 6;
+      const headers = ['TTh', 'Th', 'H', 'T', 'O'];
+      function padDigits(num) {
+        const s = String(num);
+        const arr = Array(5).fill('');
+        for (let i = 0; i < s.length; i++) {
+          arr[5 - s.length + i] = s[i];
+        }
+        return arr;
+      }
+
+      const dA = padDigits(a);
+      const dB = padDigits(b);
+      const dP1 = padDigits(p1);
+      const dP2 = padDigits(p2);
+      const dTot = padDigits(total);
+
+      let cells = '';
+      // Header row
+      cells += `<div class="algo-cell algo-head"></div>`;
+      headers.forEach(h => {
+        cells += `<div class="algo-cell algo-head">${h}</div>`;
+      });
+
+      // Factor A
+      cells += `<div class="algo-cell"></div>`;
+      dA.forEach(d => {
+        cells += `<div class="algo-cell">${d}</div>`;
+      });
+
+      // Factor B
+      cells += `<div class="algo-cell">×</div>`;
+      dB.forEach((d, idx) => {
+        let cls = '';
+        if (step === 1 && idx === 4) cls = 'algo-highlight-blue';
+        if (step === 2 && idx === 3) cls = 'algo-highlight-yellow';
+        cells += `<div class="algo-cell ${cls}">${d}</div>`;
+      });
+
+      cells += `<div class="algo-rule"></div>`;
+
+      // Partial product 1
+      cells += `<div class="algo-cell"></div>`;
+      dP1.forEach(d => {
+        const shown = step >= 1 ? d : '';
+        const cls = step === 1 && shown !== '' ? 'algo-highlight-blue' : '';
+        cells += `<div class="algo-cell ${cls}">${shown}</div>`;
+      });
+
+      // Partial product 2
+      cells += `<div class="algo-cell">${step >= 2 ? '+' : ''}</div>`;
+      dP2.forEach((d, idx) => {
+        const shown = step >= 2 ? d : '';
+        let cls = '';
+        if (step === 2 && shown !== '') {
+          cls = idx === 4 ? 'algo-highlight-yellow' : 'algo-highlight-magenta';
+        }
+        cells += `<div class="algo-cell ${cls}">${shown}</div>`;
+      });
+
+      cells += `<div class="algo-rule"></div>`;
+
+      // Final Total
+      cells += `<div class="algo-cell">${step >= 3 ? '=' : ''}</div>`;
+      dTot.forEach(d => {
+        const shown = step >= 3 ? d : '';
+        const cls = step === 3 && shown !== '' ? 'algo-highlight-yellow' : '';
+        cells += `<div class="algo-cell ${cls}">${shown}</div>`;
+      });
+
+      board.innerHTML = `<div class="algo-grid" style="grid-template-columns: repeat(${cols}, 2.2rem);">${cells}</div>`;
+
+      const messages = [
+        `Step 0: Align ${a} and ${b} by Ones, Tens, and Hundreds. Click "Next Step" to multiply.`,
+        `Step 1 (Ones): Multiply ${a} × ${onesDigit} = ${p1.toLocaleString()}.`,
+        `Step 2 (Tens): Write the 0 placeholder in Ones, then multiply ${a} × ${tensDigit}0 = ${p2.toLocaleString()}.`,
+        `Step 3 (Sum): Add partial products ${p1.toLocaleString()} + ${p2.toLocaleString()} = ${total.toLocaleString()}.`
+      ];
+      caption.textContent = messages[step];
+    }
+
+    /* ============================================================
+       CARD 3: MINI LATTICE EXPLAINER
+       ============================================================ */
+    function setMiniLatticeStep(step) {
+      appState.miniLatticeStep = step;
+      for (let i = 0; i <= 2; i++) {
+        const btn = document.getElementById(`lat-card-s${i}`);
+        if (btn) btn.setAttribute('aria-pressed', String(i === step));
+      }
+      renderMiniLattice();
+      persistState();
+    }
+
+    function renderMiniLattice() {
+      const svg = document.getElementById('mini-lattice-svg');
+      const note = document.getElementById('mini-lattice-note');
+      if (!svg || !note) return;
+
+      const t = getThemeColors();
+      const step = appState.miniLatticeStep;
+      // 24 x 36 = 864
+      // Cells: (2x3=0|6), (4x3=1|2), (2x6=1|2), (4x6=2|4)
+      const x0 = 46, y0 = 36, size = 60;
+      const showCells = step >= 1;
+      const showDiags = step >= 2;
+
+      svg.innerHTML = `
+        <rect x="${x0}" y="${y0}" width="${size*2}" height="${size*2}" fill="${t.card}" stroke="${t.outline}" stroke-width="2.5" />
+        ${showDiags ? `
+          <polygon points="${x0+size},${y0+size*2} ${x0+size*2},${y0+size} ${x0+size*2},${y0+size*2}" fill="${t.blueTint}" />
+          <polygon points="${x0},${y0+size} ${x0+size},${y0} ${x0+size*2},${y0} ${x0+size*2},${y0+size} ${x0+size},${y0+size*2} ${x0},${y0+size*2}" fill="${t.yellowSoft}" opacity="0.85" />
+        ` : ''}
+        <line x1="${x0+size}" y1="${y0}" x2="${x0+size}" y2="${y0+size*2}" stroke="${t.outline}" stroke-width="2" />
+        <line x1="${x0}" y1="${y0+size}" x2="${x0+size*2}" y2="${y0+size}" stroke="${t.outline}" stroke-width="2" />
+        <!-- Diagonals -->
+        <line x1="${x0}" y1="${y0+size}" x2="${x0+size}" y2="${y0}" stroke="${t.blue}" stroke-width="1.5" />
+        <line x1="${x0}" y1="${y0+size*2}" x2="${x0+size*2}" y2="${y0}" stroke="${t.blue}" stroke-width="1.5" />
+        <line x1="${x0+size}" y1="${y0+size*2}" x2="${x0+size*2}" y2="${y0+size}" stroke="${t.blue}" stroke-width="1.5" />
+        <!-- Top & Side digits -->
+        <text x="${x0+size*0.5}" y="${y0-10}" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="18" fill="${t.ink}">2</text>
+        <text x="${x0+size*1.5}" y="${y0-10}" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="18" fill="${t.ink}">4</text>
+        <text x="${x0+size*2+16}" y="${y0+size*0.5+6}" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="18" fill="${t.ink}">3</text>
+        <text x="${x0+size*2+16}" y="${y0+size*1.5+6}" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="18" fill="${t.ink}">6</text>
+
+        ${showCells ? `
+          <text x="${x0+18}" y="${y0+24}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.inkVar}">0</text>
+          <text x="${x0+42}" y="${y0+48}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.blue}">6</text>
+
+          <text x="${x0+size+18}" y="${y0+24}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.inkVar}">1</text>
+          <text x="${x0+size+42}" y="${y0+48}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.blue}">2</text>
+
+          <text x="${x0+18}" y="${y0+size+24}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.inkVar}">1</text>
+          <text x="${x0+42}" y="${y0+size+48}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.blue}">2</text>
+
+          <text x="${x0+size+18}" y="${y0+size+24}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.inkVar}">2</text>
+          <text x="${x0+size+42}" y="${y0+size+48}" font-family="Space Mono, monospace" font-weight="700" font-size="15" fill="${t.blue}">4</text>
+        ` : ''}
+
+        ${showDiags ? `
+          <text x="${x0-18}" y="${y0+size*0.5+6}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="18" fill="${t.magenta}">0</text>
+          <text x="${x0-18}" y="${y0+size*1.5+6}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="20" fill="${t.magenta}">8</text>
+          <text x="${x0+size*0.5}" y="${y0+size*2+24}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="20" fill="${t.magenta}">6</text>
+          <text x="${x0+size*1.5}" y="${y0+size*2+24}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="20" fill="${t.magenta}">4</text>
+        ` : ''}
+      `;
+
+      const notes = [
+        `Draw a 2×2 grid for 24 on top and 36 on the right, then slice each box diagonally.`,
+        `Multiply each pair: 2×3 = 0|6, 4×3 = 1|2, 2×6 = 1|2, 4×6 = 2|4.`,
+        `Sum along diagonals from bottom-right: 4 (Ones), 2+2+2 = 6 (Tens), 1+6+1 = 8 (Hundreds) → 864!`
+      ];
+      note.textContent = notes[step];
+    }
+
+    /* ============================================================
+       CARD 4: REPEATED SUBTRACTION DIVISION
+       ============================================================ */
+    const SUB_PRESETS = {
+      '24/6': { dividend: 24, divisor: 6 },
+      '29/6': { dividend: 29, divisor: 6 },
+      '45/12': { dividend: 45, divisor: 12 }
+    };
+
+    function setSubPreset(key) {
+      if (!SUB_PRESETS[key]) return;
+      appState.subPreset = key;
+      appState.subStepsDone = 0;
+      renderRepeatedSubtraction();
+      persistState();
+    }
+
+    function stepRepeatedSubtraction() {
+      const p = SUB_PRESETS[appState.subPreset] || SUB_PRESETS['29/6'];
+      const maxSteps = Math.floor(p.dividend / p.divisor);
+      if (appState.subStepsDone < maxSteps) {
+        appState.subStepsDone += 1;
+      }
+      renderRepeatedSubtraction();
+      persistState();
+    }
+
+    function resetRepeatedSubtraction() {
+      appState.subStepsDone = 0;
+      renderRepeatedSubtraction();
+      persistState();
+    }
+
+    function renderRepeatedSubtraction() {
+      const track = document.getElementById('sub-track');
+      const log = document.getElementById('sub-log');
+      const summary = document.getElementById('sub-summary');
+      const btn = document.getElementById('sub-step-btn');
+      if (!track || !log || !summary) return;
+
+      const p = SUB_PRESETS[appState.subPreset] || SUB_PRESETS['29/6'];
+      const total = p.dividend;
+      const d = p.divisor;
+      const maxQ = Math.floor(total / d);
+      const rem = total % d;
+      const done = Math.min(appState.subStepsDone, maxQ);
+
+      let chunksHtml = '';
+      for (let i = 1; i <= maxQ; i++) {
+        const w = (d / total) * 100;
+        const taken = i <= done;
+        chunksHtml += `<div class="sub-chunk ${taken ? 'sub-chunk-taken' : 'sub-chunk-left'}" style="width:${w.toFixed(2)}%;">−${d}</div>`;
+      }
+      if (rem > 0) {
+        const w = (rem / total) * 100;
+        const finished = done === maxQ;
+        chunksHtml += `<div class="sub-chunk ${finished ? 'sub-chunk-rem' : 'sub-chunk-left'}" style="width:${w.toFixed(2)}%;">R ${rem}</div>`;
+      }
+      track.innerHTML = chunksHtml;
+
+      let logHtml = '';
+      let current = total;
+      for (let i = 1; i <= done; i++) {
+        const nextVal = current - d;
+        logHtml += `<span class="sub-step-chip">#${i}: ${current} − ${d} = ${nextVal}</span>`;
+        current = nextVal;
+      }
+      if (done === 0) {
+        logHtml = `<span class="prose-muted" style="font-size:0.9rem;">Click "Subtract Group" to take away ${d} at a time from ${total}.</span>`;
+      }
+      log.innerHTML = logHtml;
+
+      if (btn) btn.disabled = done >= maxQ;
+
+      if (done === maxQ) {
+        summary.textContent = `Done! Subtracted ${d} exactly ${maxQ} times with ${rem} left over → ${total} ÷ ${d} = ${maxQ} R ${rem}.`;
+      } else {
+        summary.textContent = `Remaining after ${done} subtraction(s): ${current}. Can we subtract ${d} again? Yes (${current} ≥ ${d}).`;
+      }
+    }
+
+    /* ============================================================
+       CARD 5: ANATOMY OF DIVISION
+       ============================================================ */
+    function updateAnatomy() {
+      const divInput = document.getElementById('anat-dividend');
+      const dvrInput = document.getElementById('anat-divisor');
+      if (!divInput || !dvrInput) return;
+
+      let D = parseInt(divInput.value, 10);
+      let d = parseInt(dvrInput.value, 10);
+      if (isNaN(D)) D = 27;
+      if (isNaN(d)) d = 4;
+      D = Math.max(10, Math.min(48, D));
+      d = Math.max(2, Math.min(9, d));
+
+      appState.anatDividend = D;
+      appState.anatDivisor = d;
+      renderAnatomy();
+      persistState();
+    }
+
+    function renderAnatomy() {
+      const termsEl = document.getElementById('anat-terms');
+      const dotsEl = document.getElementById('anat-dots');
+      const ruleEl = document.getElementById('anat-rule-note');
+      if (!termsEl || !dotsEl || !ruleEl) return;
+
+      const D = appState.anatDividend;
+      const d = appState.anatDivisor;
+      const q = Math.floor(D / d);
+      const r = D % d;
+
+      termsEl.innerHTML = `
+        <div class="term-badge term-dividend">
+          <span class="kicker-magenta">Dividend</span>
+          <span class="mono-fig" style="font-size:1.35rem; font-weight:700;">${D}</span>
+          <span style="font-size:0.8rem;">Total to share</span>
+        </div>
+        <div class="term-badge term-divisor">
+          <span class="kicker-magenta">Divisor</span>
+          <span class="mono-fig" style="font-size:1.35rem; font-weight:700;">${d}</span>
+          <span style="font-size:0.8rem;">Size of each group</span>
+        </div>
+        <div class="term-badge term-quotient">
+          <span class="kicker-magenta">Quotient</span>
+          <span class="mono-fig" style="font-size:1.35rem; font-weight:700;">${q}</span>
+          <span style="font-size:0.8rem;">Full groups made</span>
+        </div>
+        <div class="term-badge term-remainder">
+          <span class="kicker-magenta">Remainder</span>
+          <span class="mono-fig" style="font-size:1.35rem; font-weight:700;">${r}</span>
+          <span style="font-size:0.8rem;">Leftover (&lt; ${d})</span>
+        </div>
+      `;
+
+      let dotsHtml = '';
+      for (let g = 0; g < q; g++) {
+        let units = '';
+        for (let u = 0; u < d; u++) units += `<span class="dot-unit"></span>`;
+        dotsHtml += `<span class="dot-row-pill" title="Full group of ${d}">${units}</span>`;
+      }
+      if (r > 0) {
+        let remUnits = '';
+        for (let u = 0; u < r; u++) remUnits += `<span class="dot-rem-unit"></span>`;
+        dotsHtml += `<span class="dot-rem-pill" title="Remainder ${r}">${remUnits}</span>`;
+      }
+      dotsEl.innerHTML = dotsHtml;
+
+      ruleEl.textContent = `${D} ÷ ${d} = ${q} R ${r} — Notice Remainder (${r}) is strictly less than Divisor (${d}).`;
+    }
+
+    /* ============================================================
+       CARD 6: VERIFICATION FORMULA
+       ============================================================ */
+    function loadVerifyCase(D, d, q, r) {
+      const fD = document.getElementById('ver-dividend');
+      const fd = document.getElementById('ver-divisor');
+      const fQ = document.getElementById('ver-quotient');
+      const fR = document.getElementById('ver-remainder');
+      if (!fD || !fd || !fQ || !fR) return;
+      fD.value = D;
+      fd.value = d;
+      fQ.value = q;
+      fR.value = r;
+      updateVerification();
+    }
+
+    function updateVerification() {
+      const fD = document.getElementById('ver-dividend');
+      const fd = document.getElementById('ver-divisor');
+      const fQ = document.getElementById('ver-quotient');
+      const fR = document.getElementById('ver-remainder');
+      if (!fD || !fd || !fQ || !fR) return;
+
+      const D = Math.max(1, parseInt(fD.value, 10) || 1);
+      const d = Math.max(1, parseInt(fd.value, 10) || 1);
+      const q = Math.max(0, parseInt(fQ.value, 10) || 0);
+      const r = Math.max(0, parseInt(fR.value, 10) || 0);
+
+      appState.verDividend = D;
+      appState.verDivisor = d;
+      appState.verQuotient = q;
+      appState.verRemainder = r;
+
+      renderVerification();
+      persistState();
+    }
+
+    function renderVerification() {
+      const bar = document.getElementById('ver-formula-bar');
+      const status = document.getElementById('ver-status');
+      if (!bar || !status) return;
+
+      const D = appState.verDividend;
+      const d = appState.verDivisor;
+      const q = appState.verQuotient;
+      const r = appState.verRemainder;
+
+      const product = d * q;
+      const checkSum = product + r;
+      const sumMatches = checkSum === D;
+      const remValid = r < d;
+
+      bar.innerHTML = `
+        <span>(${d} × ${q}) + ${r}</span>
+        <span>=</span>
+        <span>${product} + ${r}</span>
+        <span>=</span>
+        <span style="color:var(--primary);">${checkSum}</span>
+        <span>${sumMatches ? '=' : '≠'}</span>
+        <span>${D} (Dividend)</span>
+      `;
+
+      if (sumMatches && remValid) {
+        status.innerHTML = `<span class="status-pill status-ok">Verified Correct: ${checkSum} = ${D} and Remainder ${r} &lt; Divisor ${d}</span>`;
+      } else if (!remValid && sumMatches) {
+        status.innerHTML = `<span class="status-pill status-bad">Catch: Sum equals ${D}, but Remainder (${r}) is NOT less than Divisor (${d})! Increase Quotient instead.</span>`;
+      } else {
+        const trueQ = Math.floor(D / d);
+        const trueR = D % d;
+        status.innerHTML = `<span class="status-pill status-bad">Mismatch: Got ${checkSum} instead of ${D}. Correct answer is Q = ${trueQ}, R = ${trueR}.</span>`;
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: HTML5 CANVAS PLAYGROUND
+       ============================================================ */
+    function setPlaygroundMode(mode) {
+      stopLatticePlay();
+      appState.pgMode = mode;
+      appState.pgHighlightRegion = -1;
+      const btnArray = document.getElementById('mode-array-btn');
+      const btnLattice = document.getElementById('mode-lattice-btn');
+      const badge = document.getElementById('canvas-mode-badge');
+      const arrCtrl = document.getElementById('array-only-controls');
+      const latCtrl = document.getElementById('lattice-only-controls');
+
+      if (btnArray) btnArray.setAttribute('aria-pressed', String(mode === 'array'));
+      if (btnLattice) btnLattice.setAttribute('aria-pressed', String(mode === 'lattice'));
+      if (badge) badge.textContent = mode === 'array' ? 'Array & Area Mode' : 'Lattice Mode';
+      if (arrCtrl) arrCtrl.style.display = mode === 'array' ? 'flex' : 'none';
+      if (latCtrl) latCtrl.style.display = mode === 'lattice' ? 'flex' : 'none';
+
+      if (mode === 'array' && appState.pgA > 45) {
+        appState.pgA = 14;
+        syncInputsToState();
+      }
+
+      renderPlayground();
+      persistState();
+    }
+
+    function loadPlaygroundPreset(a, b, mode) {
+      stopLatticePlay();
+      appState.pgA = a;
+      appState.pgB = b;
+      appState.pgHighlightRegion = -1;
+      appState.latticeStep = 999;
+      syncInputsToState();
+      setPlaygroundMode(mode);
+    }
+
+    function syncInputsToState() {
+      const nA = document.getElementById('pg-num-a');
+      const sA = document.getElementById('pg-slider-a');
+      const nB = document.getElementById('pg-num-b');
+      const sB = document.getElementById('pg-slider-b');
+      if (nA) nA.value = appState.pgA;
+      if (sA) sA.value = Math.min(45, appState.pgA);
+      if (nB) nB.value = appState.pgB;
+      if (sB) sB.value = Math.min(45, appState.pgB);
+    }
+
+    function syncFactorASlider(val) {
+      stopLatticePlay();
+      const numEl = document.getElementById('pg-num-a');
+      if (numEl) numEl.value = val;
+      appState.pgA = Math.max(2, parseInt(val, 10) || 2);
+      appState.latticeStep = 999;
+      renderPlayground();
+      persistState();
+    }
+
+    function syncFactorANumber(val) {
+      stopLatticePlay();
+      const parsed = Math.max(2, Math.min(999, parseInt(val, 10) || 2));
+      const sliderEl = document.getElementById('pg-slider-a');
+      if (sliderEl) sliderEl.value = Math.min(45, parsed);
+      appState.pgA = parsed;
+      appState.latticeStep = 999;
+      if (parsed > 45 && appState.pgMode === 'array') {
+        setPlaygroundMode('lattice');
+        return;
+      }
+      renderPlayground();
+      persistState();
+    }
+
+    function syncFactorBSlider(val) {
+      stopLatticePlay();
+      const numEl = document.getElementById('pg-num-b');
+      if (numEl) numEl.value = val;
+      appState.pgB = Math.max(2, parseInt(val, 10) || 2);
+      appState.latticeStep = 999;
+      renderPlayground();
+      persistState();
+    }
+
+    function syncFactorBNumber(val) {
+      stopLatticePlay();
+      const parsed = Math.max(2, Math.min(99, parseInt(val, 10) || 2));
+      const sliderEl = document.getElementById('pg-slider-b');
+      if (sliderEl) sliderEl.value = Math.min(45, parsed);
+      appState.pgB = parsed;
+      appState.latticeStep = 999;
+      renderPlayground();
+      persistState();
+    }
+
+    function toggleArrayStyle() {
+      appState.pgArrayShowDots = !appState.pgArrayShowDots;
+      const btn = document.getElementById('array-style-btn');
+      if (btn) {
+        btn.textContent = appState.pgArrayShowDots ? 'View: Unit Grid Squares' : 'View: Place-Value Area';
+      }
+      renderPlayground();
+      persistState();
+    }
+
+    function getLatticeModel(a, b) {
+      const digitsA = String(a).split('').map(Number);
+      const digitsB = String(b).split('').map(Number);
+      const cols = digitsA.length;
+      const rows = digitsB.length;
+      const cells = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const prod = digitsA[c] * digitsB[r];
+          cells.push({
+            r,
+            c,
+            dA: digitsA[c],
+            dB: digitsB[r],
+            tens: Math.floor(prod / 10),
+            ones: prod % 10,
+            prod
+          });
+        }
+      }
+
+      // Compute diagonals from rightmost (idx = cols + rows - 1) to leftmost (idx = 0)
+      const numDiags = cols + rows;
+      const diagonals = Array.from({ length: numDiags }, () => ({ raw: 0, carryIn: 0, digit: 0, carryOut: 0, parts: [] }));
+
+      cells.forEach(cell => {
+        const diagTens = cell.c + cell.r;
+        const diagOnes = cell.c + cell.r + 1;
+        diagonals[diagTens].raw += cell.tens;
+        diagonals[diagTens].parts.push(`${cell.tens}`);
+        diagonals[diagOnes].raw += cell.ones;
+        diagonals[diagOnes].parts.push(`${cell.ones}`);
+      });
+
+      let carry = 0;
+      for (let d = numDiags - 1; d >= 0; d--) {
+        diagonals[d].carryIn = carry;
+        const sum = diagonals[d].raw + carry;
+        diagonals[d].digit = sum % 10;
+        carry = Math.floor(sum / 10);
+        diagonals[d].carryOut = carry;
+      }
+
+      return { digitsA, digitsB, cols, rows, cells, diagonals, numDiags };
+    }
+
+    function getTotalLatticeSteps() {
+      const model = getLatticeModel(appState.pgA, appState.pgB);
+      return model.cells.length + model.numDiags;
+    }
+
+    function prevLatticeStep() {
+      stopLatticePlay();
+      const total = getTotalLatticeSteps();
+      if (appState.latticeStep > total) appState.latticeStep = total;
+      appState.latticeStep = Math.max(0, appState.latticeStep - 1);
+      renderPlayground();
+      persistState();
+    }
+
+    function nextLatticeStep() {
+      stopLatticePlay();
+      const total = getTotalLatticeSteps();
+      if (appState.latticeStep >= total) {
+        appState.latticeStep = 1;
+      } else {
+        appState.latticeStep += 1;
+      }
+      renderPlayground();
+      persistState();
+    }
+
+    function showAllLatticeSteps() {
+      stopLatticePlay();
+      appState.latticeStep = getTotalLatticeSteps();
+      renderPlayground();
+      persistState();
+    }
+
+    function stopLatticePlay() {
+      if (latticePlayTimer !== null) {
+        clearInterval(latticePlayTimer);
+        latticePlayTimer = null;
+      }
+      const btn = document.getElementById('lattice-play-btn');
+      if (btn) btn.innerHTML = `<i data-lucide="play"></i> Play`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleLatticePlay() {
+      if (latticePlayTimer !== null) {
+        stopLatticePlay();
+        return;
+      }
+      const total = getTotalLatticeSteps();
+      if (appState.latticeStep >= total) {
+        appState.latticeStep = 0;
+      }
+      const btn = document.getElementById('lattice-play-btn');
+      if (btn) btn.innerHTML = `<i data-lucide="pause"></i> Pause`;
+      if (window.lucide) window.lucide.createIcons();
+
+      latticePlayTimer = setInterval(() => {
+        if (appState.latticeStep >= total) {
+          stopLatticePlay();
+          return;
+        }
+        appState.latticeStep += 1;
+        renderPlayground();
+      }, 650);
+    }
+
+    function renderPlayground() {
+      const canvas = document.getElementById('math-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = canvas.clientWidth || 600;
+      const cssH = canvas.clientHeight || 440;
+      if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const readout = document.getElementById('pg-total-readout');
+      const totalProd = appState.pgA * appState.pgB;
+      if (readout) {
+        readout.textContent = `${appState.pgA} × ${appState.pgB} = ${totalProd.toLocaleString()}`;
+      }
+
+      const styleBtn = document.getElementById('array-style-btn');
+      if (styleBtn) {
+        styleBtn.textContent = appState.pgArrayShowDots ? 'View: Unit Grid Squares' : 'View: Place-Value Area';
+      }
+
+      if (appState.pgMode === 'array') {
+        drawArrayModelCanvas(ctx, cssW, cssH);
+      } else {
+        drawLatticeCanvas(ctx, cssW, cssH);
+      }
+    }
+
+    function drawArrayModelCanvas(ctx, w, h) {
+      const t = getThemeColors();
+      const A = Math.min(45, appState.pgA);
+      const B = Math.min(45, appState.pgB);
+      const aTens = Math.floor(A / 10) * 10;
+      const aOnes = A % 10;
+      const bTens = Math.floor(B / 10) * 10;
+      const bOnes = B % 10;
+
+      const padLeft = 72;
+      const padTop = 58;
+      const padRight = 28;
+      const padBottom = 32;
+      const drawW = Math.max(120, w - padLeft - padRight);
+      const drawH = Math.max(120, h - padTop - padBottom);
+
+      const partialsList = document.getElementById('pg-partials-list');
+      const inspector = document.getElementById('canvas-inspector');
+      arrayHitBoxes = [];
+
+      // If unit grid requested & small enough (<= 16x16), or single-digit x single-digit
+      const showUnitSquares = (appState.pgArrayShowDots && A <= 20 && B <= 20) || (aTens === 0 && bTens === 0);
+
+      if (showUnitSquares) {
+        const cellSize = Math.min(drawW / A, drawH / B, 36);
+        const gridW = cellSize * A;
+        const gridH = cellSize * B;
+        const ox = padLeft + (drawW - gridW) / 2;
+        const oy = padTop + (drawH - gridH) / 2;
+
+        // Top & side labels
+        ctx.fillStyle = t.ink;
+        ctx.font = '700 15px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${A} columns`, ox + gridW / 2, oy - 16);
+
+        ctx.save();
+        ctx.translate(ox - 20, oy + gridH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText(`${B} rows`, 0, 0);
+        ctx.restore();
+
+        for (let r = 0; r < B; r++) {
+          for (let c = 0; c < A; c++) {
+            const x = ox + c * cellSize;
+            const y = oy + r * cellSize;
+            const isTenRow = r < bTens;
+            const isTenCol = c < aTens;
+            let fill = t.blueTint;
+            if (isTenRow && isTenCol) fill = t.blueTint;
+            else if (!isTenRow && isTenCol) fill = t.magentaTint;
+            else if (isTenRow && !isTenCol) fill = t.yellowSoft;
+            else fill = t.orangeTint;
+
+            ctx.fillStyle = fill;
+            ctx.fillRect(x, y, cellSize, cellSize);
+            ctx.strokeStyle = t.outline;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, cellSize, cellSize);
+          }
+        }
+        ctx.strokeStyle = t.outline;
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(ox, oy, gridW, gridH);
+
+        arrayHitBoxes.push({ x: ox, y: oy, w: gridW, h: gridH, label: `${A} × ${B} = ${A * B} unit squares`, idx: 0 });
+        if (partialsList) {
+          partialsList.innerHTML = `
+            <div class="partial-item is-active">
+              <span>${B} rows × ${A} columns</span>
+              <strong>${A * B}</strong>
+            </div>
+          `;
+        }
+        if (inspector) {
+          inspector.textContent = `Unit Grid: ${B} rows of ${A} squares = ${A * B} total squares.`;
+        }
+        return;
+      }
+
+      // Place-Value Area Split (up to 4 quadrants)
+      const colParts = [];
+      if (aTens > 0) colParts.push({ val: aTens, label: `${aTens} (Tens)` });
+      if (aOnes > 0) colParts.push({ val: aOnes, label: `${aOnes} (Ones)` });
+
+      const rowParts = [];
+      if (bTens > 0) rowParts.push({ val: bTens, label: `${bTens} (Tens)` });
+      if (bOnes > 0) rowParts.push({ val: bOnes, label: `${bOnes} (Ones)` });
+
+      // Give ones a readable minimum visual width so 30x2 doesn't squash 2
+      const colWeights = colParts.map(p => Math.max(p.val, A * 0.22));
+      const rowWeights = rowParts.map(p => Math.max(p.val, B * 0.22));
+      const sumCW = colWeights.reduce((s, v) => s + v, 0);
+      const sumRW = rowWeights.reduce((s, v) => s + v, 0);
+
+      const palette = [t.blueTint, t.yellowSoft, t.magentaTint, t.orangeTint];
+      const textColors = [t.blue, t.ink, t.magenta, t.data4];
+      let partialsHtml = '';
+
+      let curY = padTop;
+      let idx = 0;
+      rowParts.forEach((rp, rIdx) => {
+        const boxH = (rowWeights[rIdx] / sumRW) * drawH;
+        // Row header
+        ctx.fillStyle = t.ink;
+        ctx.font = '700 14px "Space Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${rp.val}`, padLeft - 14, curY + boxH / 2);
+
+        let curX = padLeft;
+        colParts.forEach((cp, cIdx) => {
+          const boxW = (colWeights[cIdx] / sumCW) * drawW;
+          if (rIdx === 0) {
+            ctx.fillStyle = t.ink;
+            ctx.font = '700 14px "Space Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(`${cp.val}`, curX + boxW / 2, padTop - 12);
+          }
+
+          const prod = cp.val * rp.val;
+          const isActive = appState.pgHighlightRegion === idx;
+
+          ctx.fillStyle = isActive ? t.yellow : palette[idx % palette.length];
+          ctx.fillRect(curX, curY, boxW, boxH);
+          ctx.strokeStyle = t.outline;
+          ctx.lineWidth = isActive ? 3.5 : 2;
+          ctx.strokeRect(curX, curY, boxW, boxH);
+
+          // Region label
+          ctx.fillStyle = isActive ? t.ink : textColors[idx % textColors.length];
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 13px "Space Mono", monospace';
+          ctx.fillText(`${cp.val} × ${rp.val}`, curX + boxW / 2, curY + boxH / 2 - 12);
+          ctx.font = '900 20px "Archivo", sans-serif';
+          ctx.fillText(`${prod}`, curX + boxW / 2, curY + boxH / 2 + 12);
+
+          arrayHitBoxes.push({
+            x: curX,
+            y: curY,
+            w: boxW,
+            h: boxH,
+            label: `Partial Area: ${cp.val} × ${rp.val} = ${prod}`,
+            idx
+          });
+
+          partialsHtml += `
+            <div class="partial-item ${isActive ? 'is-active' : ''}">
+              <span>${cp.val} × ${rp.val}</span>
+              <strong>${prod}</strong>
+            </div>
+          `;
+
+          curX += boxW;
+          idx++;
+        });
+        curY += boxH;
+      });
+
+      if (partialsList) partialsList.innerHTML = partialsHtml;
+      if (inspector) {
+        const hit = arrayHitBoxes.find(b => b.idx === appState.pgHighlightRegion);
+        inspector.textContent = hit
+          ? hit.label
+          : `Area Split: (${colParts.map(p => p.val).join(' + ')}) × (${rowParts.map(p => p.val).join(' + ')}) = ${A * B}. Click any block to highlight.`;
+      }
+    }
+
+    function drawLatticeCanvas(ctx, w, h) {
+      const t = getThemeColors();
+      const model = getLatticeModel(appState.pgA, appState.pgB);
+      const totalSteps = model.cells.length + model.numDiags;
+      const step = Math.min(appState.latticeStep, totalSteps);
+      appState.latticeStep = step;
+
+      const stepStatus = document.getElementById('lattice-step-status');
+      if (stepStatus) stepStatus.textContent = `Step ${step} of ${totalSteps}`;
+
+      const padX = 82;
+      const padY = 66;
+      const cellSize = Math.min(
+        (w - padX * 2) / model.cols,
+        (h - padY * 2) / model.rows,
+        108
+      );
+      const gridW = cellSize * model.cols;
+      const gridH = cellSize * model.rows;
+      const ox = (w - gridW) / 2;
+      const oy = (h - gridH) / 2;
+
+      latticeHitBoxes = [];
+
+      // Highlight active diagonal if in diagonal phase
+      const activeDiagIdx = step > model.cells.length ? model.numDiags - (step - model.cells.length) : -1;
+
+      model.cells.forEach((cell, cIdx) => {
+        const cx = ox + cell.c * cellSize;
+        const cy = oy + cell.r * cellSize;
+        const isCurrentCell = step === cIdx + 1;
+        const isCellFilled = step >= cIdx + 1;
+
+        // Cell background
+        ctx.fillStyle = isCurrentCell ? t.yellow : t.card;
+        ctx.fillRect(cx, cy, cellSize, cellSize);
+
+        // Tint if part of active diagonal
+        if (activeDiagIdx >= 0) {
+          if (cell.c + cell.r === activeDiagIdx) {
+            // Upper-left triangle matches diagTens = c + r
+            ctx.fillStyle = t.blueTint;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + cellSize, cy);
+            ctx.lineTo(cx, cy + cellSize);
+            ctx.closePath();
+            ctx.fill();
+          }
+          if (cell.c + cell.r + 1 === activeDiagIdx) {
+            // Lower-right triangle matches diagOnes = c + r + 1
+            ctx.fillStyle = t.magentaTint;
+            ctx.beginPath();
+            ctx.moveTo(cx + cellSize, cy);
+            ctx.lineTo(cx + cellSize, cy + cellSize);
+            ctx.lineTo(cx, cy + cellSize);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+
+        // Cell border & diagonal
+        ctx.strokeStyle = t.outline;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx, cy, cellSize, cellSize);
+
+        ctx.strokeStyle = t.blue;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + cellSize);
+        ctx.lineTo(cx + cellSize, cy);
+        ctx.stroke();
+
+        // Digits inside cell
+        if (isCellFilled) {
+          ctx.font = `700 ${Math.max(13, Math.floor(cellSize * 0.24))}px "Space Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = t.inkVar;
+          ctx.fillText(String(cell.tens), cx + cellSize * 0.28, cy + cellSize * 0.30);
+          ctx.fillStyle = t.blue;
+          ctx.fillText(String(cell.ones), cx + cellSize * 0.72, cy + cellSize * 0.72);
+        }
+
+        latticeHitBoxes.push({
+          x: cx,
+          y: cy,
+          w: cellSize,
+          h: cellSize,
+          targetStep: cIdx + 1,
+          label: `Cell (${cell.dA} × ${cell.dB}): ${cell.tens} in tens triangle, ${cell.ones} in ones triangle.`
+        });
+      });
+
+      // Outer thick border
+      ctx.strokeStyle = t.outline;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(ox, oy, gridW, gridH);
+
+      // Top multiplicand digits
+      ctx.fillStyle = t.ink;
+      ctx.font = '900 22px "Archivo", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      model.digitsA.forEach((d, c) => {
+        ctx.fillText(String(d), ox + (c + 0.5) * cellSize, oy - 12);
+      });
+
+      // Right multiplier digits
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      model.digitsB.forEach((d, r) => {
+        ctx.fillText(String(d), ox + gridW + 16, oy + (r + 0.5) * cellSize);
+      });
+
+      // Diagonal extension ticks & output digits (left side for 0..rows-1, bottom for rows..numDiags-1)
+      let partialsHtml = '';
+      for (let d = model.numDiags - 1; d >= 0; d--) {
+        const diagOrder = model.numDiags - d; // 1 = rightmost ones diag
+        const diagStepThreshold = model.cells.length + diagOrder;
+        const isShown = step >= diagStepThreshold;
+        const isCurrentDiag = step === diagStepThreshold;
+        const diagObj = model.diagonals[d];
+
+        let tx, ty;
+        if (d < model.rows) {
+          tx = ox - 28;
+          ty = oy + (d + 0.5) * cellSize;
+        } else {
+          const colIdx = d - model.rows;
+          tx = ox + (colIdx + 0.5) * cellSize;
+          ty = oy + gridH + 28;
+        }
+
+        if (isShown) {
+          if (isCurrentDiag) {
+            ctx.fillStyle = t.yellow;
+            ctx.beginPath();
+            ctx.arc(tx, ty, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = t.outline;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = t.magenta;
+          ctx.font = '900 24px "Archivo", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(diagObj.digit), tx, ty);
+
+          if (diagObj.carryIn > 0) {
+            ctx.fillStyle = t.ink;
+            ctx.font = '700 11px "Space Mono", monospace';
+            ctx.fillText(`+${diagObj.carryIn}c`, tx, ty - 20);
+          }
+        }
+
+        const placeNames = ['Ones', 'Tens', 'Hundreds', 'Thousands', 'Ten-Thousands'];
+        const placeName = placeNames[diagOrder - 1] || `10^${diagOrder - 1}`;
+        partialsHtml = `
+          <div class="partial-item ${isCurrentDiag ? 'is-active' : ''}">
+            <span>${placeName}: ${diagObj.parts.join('+') || '0'}${diagObj.carryIn ? ` + ${diagObj.carryIn}(carry)` : ''}</span>
+            <strong>${isShown ? diagObj.digit : '?'}${isShown && diagObj.carryOut ? ` (c${diagObj.carryOut})` : ''}</strong>
+          </div>
+        ` + partialsHtml;
+      }
+
+      const partialsList = document.getElementById('pg-partials-list');
+      if (partialsList) partialsList.innerHTML = partialsHtml;
+
+      const inspector = document.getElementById('canvas-inspector');
+      if (inspector) {
+        if (step === 0) {
+          inspector.textContent = `Lattice ready for ${appState.pgA} × ${appState.pgB}. Click "Next" or click any cell on the canvas.`;
+        } else if (step <= model.cells.length) {
+          const c = model.cells[step - 1];
+          inspector.textContent = `Multiplying cell (${c.r + 1}, ${c.c + 1}): ${c.dA} × ${c.dB} = ${c.tens} tens, ${c.ones} ones.`;
+        } else if (step === totalSteps) {
+          const dIdx = model.numDiags - (step - model.cells.length);
+          const dg = model.diagonals[dIdx];
+          inspector.textContent = `Last diagonal: ${dg.parts.join(' + ') || '0'}${dg.carryIn ? ` + ${dg.carryIn} carry` : ''} = ${dg.raw + dg.carryIn} → ${dg.digit}. Read left-to-bottom for final product: ${(appState.pgA * appState.pgB).toLocaleString()}!`;
+        } else {
+          const dIdx = model.numDiags - (step - model.cells.length);
+          const dg = model.diagonals[dIdx];
+          inspector.textContent = `Summing diagonal: ${dg.parts.join(' + ') || '0'}${dg.carryIn ? ` + ${dg.carryIn} carry` : ''} = ${dg.raw + dg.carryIn} → write ${dg.digit}, carry ${dg.carryOut}.`;
+        }
+      }
+    }
+
+    function attachCanvasInteractions() {
+      const canvas = document.getElementById('math-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('click', (evt) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = evt.clientX - rect.left;
+        const y = evt.clientY - rect.top;
+
+        if (appState.pgMode === 'array') {
+          const hit = arrayHitBoxes.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+          appState.pgHighlightRegion = hit ? hit.idx : -1;
+          renderPlayground();
+          persistState();
+        } else {
+          const hit = latticeHitBoxes.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+          if (hit) {
+            stopLatticePlay();
+            appState.latticeStep = hit.targetStep;
+            renderPlayground();
+            persistState();
+          }
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        renderPlayground();
+      });
+    }
+
+    /* ============================================================
+       SECTION 3: GRADE 4 PRACTICE QUIZ
+       ============================================================ */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        tag: 'Repeated Addition',
+        prompt: `A carton holds 45 bars of soap. Which multiplication expression matches 45 + 45 + 45 + 45, and what is the total?`,
+        options: [
+          `4 × 45 = 180 soaps`,
+          `45 + 4 = 49 soaps`,
+          `4 × 45 = 160 soaps`,
+          `45 × 45 = 2,025 soaps`
+        ],
+        correctIdx: 0,
+        steps: [
+          `Count how many equal groups are added: 45 appears 4 times.`,
+          `Rewrite repeated addition as multiplication: 4 × 45.`,
+          `Split by place value: (4 × 40) + (4 × 5) = 160 + 20 = 180 soaps.`
+        ]
+      },
+      {
+        id: 'q2',
+        tag: 'Standard Algorithm',
+        prompt: `When multiplying 345 × 45 vertically, why do we write a 0 in the ones column of the second partial product?`,
+        options: [
+          `To make the two rows the same length`,
+          `Because the 4 in 45 stands for 4 tens (40), not 4 ones`,
+          `Because 5 × 5 ends in a zero`,
+          `Because you always add 10 to the second row`
+        ],
+        correctIdx: 1,
+        steps: [
+          `In 45, the digit 4 is in the Tens place, so its value is 40.`,
+          `Multiplying 345 × 40 is the same as (345 × 4) × 10 = 1,380 × 10 = 13,800.`,
+          `The 0 placeholder shifts every digit one column left into its true place value.`
+        ]
+      },
+      {
+        id: 'q3',
+        tag: 'Word Problem · Model Question',
+        prompt: `A carton shown in a shop holds 45 soaps. How many soaps will fit inside 345 identical cartons?`,
+        options: [
+          `1,555 soaps`,
+          `14,525 soaps`,
+          `15,525 soaps`,
+          `17,250 soaps`
+        ],
+        correctIdx: 2,
+        steps: [
+          `To find the total in 345 equal cartons, multiply 345 × 45.`,
+          `Ones partial product: 345 × 5 = 1,725.`,
+          `Tens partial product: 345 × 40 = 13,800.`,
+          `Add both partial products: 1,725 + 13,800 = 15,525 soaps.`
+        ]
+      },
+      {
+        id: 'q4',
+        tag: 'Lattice Method',
+        prompt: `In a lattice grid for 27 × 34, the bottom-right cell multiplies 7 × 4 = 28 (2 in the upper triangle, 8 in the lower triangle). Which diagonal does the 2 join?`,
+        options: [
+          `The Ones diagonal`,
+          `The Tens diagonal`,
+          `The Hundreds diagonal`,
+          `The Thousands diagonal`
+        ],
+        correctIdx: 1,
+        steps: [
+          `In 7 × 4 = 28, the 8 is in the Ones place and the 2 is in the Tens place.`,
+          `In a lattice box, the lower-right triangle always feeds the Ones diagonal, and the upper-left triangle feeds the next diagonal left — the Tens diagonal.`
+        ]
+      },
+      {
+        id: 'q5',
+        tag: 'Repeated Subtraction',
+        prompt: `You have 38 marbles and subtract 7 marbles for each friend until fewer than 7 remain. How many subtractions occur, and what is the remainder?`,
+        options: [
+          `4 subtractions, Remainder 10`,
+          `5 subtractions, Remainder 3`,
+          `6 subtractions, Remainder 4`,
+          `5 subtractions, Remainder 5`
+        ],
+        correctIdx: 1,
+        steps: [
+          `Subtract 7 step-by-step: 38 − 7 = 31 (1), 31 − 7 = 24 (2), 24 − 7 = 17 (3), 17 − 7 = 10 (4), 10 − 7 = 3 (5).`,
+          `Stop at 3 because 3 < 7 (cannot make another full group of 7).`,
+          `Result: 38 ÷ 7 = 5 R 3.`
+        ]
+      },
+      {
+        id: 'q6',
+        tag: 'Division Remainder Rule',
+        prompt: `When dividing any whole number by a divisor of 9, which of these numbers CANNOT be a valid remainder?`,
+        options: [
+          `0`,
+          `4`,
+          `8`,
+          `9`
+        ],
+        correctIdx: 3,
+        steps: [
+          `The golden remainder rule states: 0 ≤ Remainder < Divisor.`,
+          `If 9 were left over, you could still form one more full group of 9!`,
+          `Therefore, valid remainders for divisor 9 are 0 through 8; 9 cannot be a remainder.`
+        ]
+      },
+      {
+        id: 'q7',
+        tag: 'Word Problem · Capacity Division',
+        prompt: `A jug holds 1,400 ml of juice. If each wedding guest is served 350 ml, how many guests receive a full glass?`,
+        options: [
+          `3 guests`,
+          `4 guests`,
+          `5 guests`,
+          `6 guests`
+        ],
+        correctIdx: 1,
+        steps: [
+          `Divide total juice by one serving: 1,400 ÷ 350.`,
+          `Test multiplication: 350 × 2 = 700, so 350 × 4 = 1,400.`,
+          `Check with verification formula: 350 × 4 + 0 = 1,400 ml. Exactly 4 guests!`
+        ]
+      },
+      {
+        id: 'q8',
+        tag: 'Verification Formula',
+        prompt: `A student divided 275 ÷ 12 and wrote Quotient = 22, Remainder = 11. Using Dividend = Divisor × Quotient + Remainder, is the answer correct?`,
+        options: [
+          `Yes, because 12 × 22 + 11 = 275 and 11 < 12`,
+          `No, because the remainder 11 is too large`,
+          `No, because 12 × 22 + 11 = 265`,
+          `Yes, because 12 + 22 + 11 = 45`
+        ],
+        correctIdx: 0,
+        steps: [
+          `Step 1: Multiply Divisor × Quotient → 12 × 22 = 264.`,
+          `Step 2: Add Remainder → 264 + 11 = 275 (matches the Dividend!).`,
+          `Step 3: Check Remainder < Divisor → 11 < 12 is true. Both checks pass!`
+        ]
+      }
+    ];
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click Again to Reset';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Quiz';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Quiz';
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const progressFill = document.getElementById('quiz-progress-fill');
+      if (!container) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let html = '';
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === q.correctIdx;
+
+        if (isAnswered) answeredCount++;
+        if (isCorrect) correctCount++;
+
+        let optsHtml = '';
+        q.options.forEach((optText, oIdx) => {
+          let cls = '';
+          if (isAnswered) {
+            if (oIdx === chosen && oIdx === q.correctIdx) cls = 'opt-selected-correct';
+            else if (oIdx === chosen && oIdx !== q.correctIdx) cls = 'opt-selected-wrong';
+            else if (oIdx === q.correctIdx) cls = 'opt-reveal-correct';
+          }
+          optsHtml += `
+            <button type="button" class="quiz-opt-btn ${cls}" onclick="selectQuizOption('${q.id}', ${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        let solutionHtml = '';
+        if (isAnswered) {
+          const stepsLi = q.steps.map(s => `<li>${s}</li>`).join('');
+          solutionHtml = `
+            <div class="solution-drawer">
+              <span class="status-pill ${isCorrect ? 'status-ok' : 'status-bad'}">
+                ${isCorrect ? 'Correct! Step-by-Step Solution' : `Not quite — Correct answer is ${letters[q.correctIdx]}. Step-by-Step Solution:`}
+              </span>
+              <ol class="solution-steps">${stepsLi}</ol>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="quiz-card">
+            <div class="concept-header-row">
+              <span class="kicker-magenta">Question ${idx + 1} of ${QUIZ_QUESTIONS.length}</span>
+              <span class="stamp stamp-yellow">${q.tag}</span>
+            </div>
+            <h3 class="subhead" style="font-size:1.12rem;">${q.prompt}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${solutionHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      if (scoreLabel) {
+        scoreLabel.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Correct (${answeredCount} Answered)`;
+      }
+      if (progressFill) {
+        const pct = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100);
+        progressFill.style.width = `${pct}%`;
+      }
+    }
+
+    /* ============================================================
+       BOOTSTRAP & STATE RESTORE
+       ============================================================ */
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      Object.keys(appState).forEach(k => {
+        if (saved[k] !== undefined) appState[k] = saved[k];
+      });
+
+      const repG = document.getElementById('rep-groups');
+      const repS = document.getElementById('rep-size');
+      if (repG) repG.value = appState.repGroups;
+      if (repS) repS.value = appState.repSize;
+
+      const stdSel = document.getElementById('std-preset');
+      if (stdSel) stdSel.value = appState.stdPreset;
+
+      const subSel = document.getElementById('sub-preset');
+      if (subSel) subSel.value = appState.subPreset;
+
+      const anatD = document.getElementById('anat-dividend');
+      const anatd = document.getElementById('anat-divisor');
+      if (anatD) anatD.value = appState.anatDividend;
+      if (anatd) anatd.value = appState.anatDivisor;
+
+      const vD = document.getElementById('ver-dividend');
+      const vd = document.getElementById('ver-divisor');
+      const vQ = document.getElementById('ver-quotient');
+      const vR = document.getElementById('ver-remainder');
+      if (vD) vD.value = appState.verDividend;
+      if (vd) vd.value = appState.verDivisor;
+      if (vQ) vQ.value = appState.verQuotient;
+      if (vR) vR.value = appState.verRemainder;
+
+      syncInputsToState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applyRestoredState(saved);
+        } catch (e) {
+          /* start with defaults */
+        }
+      }
+
+      renderRepeatedAddition();
+      renderStandardAlgorithm();
+      setMiniLatticeStep(appState.miniLatticeStep);
+      renderRepeatedSubtraction();
+      renderAnatomy();
+      renderVerification();
+      setPlaygroundMode(appState.pgMode);
+      renderQuiz();
+      attachCanvasInteractions();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

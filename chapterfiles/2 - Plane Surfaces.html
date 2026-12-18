@@ -1,0 +1,3473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Exploring Plane Shapes — Grade 4 Mathematics Workshop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --canvas-paper: #faf7f2;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+      --error-container: #f9dedc;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Semantic */
+      --positive: #145a32;
+      --on-positive: #ffffff;
+      --positive-container: #dff2e6;
+      --warning: #7a5800;
+      --focus: #0055ff;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Narrative, Bauhaus display) */
+      --display-size: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .display-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p.lede {
+      font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    p.prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .tabular-fig {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    /* Bauhaus containers & blocks */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block-paper {
+      background: var(--canvas-paper);
+    }
+
+    /* Section openings */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--black { --accent: var(--primary); }
+
+    .divider {
+      border: none;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-lg);
+    }
+
+    /* Hero asymmetric layout */
+    .hero-header {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hero-stats-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .key-figure-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .key-figure-card.is-highlight {
+      background: var(--primary-container);
+    }
+    .key-figure-val {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    /* Jump Navigation */
+    .workshop-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+    }
+    .nav-jump:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-blue.is-active {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: 0.15rem 0.5rem;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tag-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .tag-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Section 1: Anatomy Workbench */
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .anatomy-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .concept-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .concept-card {
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .concept-card:hover {
+      transform: translate(-2px, -2px);
+      background: var(--surface-container-high);
+    }
+    .concept-card.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .concept-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .concept-card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .concept-card.is-active .concept-card-sub {
+      color: var(--on-primary-container);
+    }
+
+    .anatomy-stage {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--canvas-paper);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .anatomy-shape-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .svg-stage-box {
+      width: 100%;
+      min-height: 300px;
+      border: var(--border-medium);
+      background: var(--canvas-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+    }
+    .svg-stage-box svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .angle-types-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .angle-mini-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section 2: Eight Shapes Gallery & Explorer */
+    .shape-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .shape-tile-btn {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      cursor: pointer;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .shape-tile-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(-2px, -2px);
+    }
+    .shape-tile-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .shape-tile-name {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+    .shape-tile-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .shape-tile-btn.is-active .shape-tile-meta {
+      color: var(--on-primary-container);
+    }
+
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .explorer-visual-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--canvas-paper);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .explorer-svg-wrap {
+      width: 100%;
+      min-height: 310px;
+      border: var(--border-medium);
+      background: var(--canvas-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .explorer-svg-wrap svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+    .explorer-data-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .prop-box {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .prop-box-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    /* Slider + Number Input Pair */
+    .dim-control-group {
+      border-top: var(--border-medium);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dim-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .dim-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 160px;
+    }
+    .dim-num-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      width: 96px;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: none;
+      border-bottom: 3px solid var(--outline);
+      border-radius: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    select {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+    input[type="number"]:focus, select:focus {
+      border-bottom-color: var(--tertiary);
+      background: var(--canvas-paper);
+    }
+
+    .perimeter-formula-box {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md);
+    }
+    .perimeter-formula-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.375rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Comparison Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      margin-top: var(--space-lg);
+    }
+    table.bauhaus-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.bauhaus-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 3px solid var(--outline);
+      white-space: nowrap;
+    }
+    table.bauhaus-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    table.bauhaus-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.bauhaus-table .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Section 3: Canvas Playground */
+    .playground-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .playground-canvas-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .stamp-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--border-medium);
+    }
+    .stamp-btn {
+      min-height: 44px;
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--canvas-paper);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .stamp-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      min-height: 440px;
+      height: 460px;
+      border: var(--border-thick);
+      background: var(--canvas-paper);
+      overflow: hidden;
+    }
+    #geometry-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .canvas-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .playground-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-box {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .breakdown-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .breakdown-item {
+      border: 1px solid var(--outline-variant);
+      background: var(--canvas-paper);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .mission-item {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .mission-item.is-done {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Section 4: Practical Quiz */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .quiz-step-btn {
+      min-width: 44px;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .quiz-step-btn.is-current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-width: 3px;
+    }
+    .quiz-step-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .quiz-step-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .quiz-diagram-box {
+      border: var(--border-medium);
+      background: var(--canvas-paper);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: center;
+    }
+    .quiz-diagram-box svg {
+      max-width: 360px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .quiz-options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--canvas-paper);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(-2px, -2px);
+    }
+    .quiz-option-btn.is-selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option-btn.is-selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border: var(--border-medium);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback-box {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      background: var(--surface-container);
+    }
+    .quiz-feedback-box.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-feedback-box.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .quiz-sidebar-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .score-big {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    /* Footer */
+    .workshop-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container queries for adaptive internal panels */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .props-grid { grid-template-columns: 1fr; }
+      .concept-btn-grid { grid-template-columns: 1fr; }
+      .angle-types-row { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero-split,
+      .anatomy-grid,
+      .explorer-split,
+      .playground-layout,
+      .quiz-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .angle-types-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .canvas-container {
+        min-height: 360px;
+        height: 380px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO OPENING -->
+    <header class="hero-header">
+      <div class="kicker">Grade 4 Mathematics · Geometry Primer</div>
+      <div class="hero-split">
+        <div>
+          <h1 class="display-title">Exploring Plane <mark>Shapes</mark></h1>
+          <p class="lede">
+            A plane shape is a flat, closed two-dimensional (2D) figure drawn on a flat surface. Straight-sided shapes are called <strong>polygons</strong> — built from measurable <strong>sides</strong>, sharp corners called <strong>vertices</strong>, and inner openings called <strong>angles</strong> — while a <strong>circle</strong> curves smoothly without corners.
+          </p>
+          <nav class="workshop-nav" aria-label="Workshop sections">
+            <a class="nav-jump" href="#sec-concepts">1. Core Concepts</a>
+            <a class="nav-jump" href="#sec-shapes">2. The 8 Shapes</a>
+            <a class="nav-jump" href="#sec-playground">3. Canvas Playground</a>
+            <a class="nav-jump" href="#sec-quiz">4. Practice Quiz</a>
+          </nav>
+        </div>
+        <div class="hero-stats-stack" aria-label="Your workshop progress">
+          <div class="key-figure-card is-highlight">
+            <div>
+              <div class="label-voice">Shapes Explored</div>
+              <div class="muted-note">Inspect all 8 plane figures</div>
+            </div>
+            <div class="tabular-fig key-figure-val" id="hero-explored-count">1 / 8</div>
+          </div>
+          <div class="key-figure-card">
+            <div>
+              <div class="label-voice">Playground Built</div>
+              <div class="muted-note">Shapes on your grid canvas</div>
+            </div>
+            <div class="tabular-fig key-figure-val" id="hero-canvas-count">1</div>
+          </div>
+          <div class="key-figure-card">
+            <div>
+              <div class="label-voice">Quiz Score</div>
+              <div class="muted-note">Grade 4 practical problems</div>
+            </div>
+            <div class="tabular-fig key-figure-val" id="hero-quiz-score">0 / 8</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: CORE CONCEPTS ANATOMY -->
+    <section id="sec-concepts" class="section-open section-open--blue">
+      <div class="kicker kicker-blue">Section 01 · Geometry Building Blocks</div>
+      <h2 class="section-title">Sides, vertices, angles, and perimeter work together</h2>
+      <p class="prose">
+        Every polygon follows one clear rule: the number of <strong>sides</strong> always equals the number of <strong>vertices</strong> and the number of <strong>interior angles</strong>. Select a concept below and switch the sample shape to see each property highlighted directly on the figure.
+      </p>
+
+      <div class="anatomy-grid card-wrapper">
+        <div class="anatomy-stage">
+          <div class="anatomy-shape-pills" role="group" aria-label="Sample shape for concept diagram">
+            <button type="button" class="btn is-active" data-anatomy-shape="triangle" onclick="setAnatomyShape('triangle')">Triangle (3)</button>
+            <button type="button" class="btn" data-anatomy-shape="rectangle" onclick="setAnatomyShape('rectangle')">Rectangle (4)</button>
+            <button type="button" class="btn" data-anatomy-shape="pentagon" onclick="setAnatomyShape('pentagon')">Pentagon (5)</button>
+            <button type="button" class="btn" data-anatomy-shape="circle" onclick="setAnatomyShape('circle')">Circle (Curved)</button>
+          </div>
+          <div class="svg-stage-box" id="anatomy-svg-container" aria-live="polite"></div>
+          <div class="block block-paper" id="anatomy-explanation-box">
+            <div class="label-voice" id="anatomy-concept-label">Sides</div>
+            <p class="prose" id="anatomy-concept-text" style="margin-top: var(--space-xs); margin-bottom: 0;"></p>
+          </div>
+        </div>
+
+        <div class="anatomy-controls">
+          <div class="concept-btn-grid" role="group" aria-label="Core concept selector">
+            <button type="button" class="concept-card is-active" data-concept="sides" onclick="setAnatomyConcept('sides')">
+              <span class="concept-card-title">1. Sides</span>
+              <span class="concept-card-sub">Straight line segments forming the boundary</span>
+            </button>
+            <button type="button" class="concept-card" data-concept="vertices" onclick="setAnatomyConcept('vertices')">
+              <span class="concept-card-title">2. Vertices</span>
+              <span class="concept-card-sub">Corner points where two sides meet</span>
+            </button>
+            <button type="button" class="concept-card" data-concept="angles" onclick="setAnatomyConcept('angles')">
+              <span class="concept-card-title">3. Angles</span>
+              <span class="concept-card-sub">Turn between two sides, measured in °</span>
+            </button>
+            <button type="button" class="concept-card" data-concept="perimeter" onclick="setAnatomyConcept('perimeter')">
+              <span class="concept-card-title">4. Perimeter</span>
+              <span class="concept-card-sub">Total distance around the outside edge</span>
+            </button>
+          </div>
+
+          <div class="block">
+            <div class="label-voice">Protractor Guide · Three Angle Sizes</div>
+            <div class="angle-types-row">
+              <div class="angle-mini-card">
+                <svg viewBox="0 0 90 70" width="90" height="70" aria-hidden="true">
+                  <line x1="15" y1="55" x2="78" y2="55" stroke="var(--outline)" stroke-width="3" />
+                  <line x1="15" y1="55" x2="55" y2="16" stroke="var(--tertiary)" stroke-width="3" />
+                  <path d="M 38 55 A 23 23 0 0 0 31 39" fill="none" stroke="var(--secondary)" stroke-width="3" />
+                </svg>
+                <strong>Acute</strong>
+                <span class="muted-note">Less than 90° (e.g., 60°)</span>
+              </div>
+              <div class="angle-mini-card">
+                <svg viewBox="0 0 90 70" width="90" height="70" aria-hidden="true">
+                  <line x1="20" y1="55" x2="78" y2="55" stroke="var(--outline)" stroke-width="3" />
+                  <line x1="20" y1="55" x2="20" y2="12" stroke="var(--tertiary)" stroke-width="3" />
+                  <rect x="20" y="39" width="16" height="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                </svg>
+                <strong>Right (90°)</strong>
+                <span class="muted-note">Square corner, exactly 90°</span>
+              </div>
+              <div class="angle-mini-card">
+                <svg viewBox="0 0 90 70" width="90" height="70" aria-hidden="true">
+                  <line x1="36" y1="55" x2="82" y2="55" stroke="var(--outline)" stroke-width="3" />
+                  <line x1="36" y1="55" x2="10" y2="20" stroke="var(--tertiary)" stroke-width="3" />
+                  <path d="M 58 55 A 22 22 0 0 0 23 37" fill="none" stroke="var(--secondary)" stroke-width="3" />
+                </svg>
+                <strong>Obtuse</strong>
+                <span class="muted-note">Between 90° and 180°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 2: THE 8 PLANE SHAPES GALLERY & LAB -->
+    <section id="sec-shapes" class="section-open section-open--yellow">
+      <div class="kicker">Section 02 · Interactive Shape Lab</div>
+      <h2 class="section-title">Explore all eight plane shapes and calculate perimeter live</h2>
+      <p class="prose">
+        Choose any of the eight Grade 4 plane shapes below to inspect its sides, vertices, interior angles, and real-world uses. Adjust the side lengths or radius to watch the shape scale and the perimeter formula calculate in real time.
+      </p>
+
+      <div class="shape-selector-grid" id="shape-selector-grid" role="group" aria-label="Select a plane shape to explore"></div>
+
+      <div class="explorer-split card-wrapper">
+        <div class="explorer-visual-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span class="tag tag-yellow" id="explorer-category-tag">Polygon</span>
+              <h3 class="subhead" id="explorer-title" style="margin-top: var(--space-xs); margin-bottom: 0;">Triangle</h3>
+            </div>
+            <div class="muted-note" id="explorer-realworld">Real life: Traffic yield sign, sandwich slice</div>
+          </div>
+
+          <div class="explorer-svg-wrap" id="explorer-svg-stage"></div>
+
+          <p class="prose" id="explorer-description" style="margin-bottom: 0;"></p>
+        </div>
+
+        <div class="explorer-data-panel">
+          <div class="props-grid">
+            <div class="prop-box">
+              <div class="label-voice">Sides</div>
+              <div class="prop-box-val" id="prop-sides">3</div>
+            </div>
+            <div class="prop-box">
+              <div class="label-voice">Vertices</div>
+              <div class="prop-box-val" id="prop-vertices">3</div>
+            </div>
+            <div class="prop-box">
+              <div class="label-voice">Each Angle</div>
+              <div class="prop-box-val" id="prop-each-angle">60°</div>
+            </div>
+            <div class="prop-box">
+              <div class="label-voice">Angle Sum</div>
+              <div class="prop-box-val" id="prop-angle-sum">180°</div>
+            </div>
+          </div>
+
+          <div class="prop-box">
+            <div class="label-voice">Special Properties</div>
+            <p class="muted-note" id="prop-notes" style="margin-top: var(--space-xs); color: var(--on-surface);"></p>
+          </div>
+
+          <div class="dim-control-group" id="explorer-controls-area">
+            <div class="dim-field" id="ctrl-tri-type">
+              <label class="field-label" for="tri-type-select">Triangle Type</label>
+              <select id="tri-type-select" onchange="updateTriangleType(this.value)">
+                <option value="equilateral">Equilateral (All 3 sides equal, 60° angles)</option>
+                <option value="isosceles">Isosceles (2 equal sides)</option>
+                <option value="right">Right Triangle (One 90° corner)</option>
+              </select>
+            </div>
+            <div class="dim-field" id="ctrl-quad-type" style="display: none;">
+              <label class="field-label" for="quad-type-select">Quadrilateral Family Member</label>
+              <select id="quad-type-select" onchange="updateQuadType(this.value)">
+                <option value="trapezoid">Trapezoid ABCD (AB ∥ DC on grid)</option>
+                <option value="parallelogram">Parallelogram (2 pairs of parallel sides)</option>
+                <option value="rhombus">Rhombus (4 equal sides, tilted)</option>
+              </select>
+            </div>
+            <div class="dim-row" id="ctrl-dim-a">
+              <div class="dim-field">
+                <label class="field-label" id="label-slider-dim-a" for="slider-dim-a">Base / Side Length (cm)</label>
+                <input type="range" id="slider-dim-a" min="3" max="12" step="1" value="6" oninput="syncDimAFromSlider(this.value)">
+              </div>
+              <div class="dim-num-field">
+                <label class="field-label" id="label-num-dim-a" for="num-dim-a">cm</label>
+                <input type="number" id="num-dim-a" min="3" max="12" step="1" value="6" oninput="syncDimAFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="dim-row" id="ctrl-dim-b" style="display: none;">
+              <div class="dim-field">
+                <label class="field-label" id="label-slider-dim-b" for="slider-dim-b">Breadth b (cm)</label>
+                <input type="range" id="slider-dim-b" min="2" max="10" step="1" value="5" oninput="syncDimBFromSlider(this.value)">
+              </div>
+              <div class="dim-num-field">
+                <label class="field-label" id="label-num-dim-b" for="num-dim-b">b (cm)</label>
+                <input type="number" id="num-dim-b" min="2" max="10" step="1" value="5" oninput="syncDimBFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="perimeter-formula-box">
+            <div class="label-voice" id="perimeter-box-label" style="color: var(--on-primary-container);">Perimeter Calculation</div>
+            <div class="perimeter-formula-val" id="perimeter-formula-output">P = 5 + 5 + 5 = 15 cm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" aria-label="Comparison table of all eight plane shapes">
+        <table class="bauhaus-table">
+          <thead>
+            <tr>
+              <th>Plane Shape</th>
+              <th class="num-col">Sides</th>
+              <th class="num-col">Vertices</th>
+              <th class="num-col">Regular Angle</th>
+              <th class="num-col">Sum of Angles</th>
+              <th>Perimeter Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Triangle</strong></td>
+              <td class="num-col">3</td>
+              <td class="num-col">3</td>
+              <td class="num-col">60°</td>
+              <td class="num-col">180°</td>
+              <td>a + b + c (or 3 × s if equal)</td>
+            </tr>
+            <tr>
+              <td><strong>Square</strong></td>
+              <td class="num-col">4</td>
+              <td class="num-col">4</td>
+              <td class="num-col">90°</td>
+              <td class="num-col">360°</td>
+              <td>4 × side</td>
+            </tr>
+            <tr>
+              <td><strong>Rectangle</strong></td>
+              <td class="num-col">4</td>
+              <td class="num-col">4</td>
+              <td class="num-col">90°</td>
+              <td class="num-col">360°</td>
+              <td>2 × (length + breadth)</td>
+            </tr>
+            <tr>
+              <td><strong>Quadrilateral</strong></td>
+              <td class="num-col">4</td>
+              <td class="num-col">4</td>
+              <td class="num-col">Varies</td>
+              <td class="num-col">360°</td>
+              <td>s₁ + s₂ + s₃ + s₄</td>
+            </tr>
+            <tr>
+              <td><strong>Pentagon</strong></td>
+              <td class="num-col">5</td>
+              <td class="num-col">5</td>
+              <td class="num-col">108°</td>
+              <td class="num-col">540°</td>
+              <td>5 × side (regular)</td>
+            </tr>
+            <tr>
+              <td><strong>Hexagon</strong></td>
+              <td class="num-col">6</td>
+              <td class="num-col">6</td>
+              <td class="num-col">120°</td>
+              <td class="num-col">720°</td>
+              <td>6 × side (regular)</td>
+            </tr>
+            <tr>
+              <td><strong>Octagon</strong></td>
+              <td class="num-col">8</td>
+              <td class="num-col">8</td>
+              <td class="num-col">135°</td>
+              <td class="num-col">1,080°</td>
+              <td>8 × side (regular)</td>
+            </tr>
+            <tr>
+              <td><strong>Circle</strong></td>
+              <td class="num-col">0 straight</td>
+              <td class="num-col">0</td>
+              <td class="num-col">—</td>
+              <td class="num-col">—</td>
+              <td>Circumference ≈ 2 × 3.14 × r</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 3: HTML5 CANVAS GEOMETRY PLAYGROUND -->
+    <section id="sec-playground" class="section-open section-open--red">
+      <div class="kicker">Section 03 · HTML5 Canvas Geometry Lab</div>
+      <h2 class="section-title">Draw, drag vertices, and measure shapes on a square grid</h2>
+      <p class="prose">
+        Use the grid canvas below just like a geometry board. Drag any corner (vertex) to reshape a figure, switch to <strong>Draw Polygon</strong> to plot your own corners point-by-point, or stamp any of the eight shapes to inspect live side lengths, degrees, and perimeter.
+      </p>
+
+      <div class="playground-layout">
+        <div class="playground-canvas-card">
+          <div class="toolbar-row">
+            <div class="toolbar-group" role="group" aria-label="Canvas tool modes">
+              <button type="button" class="btn is-active" id="tool-select-btn" onclick="setCanvasMode('select')">
+                <i data-lucide="mouse-pointer" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Select &amp; Drag
+              </button>
+              <button type="button" class="btn" id="tool-draw-btn" onclick="setCanvasMode('draw')">
+                <i data-lucide="pen-tool" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Draw Polygon
+              </button>
+              <button type="button" class="btn" id="tool-close-btn" onclick="finishCustomPolygon()" disabled>
+                Close Shape
+              </button>
+            </div>
+            <div class="toolbar-group" role="group" aria-label="Overlay options">
+              <button type="button" class="btn is-active" id="opt-snap-btn" onclick="toggleCanvasOption('snap')">Grid Snap</button>
+              <button type="button" class="btn is-active" id="opt-lengths-btn" onclick="toggleCanvasOption('lengths')">Side Lengths</button>
+              <button type="button" class="btn is-active" id="opt-angles-btn" onclick="toggleCanvasOption('angles')">Angles (°)</button>
+            </div>
+            <div class="toolbar-group" style="margin-left: auto;">
+              <button type="button" class="btn" onclick="deleteSelectedShape()">Delete Selected</button>
+              <button type="button" class="btn" id="canvas-clear-btn" onclick="clearCanvasWorkspace(this)">Clear All</button>
+            </div>
+          </div>
+
+          <div class="stamp-strip" role="group" aria-label="Stamp preset plane shapes">
+            <span class="label-voice" style="align-self: center; margin-right: var(--space-xs);">Stamp Shape:</span>
+            <button type="button" class="stamp-btn" onclick="stampShape('triangle')">Triangle</button>
+            <button type="button" class="stamp-btn" onclick="stampShape('square')">Square</button>
+            <button type="button" class="stamp-btn" onclick="stampShape('rectangle')">Rectangle</button>
+            <button type="button" class="stamp-btn" onclick="stampShape('quadrilateral')">Trapezoid</button>
+            <button type="button" class="stamp-btn" onclick="stampShape('pentagon')">Pentagon</button>
+            <button type="button" class="stamp-btn" onclick="stampShape('hexagon')">Hexagon</button>
+            <button type="button" class="stamp-btn" onclick="stampShape('octagon')">Octagon</button>
+            <button type="button" class="stamp-btn" onclick="stampShape('circle')">Circle</button>
+          </div>
+
+          <div class="canvas-container" id="canvas-wrapper">
+            <canvas id="geometry-canvas" aria-label="Interactive square-grid geometry canvas"></canvas>
+          </div>
+
+          <div class="canvas-status-bar">
+            <span id="canvas-hint-text">Drag a yellow vertex to reshape, drag inside a shape to move it, or switch to Draw Polygon.</span>
+            <button type="button" class="btn btn-blue" onclick="exportCanvasPng()">
+              <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Save Image
+            </button>
+          </div>
+        </div>
+
+        <aside class="playground-inspector" aria-label="Selected shape live measurements">
+          <div class="inspector-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label-voice">Selected Shape Inspector</span>
+              <span class="tag tag-blue" id="insp-class-badge">Rectangle</span>
+            </div>
+            <div class="props-grid">
+              <div class="prop-box">
+                <div class="label-voice">Sides</div>
+                <div class="prop-box-val" id="insp-sides">4</div>
+              </div>
+              <div class="prop-box">
+                <div class="label-voice">Vertices</div>
+                <div class="prop-box-val" id="insp-vertices">4</div>
+              </div>
+              <div class="prop-box">
+                <div class="label-voice">Perimeter</div>
+                <div class="prop-box-val" id="insp-perimeter">16.0 u</div>
+              </div>
+              <div class="prop-box">
+                <div class="label-voice">Angle Sum</div>
+                <div class="prop-box-val" id="insp-angle-sum">360°</div>
+              </div>
+            </div>
+            <div class="label-voice" style="margin-top: var(--space-xs);">Live Vertices &amp; Side Lengths (1 grid square = 1 u)</div>
+            <ul class="breakdown-list" id="insp-breakdown-list"></ul>
+          </div>
+
+          <div class="inspector-box">
+            <div class="label-voice">Hands-On Grid Challenges</div>
+            <p class="muted-note">Try building these on the canvas — they check automatically:</p>
+            <div class="mission-item" id="mission-rect16">
+              <span><strong>Mission 1:</strong> Make a Rectangle with Perimeter = 16 u</span>
+              <span class="tag" id="mission-rect16-tag">Todo</span>
+            </div>
+            <div class="mission-item" id="mission-right-tri">
+              <span><strong>Mission 2:</strong> Shape a Triangle with a 90° Right Angle</span>
+              <span class="tag" id="mission-right-tri-tag">Todo</span>
+            </div>
+            <div class="mission-item" id="mission-hex">
+              <span><strong>Mission 3:</strong> Place or draw a 6-sided Hexagon</span>
+              <span class="tag" id="mission-hex-tag">Todo</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 4: PRACTICAL GRADE 4 QUIZ -->
+    <section id="sec-quiz" class="section-open section-open--black">
+      <div class="kicker kicker-yellow">Section 04 · Practice &amp; Check</div>
+      <h2 class="section-title">Practical Grade 4 Geometry Quiz</h2>
+      <p class="prose">
+        Test your understanding of sides, vertices, angles, parallel segments on a square grid, and perimeter word problems. Each question gives instant feedback and shows the step-by-step calculation.
+      </p>
+
+      <div class="quiz-shell">
+        <div class="quiz-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="label-voice" id="quiz-counter-label">Question 1 of 8</span>
+            <span class="tag" id="quiz-topic-tag">Polygons</span>
+          </div>
+
+          <div class="quiz-progress-strip" id="quiz-progress-strip" role="group" aria-label="Jump to question"></div>
+
+          <h3 class="subhead" id="quiz-question-text" style="margin-top: var(--space-xs);"></h3>
+
+          <div class="quiz-diagram-box" id="quiz-diagram-box" style="display: none;"></div>
+
+          <div class="quiz-options-list" id="quiz-options-list"></div>
+
+          <div class="quiz-feedback-box" id="quiz-feedback-box" style="display: none;" aria-live="polite">
+            <strong id="quiz-feedback-heading"></strong>
+            <p class="prose" id="quiz-feedback-text" style="margin-top: var(--space-xs); margin-bottom: 0;"></p>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-xs);">
+            <button type="button" class="btn" id="quiz-prev-btn" onclick="stepQuiz(-1)">Previous</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next Question</button>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar-panel">
+          <div class="label-voice">Your Quiz Scorecard</div>
+          <div class="tabular-fig score-big" id="quiz-score-display">0 / 8</div>
+          <p class="muted-note" id="quiz-status-summary">Answer the questions on the left to build your score. Your progress saves automatically.</p>
+          <div class="block block-paper" style="padding: var(--space-md);">
+            <div class="label-voice">Quick Perimeter Reminder</div>
+            <ul style="margin: var(--space-xs) 0 0 0; padding-left: 1.25rem; font-size: 0.9375rem;">
+              <li><strong>Rectangle:</strong> 2 × (length + breadth)</li>
+              <li><strong>Square:</strong> 4 × side</li>
+              <li><strong>Any Polygon:</strong> Sum of all sides</li>
+              <li><strong>Fencing multiple rounds:</strong> Perimeter × rounds</li>
+            </ul>
+          </div>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Quiz</button>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="workshop-footer">
+      <div>
+        <div class="label-voice">Grade 4 Mathematics · Plane Shapes</div>
+        <p class="muted-note">Grounded in Grade 4 Mathematics curriculum materials and the Grade 4–5 Mathematics Specification Grid (square-grid quadrilaterals, angles, and rectangular perimeter problems).</p>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DESIGN TOKENS FROM :ROOT (No inline hexes outside :root)
+    // =========================================================================
+    function getToken(name) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name);
+      return val ? val.trim() : '';
+    }
+
+    const THEME = {
+      ink: getToken('--on-surface'),
+      muted: getToken('--on-surface-variant'),
+      gridLine: getToken('--outline-variant'),
+      paper: getToken('--canvas-paper'),
+      surface: getToken('--surface-container-low'),
+      surfaceMed: getToken('--surface-container'),
+      surfaceHigh: getToken('--surface-container-high'),
+      yellow: getToken('--primary-container'),
+      red: getToken('--secondary'),
+      blue: getToken('--tertiary'),
+      green: getToken('--positive'),
+      posContainer: getToken('--positive-container')
+    };
+
+    // =========================================================================
+    // 2. PERSISTENT APP STATE
+    // =========================================================================
+    const appState = {
+      anatomyShape: 'triangle',
+      anatomyConcept: 'sides',
+      activeShapeId: 'triangle',
+      exploredShapes: ['triangle'],
+      shapeDims: {
+        triangleType: 'equilateral',
+        triangleSide: 6,
+        squareSide: 6,
+        rectL: 8,
+        rectB: 5,
+        quadType: 'trapezoid',
+        quadScale: 2,
+        pentSide: 5,
+        hexSide: 5,
+        octSide: 4,
+        circleRadius: 5
+      },
+      canvasShapes: [],
+      selectedCanvasId: null,
+      missions: {
+        rect16: false,
+        rightTri: false,
+        hex: false
+      },
+      quizCurrent: 0,
+      quizAnswers: {} // { qIndex: selectedOptionIndex }
+    };
+
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          anatomyShape: appState.anatomyShape,
+          anatomyConcept: appState.anatomyConcept,
+          activeShapeId: appState.activeShapeId,
+          exploredShapes: appState.exploredShapes,
+          shapeDims: appState.shapeDims,
+          canvasShapes: appState.canvasShapes,
+          selectedCanvasId: appState.selectedCanvasId,
+          missions: appState.missions,
+          quizCurrent: appState.quizCurrent,
+          quizAnswers: appState.quizAnswers
+        });
+      } catch (e) {
+        // Ignore persistence error cleanly in standalone preview
+      }
+    }
+
+    // =========================================================================
+    // 3. SECTION 1: CORE CONCEPTS ANATOMY INSPECTOR
+    // =========================================================================
+    const ANATOMY_TEXT = {
+      sides: {
+        polygon: (name, n) => `A ${name} has ${n} straight line segments called sides. Together, these sides enclose the flat region completely with no gaps.`,
+        circle: () => `A circle has 0 straight sides! Instead, it is bounded by 1 continuous curved line where every point is the same distance from the center.`
+      },
+      vertices: {
+        polygon: (name, n) => `A vertex (plural: vertices) is a corner point where two sides meet. This ${name} has exactly ${n} vertices, matching its ${n} sides.`,
+        circle: () => `Because a circle has no straight sides meeting at corners, a circle has 0 vertices.`
+      },
+      angles: {
+        polygon: (name, n) => `An angle is the opening formed inside each vertex where two sides meet, measured in degrees (°). This ${name} has ${n} interior angles.`,
+        circle: () => `A circle has no straight sides meeting at a corner, so it has 0 polygon interior angles.`
+      },
+      perimeter: {
+        polygon: (name, n, sum) => `Perimeter is the total distance around the outer boundary. Add all ${n} sides of this ${name} together to get ${sum}.`,
+        circle: () => `The perimeter of a circle is called its circumference. If radius r = 5 cm, the circumference is about 2 × 3.14 × 5 = 31.4 cm.`
+      }
+    };
+
+    function setAnatomyShape(shapeKey) {
+      appState.anatomyShape = shapeKey;
+      document.querySelectorAll('[data-anatomy-shape]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.anatomyShape === shapeKey);
+      });
+      renderAnatomyDiagram();
+      saveState();
+    }
+
+    function setAnatomyConcept(conceptKey) {
+      appState.anatomyConcept = conceptKey;
+      document.querySelectorAll('[data-concept]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.concept === conceptKey);
+      });
+      renderAnatomyDiagram();
+      saveState();
+    }
+
+    function renderAnatomyDiagram() {
+      const container = document.getElementById('anatomy-svg-container');
+      const labelEl = document.getElementById('anatomy-concept-label');
+      const textEl = document.getElementById('anatomy-concept-text');
+      if (!container || !labelEl || !textEl) return;
+
+      const s = appState.anatomyShape;
+      const c = appState.anatomyConcept;
+
+      const titles = {
+        sides: `Concept 1 · Sides (Straight Boundary Edges)`,
+        vertices: `Concept 2 · Vertices (Corner Points)`,
+        angles: `Concept 3 · Interior Angles (Measured in Degrees)`,
+        perimeter: `Concept 4 · Perimeter (Total Boundary Distance)`
+      };
+      labelEl.textContent = titles[c];
+
+      if (s === 'circle') {
+        textEl.textContent = ANATOMY_TEXT[c].circle();
+        const strokeColor = (c === 'sides' || c === 'perimeter') ? THEME.blue : THEME.ink;
+        const dashAttr = (c === 'perimeter') ? `stroke-dasharray="10 6"` : '';
+        const centerMark = `<circle cx="210" cy="140" r="5" fill="${THEME.ink}" />
+          <line x1="210" y1="140" x2="300" y2="140" stroke="${THEME.ink}" stroke-width="2.5" stroke-dasharray="5 4" />
+          <text x="255" y="130" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${THEME.ink}">r = 5 cm</text>`;
+        const noteText = c === 'vertices'
+          ? `0 corners (vertices)`
+          : c === 'angles'
+            ? `0 polygon angles`
+            : c === 'perimeter'
+              ? `Circumference ≈ 31.4 cm`
+              : `1 continuous curved boundary`;
+
+        container.innerHTML = `
+          <svg viewBox="0 0 420 280" role="img" aria-label="Circle concept diagram">
+            <circle cx="210" cy="140" r="90" fill="${THEME.surface}" stroke="${strokeColor}" stroke-width="${(c === 'sides' || c === 'perimeter') ? 6 : 3.5}" ${dashAttr} />
+            ${centerMark}
+            <rect x="110" y="242" width="200" height="28" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="2" />
+            <text x="210" y="261" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.ink}">${noteText}</text>
+          </svg>
+        `;
+        return;
+      }
+
+      const presets = {
+        triangle: {
+          name: `triangle`,
+          n: 3,
+          sumStr: `6 + 6 + 6 = 18 cm`,
+          pts: [[210, 42], [100, 224], [320, 224]],
+          sideLabels: [`6 cm`, `6 cm`, `6 cm`],
+          angles: [`60°`, `60°`, `60°`],
+          rightAngles: [false, false, false]
+        },
+        rectangle: {
+          name: `rectangle`,
+          n: 4,
+          sumStr: `8 + 5 + 8 + 5 = 26 cm`,
+          pts: [[95, 66], [325, 66], [325, 214], [95, 214]],
+          sideLabels: [`8 cm`, `5 cm`, `8 cm`, `5 cm`],
+          angles: [`90°`, `90°`, `90°`, `90°`],
+          rightAngles: [true, true, true, true]
+        },
+        pentagon: {
+          name: `pentagon`,
+          n: 5,
+          sumStr: `5 + 5 + 5 + 5 + 5 = 25 cm`,
+          pts: [[210, 38], [312, 112], [273, 230], [147, 230], [108, 112]],
+          sideLabels: [`5 cm`, `5 cm`, `5 cm`, `5 cm`, `5 cm`],
+          angles: [`108°`, `108°`, `108°`, `108°`, `108°`],
+          rightAngles: [false, false, false, false, false]
+        }
+      };
+
+      const cfg = presets[s];
+      textEl.textContent = ANATOMY_TEXT[c].polygon(cfg.name, cfg.n, cfg.sumStr);
+
+      const ptsAttr = cfg.pts.map(p => `${p[0]},${p[1]}`).join(' ');
+      const cx = cfg.pts.reduce((acc, p) => acc + p[0], 0) / cfg.pts.length;
+      const cy = cfg.pts.reduce((acc, p) => acc + p[1], 0) / cfg.pts.length;
+
+      let sidesMarkup = '';
+      let verticesMarkup = '';
+      let anglesMarkup = '';
+
+      for (let i = 0; i < cfg.pts.length; i++) {
+        const p1 = cfg.pts[i];
+        const p2 = cfg.pts[(i + 1) % cfg.pts.length];
+        const pPrev = cfg.pts[(i - 1 + cfg.pts.length) % cfg.pts.length];
+
+        // Side highlight
+        const mx = (p1[0] + p2[0]) / 2;
+        const my = (p1[1] + p2[1]) / 2;
+        const dx = mx - cx;
+        const dy = my - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const lx = mx + (dx / dist) * 24;
+        const ly = my + (dy / dist) * 24;
+
+        if (c === 'sides' || c === 'perimeter') {
+          sidesMarkup += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${c === 'sides' ? THEME.blue : THEME.red}" stroke-width="6" ${c === 'perimeter' ? 'stroke-dasharray="10 6"' : ''} stroke-linecap="square" />`;
+          sidesMarkup += `<rect x="${lx - 24}" y="${ly - 11}" width="48" height="22" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="2" />`;
+          sidesMarkup += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="${THEME.ink}">${cfg.sideLabels[i]}</text>`;
+        }
+
+        // Angle highlight
+        if (c === 'angles') {
+          const v1x = pPrev[0] - p1[0];
+          const v1y = pPrev[1] - p1[1];
+          const v2x = p2[0] - p1[0];
+          const v2y = p2[1] - p1[1];
+          const len1 = Math.hypot(v1x, v1y) || 1;
+          const len2 = Math.hypot(v2x, v2y) || 1;
+          const r = 24;
+          const a1x = p1[0] + (v1x / len1) * r;
+          const a1y = p1[1] + (v1y / len1) * r;
+          const a2x = p1[0] + (v2x / len2) * r;
+          const a2y = p1[1] + (v2y / len2) * r;
+
+          if (cfg.rightAngles[i]) {
+            const sqx = p1[0] + (v1x / len1) * 18 + (v2x / len2) * 18;
+            const sqy = p1[1] + (v1y / len1) * 18 + (v2y / len2) * 18;
+            const b1x = p1[0] + (v1x / len1) * 18;
+            const b1y = p1[1] + (v1y / len1) * 18;
+            const b2x = p1[0] + (v2x / len2) * 18;
+            const b2y = p1[1] + (v2y / len2) * 18;
+            anglesMarkup += `<polygon points="${p1[0]},${p1[1]} ${b1x},${b1y} ${sqx},${sqy} ${b2x},${b2y}" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="2" />`;
+          } else {
+            const cross = v1x * v2y - v1y * v2x;
+            const sweep = cross > 0 ? 1 : 0;
+            anglesMarkup += `<path d="M ${p1[0]} ${p1[1]} L ${a1x} ${a1y} A ${r} ${r} 0 0 ${sweep} ${a2x} ${a2y} Z" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="2" />`;
+          }
+          const ix = p1[0] + ((cx - p1[0]) / (Math.hypot(cx - p1[0], cy - p1[1]) || 1)) * 42;
+          const iy = p1[1] + ((cy - p1[1]) / (Math.hypot(cx - p1[0], cy - p1[1]) || 1)) * 42;
+          anglesMarkup += `<text x="${ix}" y="${iy + 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.ink}">${cfg.angles[i]}</text>`;
+        }
+
+        // Vertices highlight
+        const vLabel = String.fromCharCode(65 + i);
+        const vdx = p1[0] - cx;
+        const vdy = p1[1] - cy;
+        const vdist = Math.hypot(vdx, vdy) || 1;
+        const vlx = p1[0] + (vdx / vdist) * 20;
+        const vly = p1[1] + (vdy / vdist) * 20;
+        if (c === 'vertices') {
+          verticesMarkup += `<circle cx="${p1[0]}" cy="${p1[1]}" r="9" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="3" />`;
+          verticesMarkup += `<text x="${vlx}" y="${vly + 5}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="${THEME.ink}">${vLabel}</text>`;
+        } else {
+          verticesMarkup += `<circle cx="${p1[0]}" cy="${p1[1]}" r="4.5" fill="${THEME.ink}" />`;
+        }
+      }
+
+      const bottomBanner = c === 'perimeter'
+        ? `<rect x="75" y="246" width="270" height="26" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="2" />
+           <text x="210" y="264" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.ink}">Perimeter = ${cfg.sumStr}</text>`
+        : '';
+
+      container.innerHTML = `
+        <svg viewBox="0 0 420 280" role="img" aria-label="${cfg.name} ${c} diagram">
+          <polygon points="${ptsAttr}" fill="${THEME.surface}" stroke="${THEME.ink}" stroke-width="3" />
+          ${anglesMarkup}
+          ${sidesMarkup}
+          ${verticesMarkup}
+          ${bottomBanner}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. SECTION 2: THE 8 PLANE SHAPES GALLERY & LIVE LAB
+    // =========================================================================
+    const SHAPES_DATA = [
+      {
+        id: 'triangle',
+        name: 'Triangle',
+        category: '3-Sided Polygon',
+        sides: '3',
+        vertices: '3',
+        eachAngle: '60° (Regular)',
+        angleSum: '180°',
+        realWorld: `Traffic yield sign, set square ruler, roof gable`,
+        description: `A triangle is the simplest polygon, formed by 3 straight line segments that meet at 3 vertices. No matter how you stretch or tilt a triangle, its 3 interior angles always add up to 180°.`,
+        notes: `Triangles can be Equilateral (3 equal sides, three 60° angles), Isosceles (2 equal sides), or Right-angled (one 90° corner).`
+      },
+      {
+        id: 'square',
+        name: 'Square',
+        category: 'Regular Quadrilateral',
+        sides: '4 equal',
+        vertices: '4',
+        eachAngle: '90° (Right)',
+        angleSum: '360°',
+        realWorld: `Chessboard square, floor tile, square sticky note`,
+        description: `A square has 4 equal straight sides and 4 square corners (right angles of 90° each). Opposite sides are parallel, making a square a special kind of rectangle and quadrilateral.`,
+        notes: `Every side has the exact same length s, so Perimeter = 4 × s.`
+      },
+      {
+        id: 'rectangle',
+        name: 'Rectangle',
+        category: 'Quadrilateral',
+        sides: '4 (2 pairs)',
+        vertices: '4',
+        eachAngle: '90° (Right)',
+        angleSum: '360°',
+        realWorld: `Notebook page, door, rectangular paddy field`,
+        description: `A rectangle has 4 straight sides and 4 right angles (90° each). Its opposite sides are equal in length and parallel to each other: two lengths (l) and two breadths (b).`,
+        notes: `Perimeter = l + b + l + b = 2 × (l + b).`
+      },
+      {
+        id: 'quadrilateral',
+        name: 'Quadrilateral',
+        category: '4-Sided Polygon',
+        sides: '4',
+        vertices: '4',
+        eachAngle: 'Varies',
+        angleSum: '360°',
+        realWorld: `Kite, trapezoid tabletop, slanted roof tile`,
+        description: `Any closed flat shape with 4 straight sides and 4 vertices is a quadrilateral. Squares and rectangles are special quadrilaterals, alongside trapezoids (one pair of parallel sides), parallelograms, and rhombuses.`,
+        notes: `In trapezoid ABCD on a square grid, top side DC is parallel to bottom side AB (written AB ∥ DC). All 4 angles still sum to 360°.`
+      },
+      {
+        id: 'pentagon',
+        name: 'Pentagon',
+        category: '5-Sided Polygon',
+        sides: '5',
+        vertices: '5',
+        eachAngle: '108° (Regular)',
+        angleSum: '540°',
+        realWorld: `Home plate on a baseball field, soccer ball patches`,
+        description: `A pentagon has 5 straight sides and 5 vertices. In a regular pentagon, all 5 sides are equal and every interior angle is an obtuse angle measuring 108°.`,
+        notes: `5 × 108° = 540° total interior angle sum.`
+      },
+      {
+        id: 'hexagon',
+        name: 'Hexagon',
+        category: '6-Sided Polygon',
+        sides: '6',
+        vertices: '6',
+        eachAngle: '120° (Regular)',
+        angleSum: '720°',
+        realWorld: `Beehive honeycomb cells, hex nut, pencil cross-section`,
+        description: `A hexagon has 6 straight sides and 6 vertices. Regular hexagons fit together cleanly without gaps, which is why bees build honeycomb cells in hexagon shapes!`,
+        notes: `Each regular angle is 120° (obtuse), and 6 × 120° = 720°.`
+      },
+      {
+        id: 'octagon',
+        name: 'Octagon',
+        category: '8-Sided Polygon',
+        sides: '8',
+        vertices: '8',
+        eachAngle: '135° (Regular)',
+        angleSum: '1,080°',
+        realWorld: `Red street STOP sign, octagonal wall clock`,
+        description: `An octagon has 8 straight sides and 8 vertices. Think of an octopus (8 arms) to remember octa- means eight! A regular octagon has eight 135° obtuse angles.`,
+        notes: `Perimeter of a regular octagon = 8 × side.`
+      },
+      {
+        id: 'circle',
+        name: 'Circle',
+        category: 'Curved Plane Shape',
+        sides: '0 straight',
+        vertices: '0',
+        eachAngle: '0 polygon',
+        angleSum: '—',
+        realWorld: `Bicycle wheel, coin, analog clock face`,
+        description: `A circle is a flat closed curved shape where every point on the outer edge is the exact same distance from the center point. That distance is called the radius (r), and across the full width through the center is the diameter (d = 2 × r).`,
+        notes: `A circle's perimeter is called its Circumference: C ≈ 2 × 3.14 × r.`
+      }
+    ];
+
+    function buildMiniShapeIconSvg(shapeId) {
+      const icons = {
+        triangle: `<polygon points="24,6 42,38 6,38" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+        square: `<rect x="10" y="10" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+        rectangle: `<rect x="5" y="13" width="38" height="22" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+        quadrilateral: `<polygon points="12,10 36,10 42,36 6,36" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+        pentagon: `<polygon points="24,6 42,19 35,40 13,40 6,19" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+        hexagon: `<polygon points="24,6 40,15 40,33 24,42 8,33 8,15" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+        octagon: `<polygon points="17,7 31,7 41,17 41,31 31,41 17,41 7,31 7,17" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+        circle: `<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>`
+      };
+      return `<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">${icons[shapeId] || ''}</svg>`;
+    }
+
+    function renderShapeSelectorGrid() {
+      const grid = document.getElementById('shape-selector-grid');
+      if (!grid) return;
+      grid.innerHTML = SHAPES_DATA.map((s) => {
+        const activeClass = s.id === appState.activeShapeId ? 'is-active' : '';
+        const exploredTag = appState.exploredShapes.includes(s.id) ? '✓ ' : '';
+        return `
+          <button type="button" class="shape-tile-btn ${activeClass}" onclick="selectExplorerShape('${s.id}')">
+            ${buildMiniShapeIconSvg(s.id)}
+            <span class="shape-tile-name">${exploredTag}${s.name}</span>
+            <span class="shape-tile-meta">${s.sides} sides</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectExplorerShape(shapeId) {
+      appState.activeShapeId = shapeId;
+      if (!appState.exploredShapes.includes(shapeId)) {
+        appState.exploredShapes.push(shapeId);
+      }
+      renderShapeSelectorGrid();
+      renderExplorerDetails();
+      updateHeroCounters();
+      saveState();
+    }
+
+    function renderExplorerDetails() {
+      const shape = SHAPES_DATA.find(s => s.id === appState.activeShapeId) || SHAPES_DATA[0];
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('explorer-category-tag', shape.category);
+      setTxt('explorer-title', shape.name);
+      setTxt('explorer-realworld', `Real life: ${shape.realWorld}`);
+      setTxt('explorer-description', shape.description);
+      setTxt('prop-sides', shape.sides);
+      setTxt('prop-vertices', shape.vertices);
+      setTxt('prop-each-angle', shape.eachAngle);
+      setTxt('prop-angle-sum', shape.angleSum);
+      setTxt('prop-notes', shape.notes);
+
+      renderExplorerControls(shape.id);
+      renderExplorerVisualAndPerimeter();
+    }
+
+    function renderExplorerControls(shapeId) {
+      const d = appState.shapeDims;
+      const triRow = document.getElementById('ctrl-tri-type');
+      const quadRow = document.getElementById('ctrl-quad-type');
+      const dimBRow = document.getElementById('ctrl-dim-b');
+      const triSel = document.getElementById('tri-type-select');
+      const quadSel = document.getElementById('quad-type-select');
+      const sliderA = document.getElementById('slider-dim-a');
+      const numA = document.getElementById('num-dim-a');
+      const lblSliderA = document.getElementById('label-slider-dim-a');
+      const lblNumA = document.getElementById('label-num-dim-a');
+      const sliderB = document.getElementById('slider-dim-b');
+      const numB = document.getElementById('num-dim-b');
+
+      if (triRow) triRow.style.display = shapeId === 'triangle' ? 'flex' : 'none';
+      if (quadRow) quadRow.style.display = shapeId === 'quadrilateral' ? 'flex' : 'none';
+      if (dimBRow) dimBRow.style.display = shapeId === 'rectangle' ? 'flex' : 'none';
+
+      if (triSel) triSel.value = d.triangleType;
+      if (quadSel) quadSel.value = d.quadType;
+
+      let minA = 2;
+      let maxA = 12;
+      let valA = d.squareSide;
+      let labelA = 'Side Length s (cm)';
+      let unitA = 'cm';
+
+      if (shapeId === 'triangle') {
+        minA = 3; maxA = 12; valA = d.triangleSide; labelA = 'Base / Side Length (cm)';
+      } else if (shapeId === 'rectangle') {
+        minA = 3; maxA = 12; valA = d.rectL; labelA = 'Length l (cm)'; unitA = 'l (cm)';
+      } else if (shapeId === 'quadrilateral') {
+        minA = 1; maxA = 4; valA = d.quadScale; labelA = 'Scale Multiplier'; unitA = 'Scale';
+      } else if (shapeId === 'circle') {
+        minA = 2; maxA = 10; valA = d.circleRadius; labelA = 'Radius r (cm)';
+      } else {
+        const valMap = { square: d.squareSide, pentagon: d.pentSide, hexagon: d.hexSide, octagon: d.octSide };
+        valA = valMap[shapeId] || 5;
+      }
+
+      if (lblSliderA) lblSliderA.textContent = labelA;
+      if (lblNumA) lblNumA.textContent = unitA;
+      if (sliderA) { sliderA.min = String(minA); sliderA.max = String(maxA); sliderA.value = String(valA); }
+      if (numA) { numA.min = String(minA); numA.max = String(maxA); numA.value = String(valA); }
+      if (sliderB) sliderB.value = String(d.rectB);
+      if (numB) numB.value = String(d.rectB);
+    }
+
+    function applyDimValue(which, rawVal) {
+      const n = Number(rawVal);
+      if (!Number.isFinite(n)) return;
+      const shapeId = appState.activeShapeId;
+      const d = appState.shapeDims;
+      if (which === 'a') {
+        const clamped = Math.max(1, Math.min(12, Math.round(n)));
+        if (shapeId === 'triangle') d.triangleSide = Math.max(3, clamped);
+        else if (shapeId === 'square') d.squareSide = Math.max(2, clamped);
+        else if (shapeId === 'rectangle') d.rectL = Math.max(3, clamped);
+        else if (shapeId === 'quadrilateral') d.quadScale = Math.max(1, Math.min(4, clamped));
+        else if (shapeId === 'pentagon') d.pentSide = Math.max(2, clamped);
+        else if (shapeId === 'hexagon') d.hexSide = Math.max(2, clamped);
+        else if (shapeId === 'octagon') d.octSide = Math.max(2, clamped);
+        else if (shapeId === 'circle') d.circleRadius = Math.max(2, Math.min(10, clamped));
+      } else if (which === 'b') {
+        d.rectB = Math.max(2, Math.min(10, Math.round(n)));
+      }
+      renderExplorerVisualAndPerimeter();
+      saveState();
+    }
+
+    function syncDimAFromSlider(val) {
+      const numEl = document.getElementById('num-dim-a');
+      if (numEl) numEl.value = val;
+      applyDimValue('a', val);
+    }
+    function syncDimAFromNumber(val) {
+      const sliderEl = document.getElementById('slider-dim-a');
+      if (sliderEl) sliderEl.value = val;
+      applyDimValue('a', val);
+    }
+    function syncDimBFromSlider(val) {
+      const numEl = document.getElementById('num-dim-b');
+      if (numEl) numEl.value = val;
+      applyDimValue('b', val);
+    }
+    function syncDimBFromNumber(val) {
+      const sliderEl = document.getElementById('slider-dim-b');
+      if (sliderEl) sliderEl.value = val;
+      applyDimValue('b', val);
+    }
+    function updateTriangleType(val) {
+      appState.shapeDims.triangleType = val;
+      renderExplorerVisualAndPerimeter();
+      saveState();
+    }
+    function updateQuadType(val) {
+      appState.shapeDims.quadType = val;
+      renderExplorerVisualAndPerimeter();
+      saveState();
+    }
+
+    function makeRegularPolygonPts(cx, cy, r, n, startDeg) {
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const ang = ((startDeg + (360 / n) * i) * Math.PI) / 180;
+        pts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+      }
+      return pts;
+    }
+
+    function renderExplorerVisualAndPerimeter() {
+      const stage = document.getElementById('explorer-svg-stage');
+      const perimLabel = document.getElementById('perimeter-box-label');
+      const perimOut = document.getElementById('perimeter-formula-output');
+      const eachAngleEl = document.getElementById('prop-each-angle');
+      if (!stage || !perimLabel || !perimOut) return;
+
+      const id = appState.activeShapeId;
+      const d = appState.shapeDims;
+      const gridBg = buildSvgGrid(420, 290, 25);
+
+      if (id === 'circle') {
+        const r = d.circleRadius;
+        const pxR = 32 + r * 8.2;
+        const diam = 2 * r;
+        const circ = (2 * 3.14 * r).toFixed(1);
+        perimLabel.textContent = `Circumference (Circle Perimeter)`;
+        perimOut.textContent = `C ≈ 2 × 3.14 × ${r} = ${circ} cm  (Diameter = ${diam} cm)`;
+        stage.innerHTML = `
+          <svg viewBox="0 0 420 290" role="img" aria-label="Circle with radius ${r} cm">
+            ${gridBg}
+            <circle cx="210" cy="145" r="${pxR}" fill="${THEME.surface}" stroke="${THEME.blue}" stroke-width="4" />
+            <line x1="${210 - pxR}" y1="145" x2="${210 + pxR}" y2="145" stroke="${THEME.ink}" stroke-width="2" stroke-dasharray="6 4" />
+            <line x1="210" y1="145" x2="${210 + pxR}" y2="145" stroke="${THEME.red}" stroke-width="3.5" />
+            <circle cx="210" cy="145" r="5" fill="${THEME.ink}" />
+            <rect x="${210 + pxR / 2 - 30}" y="114" width="60" height="22" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="2" />
+            <text x="${210 + pxR / 2}" y="129" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="${THEME.ink}">r = ${r} cm</text>
+            <text x="${210 - pxR / 2}" y="166" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="${THEME.ink}">d = ${diam} cm</text>
+          </svg>
+        `;
+        return;
+      }
+
+      let pts = [];
+      let sideTexts = [];
+      let angleTexts = [];
+      let rightFlags = [];
+      let formulaStr = '';
+      let extraMarkup = '';
+
+      if (id === 'triangle') {
+        const s = d.triangleSide;
+        const scale = 95 + s * 7.5;
+        if (d.triangleType === 'equilateral') {
+          const h = scale * Math.sqrt(3) / 2;
+          pts = [[210, 145 - h * 0.55], [210 + scale / 2, 145 + h * 0.45], [210 - scale / 2, 145 + h * 0.45]];
+          sideTexts = [`${s} cm`, `${s} cm`, `${s} cm`];
+          angleTexts = [`60°`, `60°`, `60°`];
+          rightFlags = [false, false, false];
+          formulaStr = `P = ${s} + ${s} + ${s} = ${3 * s} cm`;
+          if (eachAngleEl) eachAngleEl.textContent = `60° each`;
+        } else if (d.triangleType === 'isosceles') {
+          const leg = s + 2;
+          pts = [[210, 44], [210 + scale * 0.44, 232], [210 - scale * 0.44, 232]];
+          sideTexts = [`${leg} cm`, `${s} cm`, `${leg} cm`];
+          angleTexts = [`46°`, `67°`, `67°`];
+          rightFlags = [false, false, false];
+          formulaStr = `P = ${leg} + ${s} + ${leg} = ${2 * leg + s} cm`;
+          if (eachAngleEl) eachAngleEl.textContent = `67°, 67°, 46°`;
+        } else {
+          // 3-4-5 style right triangle scaled cleanly
+          const b = s;
+          const h = Math.max(3, Math.round(s * 0.75));
+          const hyp = Math.hypot(b, h).toFixed(1);
+          const wPx = 90 + b * 10;
+          const hPx = 70 + h * 10;
+          pts = [[210 - wPx / 2, 235 - hPx], [210 + wPx / 2, 235], [210 - wPx / 2, 235]];
+          sideTexts = [`${hyp} cm`, `${b} cm`, `${h} cm`];
+          const aTop = Math.round((Math.atan2(b, h) * 180) / Math.PI);
+          const aRight = 90 - aTop;
+          angleTexts = [`${aTop}°`, `${aRight}°`, `90°`];
+          rightFlags = [false, false, true];
+          formulaStr = `P = ${h} + ${b} + ${hyp} = ${(h + b + Number(hyp)).toFixed(1)} cm`;
+          if (eachAngleEl) eachAngleEl.textContent = `90°, ${aTop}°, ${aRight}°`;
+        }
+      } else if (id === 'square') {
+        const s = d.squareSide;
+        const px = 75 + s * 10;
+        pts = [[210 - px / 2, 145 - px / 2], [210 + px / 2, 145 - px / 2], [210 + px / 2, 145 + px / 2], [210 - px / 2, 145 + px / 2]];
+        sideTexts = [`${s} cm`, `${s} cm`, `${s} cm`, `${s} cm`];
+        angleTexts = [`90°`, `90°`, `90°`, `90°`];
+        rightFlags = [true, true, true, true];
+        formulaStr = `P = 4 × ${s} = ${4 * s} cm`;
+      } else if (id === 'rectangle') {
+        const l = d.rectL;
+        const b = d.rectB;
+        const wPx = 80 + l * 15;
+        const hPx = 56 + b * 14;
+        pts = [[210 - wPx / 2, 145 - hPx / 2], [210 + wPx / 2, 145 - hPx / 2], [210 + wPx / 2, 145 + hPx / 2], [210 - wPx / 2, 145 + hPx / 2]];
+        sideTexts = [`${l} cm`, `${b} cm`, `${l} cm`, `${b} cm`];
+        angleTexts = [`90°`, `90°`, `90°`, `90°`];
+        rightFlags = [true, true, true, true];
+        formulaStr = `P = 2 × (${l} + ${b}) = ${2 * (l + b)} cm`;
+      } else if (id === 'quadrilateral') {
+        const k = d.quadScale;
+        if (d.quadType === 'trapezoid') {
+          // Grounded in Spec Grid Q2: A-B bottom, D-C top parallel
+          pts = [[145, 70], [275, 70], [325, 220], [95, 220]];
+          const top = 3 * k;
+          const sideR = 4 * k;
+          const bot = 6 * k;
+          const sideL = 4 * k;
+          sideTexts = [`${top} cm`, `${sideR} cm`, `${bot} cm`, `${sideL} cm`];
+          angleTexts = [`108°`, `108°`, `72°`, `72°`];
+          rightFlags = [false, false, false, false];
+          formulaStr = `P = ${top} + ${sideR} + ${bot} + ${sideL} = ${top + sideR + bot + sideL} cm`;
+          extraMarkup = `<text x="210" y="45" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.blue}">Parallel sides: DC ∥ AB</text>`;
+          if (eachAngleEl) eachAngleEl.textContent = `72°, 72°, 108°, 108°`;
+        } else if (d.quadType === 'parallelogram') {
+          pts = [[135, 75], [325, 75], [285, 215], [95, 215]];
+          const a = 5 * k;
+          const b = 4 * k;
+          sideTexts = [`${a} cm`, `${b} cm`, `${a} cm`, `${b} cm`];
+          angleTexts = [`110°`, `70°`, `110°`, `70°`];
+          rightFlags = [false, false, false, false];
+          formulaStr = `P = 2 × (${a} + ${b}) = ${2 * (a + b)} cm`;
+          extraMarkup = `<text x="210" y="45" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.blue}">Opposite sides parallel &amp; equal</text>`;
+          if (eachAngleEl) eachAngleEl.textContent = `70°, 110°, 70°, 110°`;
+        } else {
+          pts = [[210, 48], [325, 145], [210, 242], [95, 145]];
+          const s = 4 * k;
+          sideTexts = [`${s} cm`, `${s} cm`, `${s} cm`, `${s} cm`];
+          angleTexts = [`100°`, `80°`, `100°`, `80°`];
+          rightFlags = [false, false, false, false];
+          formulaStr = `P = 4 × ${s} = ${4 * s} cm`;
+          extraMarkup = `<text x="210" y="34" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.blue}">Rhombus: 4 equal sides</text>`;
+          if (eachAngleEl) eachAngleEl.textContent = `80°, 100°, 80°, 100°`;
+        }
+      } else if (id === 'pentagon') {
+        const s = d.pentSide;
+        pts = makeRegularPolygonPts(210, 152, 62 + s * 4.5, 5, -90);
+        sideTexts = Array(5).fill(`${s} cm`);
+        angleTexts = Array(5).fill(`108°`);
+        rightFlags = Array(5).fill(false);
+        formulaStr = `P = 5 × ${s} = ${5 * s} cm`;
+      } else if (id === 'hexagon') {
+        const s = d.hexSide;
+        pts = makeRegularPolygonPts(210, 145, 62 + s * 4.5, 6, -90);
+        sideTexts = Array(6).fill(`${s} cm`);
+        angleTexts = Array(6).fill(`120°`);
+        rightFlags = Array(6).fill(false);
+        formulaStr = `P = 6 × ${s} = ${6 * s} cm`;
+      } else if (id === 'octagon') {
+        const s = d.octSide;
+        pts = makeRegularPolygonPts(210, 145, 66 + s * 4.2, 8, -67.5);
+        sideTexts = Array(8).fill(`${s} cm`);
+        angleTexts = Array(8).fill(`135°`);
+        rightFlags = Array(8).fill(false);
+        formulaStr = `P = 8 × ${s} = ${8 * s} cm`;
+      }
+
+      perimLabel.textContent = `Perimeter Calculation`;
+      perimOut.textContent = formulaStr;
+
+      const ptsAttr = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+      const cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+
+      let markup = '';
+      for (let i = 0; i < pts.length; i++) {
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % pts.length];
+        const pPrev = pts[(i - 1 + pts.length) % pts.length];
+
+        // Side label outside edge
+        const mx = (p1[0] + p2[0]) / 2;
+        const my = (p1[1] + p2[1]) / 2;
+        const dx = mx - cx;
+        const dy = my - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const lx = mx + (dx / dist) * 20;
+        const ly = my + (dy / dist) * 20;
+        markup += `<rect x="${lx - 22}" y="${ly - 10}" width="44" height="20" fill="${THEME.paper}" stroke="${THEME.ink}" stroke-width="1.5" />`;
+        markup += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="${THEME.ink}">${sideTexts[i]}</text>`;
+
+        // Angle marker
+        const v1x = pPrev[0] - p1[0];
+        const v1y = pPrev[1] - p1[1];
+        const v2x = p2[0] - p1[0];
+        const v2y = p2[1] - p1[1];
+        const l1 = Math.hypot(v1x, v1y) || 1;
+        const l2 = Math.hypot(v2x, v2y) || 1;
+        if (rightFlags[i]) {
+          const b1x = p1[0] + (v1x / l1) * 14;
+          const b1y = p1[1] + (v1y / l1) * 14;
+          const b2x = p1[0] + (v2x / l2) * 14;
+          const b2y = p1[1] + (v2y / l2) * 14;
+          const sqx = b1x + (v2x / l2) * 14;
+          const sqy = b1y + (v2y / l2) * 14;
+          markup += `<polygon points="${p1[0]},${p1[1]} ${b1x},${b1y} ${sqx},${sqy} ${b2x},${b2y}" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="1.5" />`;
+        } else {
+          const r = 18;
+          const a1x = p1[0] + (v1x / l1) * r;
+          const a1y = p1[1] + (v1y / l1) * r;
+          const a2x = p1[0] + (v2x / l2) * r;
+          const a2y = p1[1] + (v2y / l2) * r;
+          const cross = v1x * v2y - v1y * v2x;
+          const sweep = cross > 0 ? 1 : 0;
+          markup += `<path d="M ${p1[0]} ${p1[1]} L ${a1x} ${a1y} A ${r} ${r} 0 0 ${sweep} ${a2x} ${a2y} Z" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="1.5" />`;
+        }
+
+        // Angle text inside
+        const ix = p1[0] + ((cx - p1[0]) / (Math.hypot(cx - p1[0], cy - p1[1]) || 1)) * 30;
+        const iy = p1[1] + ((cy - p1[1]) / (Math.hypot(cx - p1[0], cy - p1[1]) || 1)) * 30;
+        if (pts.length <= 6 || i % 2 === 0) {
+          markup += `<text x="${ix}" y="${iy + 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="${THEME.ink}">${angleTexts[i]}</text>`;
+        }
+
+        // Vertex dot + letter (for quad or triangle)
+        markup += `<circle cx="${p1[0]}" cy="${p1[1]}" r="5" fill="${THEME.blue}" stroke="${THEME.ink}" stroke-width="2" />`;
+        if (id === 'quadrilateral' && d.quadType === 'trapezoid') {
+          const quadLetters = ['D', 'C', 'B', 'A'];
+          const vdx = p1[0] - cx;
+          const vdy = p1[1] - cy;
+          const vd = Math.hypot(vdx, vdy) || 1;
+          markup += `<text x="${p1[0] + (vdx / vd) * 18}" y="${p1[1] + (vdy / vd) * 18 + 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${THEME.ink}">${quadLetters[i]}</text>`;
+        }
+      }
+
+      stage.innerHTML = `
+        <svg viewBox="0 0 420 290" role="img" aria-label="${id} interactive diagram">
+          ${gridBg}
+          ${extraMarkup}
+          <polygon points="${ptsAttr}" fill="${THEME.surface}" stroke="${THEME.ink}" stroke-width="3.5" />
+          ${markup}
+        </svg>
+      `;
+    }
+
+    function buildSvgGrid(w, h, step) {
+      let lines = '';
+      for (let x = step; x < w; x += step) {
+        lines += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="${THEME.gridLine}" stroke-width="1" />`;
+      }
+      for (let y = step; y < h; y += step) {
+        lines += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="${THEME.gridLine}" stroke-width="1" />`;
+      }
+      return lines;
+    }
+
+    // =========================================================================
+    // 5. SECTION 3: HTML5 CANVAS GEOMETRY PLAYGROUND
+    // =========================================================================
+    const GRID_PX = 28; // 1 grid unit = 28px
+    const canvasOpts = {
+      mode: 'select', // 'select' | 'draw'
+      snap: true,
+      lengths: true,
+      angles: true
+    };
+    let customDraftPoints = []; // in grid units [{x, y}]
+    let dragState = null; // { type: 'vertex'|'radius'|'move', shapeId, vertexIdx, startGrid, origPts, origCx, origCy }
+    let hoverCanvasInfo = null;
+    let nextShapeSeq = 2;
+
+    function initDefaultCanvasShapes() {
+      if (appState.canvasShapes && appState.canvasShapes.length > 0) {
+        nextShapeSeq = appState.canvasShapes.length + 2;
+        return;
+      }
+      appState.canvasShapes = [
+        {
+          id: 'shape-1',
+          kind: 'polygon',
+          pts: [
+            { x: 4, y: 3 },
+            { x: 10, y: 3 },
+            { x: 10, y: 7 },
+            { x: 4, y: 7 }
+          ],
+          accent: 'blue'
+        }
+      ];
+      appState.selectedCanvasId = 'shape-1';
+    }
+
+    function setCanvasMode(mode) {
+      canvasOpts.mode = mode;
+      const selBtn = document.getElementById('tool-select-btn');
+      const drawBtn = document.getElementById('tool-draw-btn');
+      const closeBtn = document.getElementById('tool-close-btn');
+      const hint = document.getElementById('canvas-hint-text');
+      if (selBtn) selBtn.classList.toggle('is-active', mode === 'select');
+      if (drawBtn) drawBtn.classList.toggle('is-active', mode === 'draw');
+      if (mode === 'select') {
+        customDraftPoints = [];
+        if (closeBtn) closeBtn.disabled = true;
+        if (hint) hint.textContent = `Drag a yellow vertex to reshape, drag inside a shape to move it, or switch to Draw Polygon.`;
+      } else {
+        if (closeBtn) closeBtn.disabled = customDraftPoints.length < 3;
+        if (hint) hint.textContent = `Click grid intersections to place corners (${customDraftPoints.length} placed). Click the starting dot or "Close Shape" to finish.`;
+      }
+      const canvas = document.getElementById('geometry-canvas');
+      if (canvas) canvas.style.cursor = mode === 'draw' ? 'crosshair' : 'default';
+      drawCanvas();
+    }
+
+    function toggleCanvasOption(optKey) {
+      canvasOpts[optKey] = !canvasOpts[optKey];
+      const map = {
+        snap: 'opt-snap-btn',
+        lengths: 'opt-lengths-btn',
+        angles: 'opt-angles-btn'
+      };
+      const btn = document.getElementById(map[optKey]);
+      if (btn) btn.classList.toggle('is-active', canvasOpts[optKey]);
+      drawCanvas();
+    }
+
+    function stampShape(kind) {
+      setCanvasMode('select');
+      const canvas = document.getElementById('geometry-canvas');
+      const cols = canvas ? Math.floor(canvas.clientWidth / GRID_PX) : 20;
+      const rows = canvas ? Math.floor(canvas.clientHeight / GRID_PX) : 14;
+      const cx = Math.max(5, Math.round(cols / 2));
+      const cy = Math.max(5, Math.round(rows / 2));
+      const id = `shape-${nextShapeSeq++}`;
+      const accents = ['blue', 'red', 'black'];
+      const accent = accents[nextShapeSeq % accents.length];
+
+      let newShape = null;
+      if (kind === 'circle') {
+        newShape = { id, kind: 'circle', cx, cy, r: 3, accent };
+      } else {
+        let pts = [];
+        if (kind === 'triangle') {
+          pts = [{ x: cx, y: cy - 3 }, { x: cx + 3, y: cy + 2 }, { x: cx - 3, y: cy + 2 }];
+        } else if (kind === 'square') {
+          pts = [{ x: cx - 2, y: cy - 2 }, { x: cx + 2, y: cy - 2 }, { x: cx + 2, y: cy + 2 }, { x: cx - 2, y: cy + 2 }];
+        } else if (kind === 'rectangle') {
+          pts = [{ x: cx - 3, y: cy - 2 }, { x: cx + 3, y: cy - 2 }, { x: cx + 3, y: cy + 2 }, { x: cx - 3, y: cy + 2 }];
+        } else if (kind === 'quadrilateral') {
+          pts = [{ x: cx - 2, y: cy - 2 }, { x: cx + 2, y: cy - 2 }, { x: cx + 4, y: cy + 2 }, { x: cx - 4, y: cy + 2 }];
+        } else {
+          const nMap = { pentagon: 5, hexagon: 6, octagon: 8 };
+          const n = nMap[kind] || 5;
+          const r = n === 8 ? 3.5 : 3.2;
+          for (let i = 0; i < n; i++) {
+            const ang = ((-90 + (360 / n) * i) * Math.PI) / 180;
+            pts.push({
+              x: Number((cx + r * Math.cos(ang)).toFixed(1)),
+              y: Number((cy + r * Math.sin(ang)).toFixed(1))
+            });
+          }
+        }
+        newShape = { id, kind: 'polygon', pts, accent };
+      }
+      appState.canvasShapes.push(newShape);
+      appState.selectedCanvasId = id;
+      evaluateCanvasMissions();
+      updateCanvasInspector();
+      updateHeroCounters();
+      drawCanvas();
+      saveState();
+    }
+
+    function finishCustomPolygon() {
+      if (customDraftPoints.length < 3) return;
+      const id = `shape-${nextShapeSeq++}`;
+      appState.canvasShapes.push({
+        id,
+        kind: 'polygon',
+        pts: customDraftPoints.map(p => ({ x: p.x, y: p.y })),
+        accent: 'blue'
+      });
+      appState.selectedCanvasId = id;
+      customDraftPoints = [];
+      setCanvasMode('select');
+      evaluateCanvasMissions();
+      updateCanvasInspector();
+      updateHeroCounters();
+      drawCanvas();
+      saveState();
+    }
+
+    function deleteSelectedShape() {
+      if (!appState.selectedCanvasId) return;
+      appState.canvasShapes = appState.canvasShapes.filter(s => s.id !== appState.selectedCanvasId);
+      appState.selectedCanvasId = appState.canvasShapes.length ? appState.canvasShapes[appState.canvasShapes.length - 1].id : null;
+      evaluateCanvasMissions();
+      updateCanvasInspector();
+      updateHeroCounters();
+      drawCanvas();
+      saveState();
+    }
+
+    function clearCanvasWorkspace(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to clear';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Clear All';
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Clear All';
+      }
+      appState.canvasShapes = [];
+      appState.selectedCanvasId = null;
+      customDraftPoints = [];
+      updateCanvasInspector();
+      updateHeroCounters();
+      drawCanvas();
+      saveState();
+    }
+
+    function exportCanvasPng() {
+      const canvas = document.getElementById('geometry-canvas');
+      if (!canvas) return;
+      const dataUrl = canvas.toDataURL('image/png');
+      const base64 = dataUrl.split(',')[1] || '';
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: 'image/png',
+          encoding: 'base64',
+          filename: 'grade4-plane-shapes.png'
+        });
+      }
+    }
+
+    // Geometry analysis helpers
+    function analyzeShape(shape) {
+      if (!shape) return null;
+      if (shape.kind === 'circle') {
+        const diam = shape.r * 2;
+        const circ = 2 * Math.PI * shape.r;
+        return {
+          classification: 'Circle',
+          sides: 0,
+          vertices: 0,
+          perimeter: circ,
+          angleSum: null,
+          sideLengths: [],
+          angles: [],
+          diameter: diam,
+          radius: shape.r
+        };
+      }
+      const pts = shape.pts;
+      const n = pts.length;
+      const sideLengths = [];
+      for (let i = 0; i < n; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % n];
+        sideLengths.push(Math.hypot(b.x - a.x, b.y - a.y));
+      }
+      const perimeter = sideLengths.reduce((acc, v) => acc + v, 0);
+
+      // Compute signed area to determine winding order for interior angles
+      let signedArea = 0;
+      for (let i = 0; i < n; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % n];
+        signedArea += (a.x * b.y - b.x * a.y);
+      }
+      const ccw = signedArea >= 0;
+
+      const angles = [];
+      for (let i = 0; i < n; i++) {
+        const prev = pts[(i - 1 + n) % n];
+        const curr = pts[i];
+        const next = pts[(i + 1) % n];
+        const v1x = prev.x - curr.x;
+        const v1y = prev.y - curr.y;
+        const v2x = next.x - curr.x;
+        const v2y = next.y - curr.y;
+        const dot = v1x * v2x + v1y * v2y;
+        const mag = (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y)) || 1;
+        let deg = (Math.acos(Math.max(-1, Math.min(1, dot / mag))) * 180) / Math.PI;
+        const cross = v1x * v2y - v1y * v2x;
+        // Check reflex angle depending on orientation
+        if ((ccw && cross > 0) || (!ccw && cross < 0)) {
+          deg = 360 - deg;
+        }
+        angles.push(deg);
+      }
+      const angleSum = angles.reduce((acc, v) => acc + v, 0);
+
+      let classification = `${n}-Sided Polygon`;
+      if (n === 3) {
+        const hasRight = angles.some(a => Math.abs(a - 90) < 1.5);
+        const allEq = Math.abs(sideLengths[0] - sideLengths[1]) < 0.2 && Math.abs(sideLengths[1] - sideLengths[2]) < 0.2;
+        classification = hasRight ? 'Right Triangle' : allEq ? 'Equilateral Triangle' : 'Triangle';
+      } else if (n === 4) {
+        const allRight = angles.every(a => Math.abs(a - 90) < 2);
+        const allEq = sideLengths.every(len => Math.abs(len - sideLengths[0]) < 0.25);
+        const oppEq = Math.abs(sideLengths[0] - sideLengths[2]) < 0.25 && Math.abs(sideLengths[1] - sideLengths[3]) < 0.25;
+        if (allRight && allEq) classification = 'Square';
+        else if (allRight && oppEq) classification = 'Rectangle';
+        else classification = 'Quadrilateral';
+      } else if (n === 5) classification = 'Pentagon';
+      else if (n === 6) classification = 'Hexagon';
+      else if (n === 7) classification = 'Heptagon';
+      else if (n === 8) classification = 'Octagon';
+
+      return {
+        classification,
+        sides: n,
+        vertices: n,
+        perimeter,
+        angleSum,
+        sideLengths,
+        angles,
+        ccw
+      };
+    }
+
+    function evaluateCanvasMissions() {
+      for (const s of appState.canvasShapes) {
+        const info = analyzeShape(s);
+        if (!info) continue;
+        if ((info.classification === 'Rectangle' || info.classification === 'Square') && Math.abs(info.perimeter - 16) < 0.25) {
+          appState.missions.rect16 = true;
+        }
+        if (s.kind === 'polygon' && s.pts.length === 3 && info.angles.some(a => Math.abs(a - 90) < 1.5)) {
+          appState.missions.rightTri = true;
+        }
+        if (s.kind === 'polygon' && s.pts.length === 6) {
+          appState.missions.hex = true;
+        }
+      }
+      const updateMissionDom = (rowId, tagId, done) => {
+        const row = document.getElementById(rowId);
+        const tag = document.getElementById(tagId);
+        if (row) row.classList.toggle('is-done', done);
+        if (tag) {
+          tag.textContent = done ? 'Done' : 'Todo';
+          tag.className = done ? 'tag tag-positive' : 'tag';
+        }
+      };
+      updateMissionDom('mission-rect16', 'mission-rect16-tag', appState.missions.rect16);
+      updateMissionDom('mission-right-tri', 'mission-right-tri-tag', appState.missions.rightTri);
+      updateMissionDom('mission-hex', 'mission-hex-tag', appState.missions.hex);
+    }
+
+    function updateCanvasInspector() {
+      const badge = document.getElementById('insp-class-badge');
+      const sidesEl = document.getElementById('insp-sides');
+      const vertEl = document.getElementById('insp-vertices');
+      const perimEl = document.getElementById('insp-perimeter');
+      const sumEl = document.getElementById('insp-angle-sum');
+      const listEl = document.getElementById('insp-breakdown-list');
+      if (!badge || !sidesEl || !vertEl || !perimEl || !sumEl || !listEl) return;
+
+      const selected = appState.canvasShapes.find(s => s.id === appState.selectedCanvasId);
+      if (!selected) {
+        badge.textContent = 'None selected';
+        sidesEl.textContent = '—';
+        vertEl.textContent = '—';
+        perimEl.textContent = '—';
+        sumEl.textContent = '—';
+        listEl.innerHTML = `<li class="breakdown-item" style="grid-column: 1 / -1;">Click or stamp a shape on the grid to inspect it.</li>`;
+        return;
+      }
+
+      const info = analyzeShape(selected);
+      badge.textContent = info.classification;
+      sidesEl.textContent = info.sides === 0 ? '0 straight' : String(info.sides);
+      vertEl.textContent = String(info.vertices);
+      perimEl.textContent = `${info.perimeter.toFixed(1)} u`;
+      sumEl.textContent = info.angleSum === null ? '—' : `${Math.round(info.angleSum)}°`;
+
+      if (selected.kind === 'circle') {
+        listEl.innerHTML = `
+          <li class="breakdown-item"><span>Radius (r)</span><strong>${info.radius.toFixed(1)} u</strong></li>
+          <li class="breakdown-item"><span>Diameter (d)</span><strong>${info.diameter.toFixed(1)} u</strong></li>
+        `;
+      } else {
+        const items = [];
+        for (let i = 0; i < info.angles.length; i++) {
+          const letter = String.fromCharCode(65 + i);
+          const nextLetter = String.fromCharCode(65 + ((i + 1) % info.angles.length));
+          const deg = Math.round(info.angles[i]);
+          items.push(`<li class="breakdown-item"><span>∠${letter} (${deg === 90 ? 'Right' : deg < 90 ? 'Acute' : 'Obtuse'})</span><strong>${deg}°</strong></li>`);
+          items.push(`<li class="breakdown-item"><span>Side ${letter}${nextLetter}</span><strong>${info.sideLengths[i].toFixed(1)} u</strong></li>`);
+        }
+        listEl.innerHTML = items.join('');
+      }
+    }
+
+    // Canvas Rendering & Pointer Interaction
+    function resizePlaygroundCanvas() {
+      const wrapper = document.getElementById('canvas-wrapper');
+      const canvas = document.getElementById('geometry-canvas');
+      if (!wrapper || !canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCanvas();
+    }
+
+    function drawCanvas() {
+      const canvas = document.getElementById('geometry-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Background
+      ctx.fillStyle = THEME.paper;
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = THEME.gridLine;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += GRID_PX) {
+        ctx.moveTo(x + 0.5, 0);
+        ctx.lineTo(x + 0.5, h);
+      }
+      for (let y = 0; y <= h; y += GRID_PX) {
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(w, y + 0.5);
+      }
+      ctx.stroke();
+
+      // Render all saved shapes
+      for (const shape of appState.canvasShapes) {
+        const isSel = shape.id === appState.selectedCanvasId;
+        const strokeColor = shape.accent === 'red' ? THEME.red : shape.accent === 'black' ? THEME.ink : THEME.blue;
+
+        if (shape.kind === 'circle') {
+          const cx = shape.cx * GRID_PX;
+          const cy = shape.cy * GRID_PX;
+          const rPx = shape.r * GRID_PX;
+
+          ctx.fillStyle = isSel ? THEME.surfaceHigh : THEME.surface;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = isSel ? 4 : 3;
+          ctx.strokeStyle = strokeColor;
+          ctx.stroke();
+
+          // Radius line
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + rPx, cy);
+          ctx.strokeStyle = THEME.ink;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Center dot & radius handle
+          ctx.fillStyle = THEME.ink;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (isSel) {
+            ctx.fillStyle = THEME.yellow;
+            ctx.strokeStyle = THEME.ink;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(cx + rPx, cy, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          if (canvasOpts.lengths) {
+            drawLabelPill(ctx, cx + rPx / 2, cy - 16, `r = ${shape.r.toFixed(1)} u`);
+          }
+          continue;
+        }
+
+        // Polygon
+        const pxPts = shape.pts.map(p => ({ x: p.x * GRID_PX, y: p.y * GRID_PX }));
+        const info = analyzeShape(shape);
+        const cx = pxPts.reduce((a, p) => a + p.x, 0) / pxPts.length;
+        const cy = pxPts.reduce((a, p) => a + p.y, 0) / pxPts.length;
+
+        ctx.fillStyle = isSel ? THEME.surfaceHigh : THEME.surface;
+        ctx.beginPath();
+        pxPts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fill();
+
+        // Angle arcs
+        if (canvasOpts.angles && info) {
+          for (let i = 0; i < pxPts.length; i++) {
+            const pPrev = pxPts[(i - 1 + pxPts.length) % pxPts.length];
+            const pCurr = pxPts[i];
+            const pNext = pxPts[(i + 1) % pxPts.length];
+            const deg = Math.round(info.angles[i]);
+            const v1x = pPrev.x - pCurr.x;
+            const v1y = pPrev.y - pCurr.y;
+            const v2x = pNext.x - pCurr.x;
+            const v2y = pNext.y - pCurr.y;
+            const l1 = Math.hypot(v1x, v1y) || 1;
+            const l2 = Math.hypot(v2x, v2y) || 1;
+
+            if (Math.abs(deg - 90) <= 1) {
+              const s = 14;
+              const b1x = pCurr.x + (v1x / l1) * s;
+              const b1y = pCurr.y + (v1y / l1) * s;
+              const b2x = pCurr.x + (v2x / l2) * s;
+              const b2y = pCurr.y + (v2y / l2) * s;
+              const sqx = b1x + (v2x / l2) * s;
+              const sqy = b1y + (v2y / l2) * s;
+              ctx.fillStyle = THEME.yellow;
+              ctx.strokeStyle = THEME.ink;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(pCurr.x, pCurr.y);
+              ctx.lineTo(b1x, b1y);
+              ctx.lineTo(sqx, sqy);
+              ctx.lineTo(b2x, b2y);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            } else {
+              const ang1 = Math.atan2(v1y, v1x);
+              const ang2 = Math.atan2(v2y, v2x);
+              ctx.fillStyle = THEME.yellow;
+              ctx.strokeStyle = THEME.ink;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(pCurr.x, pCurr.y);
+              // Draw minor/interior sector
+              let diff = ang2 - ang1;
+              while (diff <= -Math.PI) diff += Math.PI * 2;
+              while (diff > Math.PI) diff -= Math.PI * 2;
+              const anticlockwise = info.ccw ? diff > 0 : diff < 0;
+              ctx.arc(pCurr.x, pCurr.y, 16, ang1, ang2, anticlockwise);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            }
+
+            if (isSel) {
+              const ix = pCurr.x + ((cx - pCurr.x) / (Math.hypot(cx - pCurr.x, cy - pCurr.y) || 1)) * 28;
+              const iy = pCurr.y + ((cy - pCurr.y) / (Math.hypot(cx - pCurr.x, cy - pCurr.y) || 1)) * 28;
+              ctx.fillStyle = THEME.ink;
+              ctx.font = '700 11px Space Grotesk, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(`${deg}°`, ix, iy);
+            }
+          }
+        }
+
+        // Polygon border
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = isSel ? 4 : 3;
+        ctx.beginPath();
+        pxPts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.stroke();
+
+        // Side lengths
+        if (canvasOpts.lengths && info) {
+          for (let i = 0; i < pxPts.length; i++) {
+            const p1 = pxPts[i];
+            const p2 = pxPts[(i + 1) % pxPts.length];
+            const mx = (p1.x + p2.x) / 2;
+            const my = (p1.y + p2.y) / 2;
+            const dx = mx - cx;
+            const dy = my - cy;
+            const d = Math.hypot(dx, dy) || 1;
+            const lx = mx + (dx / d) * 16;
+            const ly = my + (dy / d) * 16;
+            drawLabelPill(ctx, lx, ly, `${info.sideLengths[i].toFixed(1)} u`);
+          }
+        }
+
+        // Vertices
+        pxPts.forEach((p, idx) => {
+          const isHovered = hoverCanvasInfo && hoverCanvasInfo.shapeId === shape.id && hoverCanvasInfo.vertexIdx === idx;
+          ctx.fillStyle = isSel ? THEME.yellow : THEME.paper;
+          ctx.strokeStyle = THEME.ink;
+          ctx.lineWidth = isHovered ? 3.5 : 2.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isSel ? 7 : 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          if (isSel) {
+            const vdx = p.x - cx;
+            const vdy = p.y - cy;
+            const vd = Math.hypot(vdx, vdy) || 1;
+            ctx.fillStyle = THEME.ink;
+            ctx.font = '700 12px Space Grotesk, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String.fromCharCode(65 + idx), p.x + (vdx / vd) * 16, p.y + (vdy / vd) * 16);
+          }
+        });
+      }
+
+      // Draft custom polygon points
+      if (canvasOpts.mode === 'draw' && customDraftPoints.length > 0) {
+        const pxDraft = customDraftPoints.map(p => ({ x: p.x * GRID_PX, y: p.y * GRID_PX }));
+        ctx.strokeStyle = THEME.blue;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        pxDraft.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+
+        pxDraft.forEach((p, i) => {
+          ctx.fillStyle = i === 0 ? THEME.yellow : THEME.blue;
+          ctx.strokeStyle = THEME.ink;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, i === 0 ? 8 : 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+      }
+    }
+
+    function drawLabelPill(ctx, x, y, text) {
+      ctx.font = '700 11px Space Grotesk, sans-serif';
+      const tw = ctx.measureText(text).width + 10;
+      const th = 18;
+      ctx.fillStyle = THEME.paper;
+      ctx.strokeStyle = THEME.ink;
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(x - tw / 2, y - th / 2, tw, th);
+      ctx.strokeRect(x - tw / 2, y - th / 2, tw, th);
+      ctx.fillStyle = THEME.ink;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, y + 0.5);
+    }
+
+    function pointInPolygon(px, py, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i].x, yi = pts[i].y;
+        const xj = pts[j].x, yj = pts[j].y;
+        const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 0.0001) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function getCanvasGridCoord(evt) {
+      const canvas = document.getElementById('geometry-canvas');
+      if (!canvas) return { px: 0, py: 0, gx: 0, gy: 0 };
+      const rect = canvas.getBoundingClientRect();
+      const px = evt.clientX - rect.left;
+      const py = evt.clientY - rect.top;
+      const gx = canvasOpts.snap ? Math.round(px / GRID_PX) : Number((px / GRID_PX).toFixed(2));
+      const gy = canvasOpts.snap ? Math.round(py / GRID_PX) : Number((py / GRID_PX).toFixed(2));
+      return { px, py, gx, gy };
+    }
+
+    function setupCanvasEvents() {
+      const canvas = document.getElementById('geometry-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('pointerdown', (evt) => {
+        const { px, py, gx, gy } = getCanvasGridCoord(evt);
+
+        if (canvasOpts.mode === 'draw') {
+          if (customDraftPoints.length >= 3) {
+            const first = customDraftPoints[0];
+            if (Math.hypot(px - first.x * GRID_PX, py - first.y * GRID_PX) < 16) {
+              finishCustomPolygon();
+              return;
+            }
+          }
+          customDraftPoints.push({ x: gx, y: gy });
+          const closeBtn = document.getElementById('tool-close-btn');
+          const hint = document.getElementById('canvas-hint-text');
+          if (closeBtn) closeBtn.disabled = customDraftPoints.length < 3;
+          if (hint) hint.textContent = `Click grid intersections to place corners (${customDraftPoints.length} placed). Click the starting dot or "Close Shape" to finish.`;
+          drawCanvas();
+          return;
+        }
+
+        // Select / Drag mode: check handles on topmost shapes first
+        for (let sIdx = appState.canvasShapes.length - 1; sIdx >= 0; sIdx--) {
+          const shape = appState.canvasShapes[sIdx];
+          if (shape.kind === 'circle') {
+            const hx = (shape.cx + shape.r) * GRID_PX;
+            const hy = shape.cy * GRID_PX;
+            if (Math.hypot(px - hx, py - hy) < 15) {
+              appState.selectedCanvasId = shape.id;
+              dragState = { type: 'radius', shapeId: shape.id };
+              canvas.setPointerCapture(evt.pointerId);
+              updateCanvasInspector();
+              drawCanvas();
+              return;
+            }
+          } else {
+            for (let vIdx = 0; vIdx < shape.pts.length; vIdx++) {
+              const vp = shape.pts[vIdx];
+              if (Math.hypot(px - vp.x * GRID_PX, py - vp.y * GRID_PX) < 15) {
+                appState.selectedCanvasId = shape.id;
+                dragState = { type: 'vertex', shapeId: shape.id, vertexIdx: vIdx };
+                canvas.setPointerCapture(evt.pointerId);
+                updateCanvasInspector();
+                drawCanvas();
+                return;
+              }
+            }
+          }
+        }
+
+        // Check shape interiors for move
+        for (let sIdx = appState.canvasShapes.length - 1; sIdx >= 0; sIdx--) {
+          const shape = appState.canvasShapes[sIdx];
+          if (shape.kind === 'circle') {
+            if (Math.hypot(px - shape.cx * GRID_PX, py - shape.cy * GRID_PX) <= shape.r * GRID_PX) {
+              appState.selectedCanvasId = shape.id;
+              dragState = { type: 'move', shapeId: shape.id, startGx: gx, startGy: gy, origCx: shape.cx, origCy: shape.cy };
+              canvas.setPointerCapture(evt.pointerId);
+              updateCanvasInspector();
+              drawCanvas();
+              return;
+            }
+          } else {
+            const pxPts = shape.pts.map(p => ({ x: p.x * GRID_PX, y: p.y * GRID_PX }));
+            if (pointInPolygon(px, py, pxPts)) {
+              appState.selectedCanvasId = shape.id;
+              dragState = {
+                type: 'move',
+                shapeId: shape.id,
+                startGx: gx,
+                startGy: gy,
+                origPts: shape.pts.map(p => ({ x: p.x, y: p.y }))
+              };
+              canvas.setPointerCapture(evt.pointerId);
+              updateCanvasInspector();
+              drawCanvas();
+              return;
+            }
+          }
+        }
+
+        appState.selectedCanvasId = null;
+        updateCanvasInspector();
+        drawCanvas();
+      });
+
+      canvas.addEventListener('pointermove', (evt) => {
+        const { px, py, gx, gy } = getCanvasGridCoord(evt);
+        const maxGx = Math.max(2, Math.floor(canvas.clientWidth / GRID_PX));
+        const maxGy = Math.max(2, Math.floor(canvas.clientHeight / GRID_PX));
+        const cx = Math.max(0.5, Math.min(maxGx - 0.5, gx));
+        const cy = Math.max(0.5, Math.min(maxGy - 0.5, gy));
+
+        if (!dragState) {
+          hoverCanvasInfo = null;
+          if (canvasOpts.mode === 'select') {
+            for (const s of appState.canvasShapes) {
+              if (s.kind === 'polygon') {
+                for (let i = 0; i < s.pts.length; i++) {
+                  if (Math.hypot(px - s.pts[i].x * GRID_PX, py - s.pts[i].y * GRID_PX) < 14) {
+                    hoverCanvasInfo = { shapeId: s.id, vertexIdx: i };
+                  }
+                }
+              }
+            }
+            canvas.style.cursor = hoverCanvasInfo ? 'grab' : 'default';
+          }
+          drawCanvas();
+          return;
+        }
+
+        const shape = appState.canvasShapes.find(s => s.id === dragState.shapeId);
+        if (!shape) return;
+
+        if (dragState.type === 'vertex' && shape.kind === 'polygon') {
+          shape.pts[dragState.vertexIdx] = { x: cx, y: cy };
+        } else if (dragState.type === 'radius' && shape.kind === 'circle') {
+          const dist = Math.hypot(cx - shape.cx, cy - shape.cy);
+          shape.r = Math.max(1, Math.min(8, canvasOpts.snap ? Math.round(dist) : Number(dist.toFixed(1))));
+        } else if (dragState.type === 'move') {
+          const dx = gx - dragState.startGx;
+          const dy = gy - dragState.startGy;
+          if (shape.kind === 'circle') {
+            shape.cx = dragState.origCx + dx;
+            shape.cy = dragState.origCy + dy;
+          } else {
+            shape.pts = dragState.origPts.map(p => ({ x: p.x + dx, y: p.y + dy }));
+          }
+        }
+
+        evaluateCanvasMissions();
+        updateCanvasInspector();
+        drawCanvas();
+      });
+
+      const endDrag = () => {
+        if (dragState) {
+          dragState = null;
+          saveState();
+        }
+      };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+    }
+
+    // =========================================================================
+    // 6. SECTION 4: PRACTICAL GRADE 4 QUIZ
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `Polygons · Sides & Vertices`,
+        prompt: `A closed plane shape has 6 straight sides. How many vertices does it have, and what is the shape called?`,
+        options: [
+          `5 vertices — Pentagon`,
+          `6 vertices — Hexagon`,
+          `8 vertices — Octagon`,
+          `6 vertices — Quadrilateral`
+        ],
+        correct: 1,
+        explanation: `A hexagon always has 6 straight sides, 6 vertices (corners), and 6 interior angles.`
+      },
+      {
+        topic: `Curved Plane Shapes`,
+        prompt: `Which plane shape has 0 straight sides, 0 vertices, and a curved outer boundary called a circumference?`,
+        options: [
+          `Triangle`,
+          `Square`,
+          `Circle`,
+          `Pentagon`
+        ],
+        correct: 2,
+        explanation: `A circle has no straight sides and no sharp corners (vertices). Its perimeter is called the circumference.`
+      },
+      {
+        topic: `Quadrilaterals · Square vs. Rectangle`,
+        prompt: `Both a square and a rectangle have 4 right angles (90° each). What makes a square special?`,
+        options: [
+          `All 4 sides of a square are equal in length.`,
+          `A square has 5 vertices instead of 4.`,
+          `A square has curved sides.`,
+          `The angles of a square add up to 180°.`
+        ],
+        correct: 0,
+        explanation: `Both have 4 right angles summing to 360°, but a square has all 4 sides equal, whereas a rectangle only needs opposite sides equal.`
+      },
+      {
+        topic: `Square-Grid Quadrilateral (Spec Grid)`,
+        prompt: `Look at quadrilateral ABCD drawn on the square grid below. Which line segment is parallel to side AB?`,
+        svg: `
+          <svg viewBox="0 0 320 200" role="img" aria-label="Quadrilateral ABCD on a square grid">
+            <rect x="0" y="0" width="320" height="200" fill="${THEME.paper}" />
+            <g stroke="${THEME.gridLine}" stroke-width="1">
+              <line x1="40" y1="0" x2="40" y2="200"/><line x1="80" y1="0" x2="80" y2="200"/>
+              <line x1="120" y1="0" x2="120" y2="200"/><line x1="160" y1="0" x2="160" y2="200"/>
+              <line x1="200" y1="0" x2="200" y2="200"/><line x1="240" y1="0" x2="240" y2="200"/>
+              <line x1="280" y1="0" x2="280" y2="200"/>
+              <line x1="0" y1="40" x2="320" y2="40"/><line x1="0" y1="80" x2="320" y2="80"/>
+              <line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="160" x2="320" y2="160"/>
+            </g>
+            <polygon points="100,40 220,40 260,160 60,160" fill="${THEME.surfaceMed}" stroke="${THEME.ink}" stroke-width="3.5" />
+            <circle cx="100" cy="40" r="4.5" fill="${THEME.blue}"/><text x="90" y="30" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${THEME.ink}">D</text>
+            <circle cx="220" cy="40" r="4.5" fill="${THEME.blue}"/><text x="226" y="30" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${THEME.ink}">C</text>
+            <circle cx="260" cy="160" r="4.5" fill="${THEME.blue}"/><text x="268" y="176" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${THEME.ink}">B</text>
+            <circle cx="60" cy="160" r="4.5" fill="${THEME.blue}"/><text x="48" y="176" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${THEME.ink}">A</text>
+          </svg>
+        `,
+        options: [
+          `Line segment AD`,
+          `Line segment BC`,
+          `Line segment DC`,
+          `Line segment AC`
+        ],
+        correct: 2,
+        explanation: `Both AB (along the bottom grid line) and DC (along the top grid line) run horizontally the same distance apart, so line segment DC is parallel to AB.`
+      },
+      {
+        topic: `Angles & Protractor`,
+        prompt: `Each interior angle of a regular pentagon measures 108°. What kind of angle is 108°, and what is the sum of all 5 angles?`,
+        options: [
+          `Acute angle; 360°`,
+          `Right angle; 450°`,
+          `Obtuse angle; 540°`,
+          `Obtuse angle; 720°`
+        ],
+        correct: 2,
+        explanation: `Because 108° is greater than 90° and less than 180°, it is an obtuse angle. Five angles of 108° total 5 × 108° = 540°.`
+      },
+      {
+        topic: `Triangle Perimeter`,
+        prompt: `A triangular flower bed has sides measuring 7 m, 9 m, and 11 m. What is the perimeter of the flower bed?`,
+        options: [
+          `16 m`,
+          `27 m`,
+          `33 m`,
+          `63 m`
+        ],
+        correct: 1,
+        explanation: `Add all three sides together: 7 m + 9 m + 11 m = 27 m.`
+      },
+      {
+        topic: `Rectangular Field Fencing (Spec Grid)`,
+        prompt: `A farmer grows paddy in a rectangular field that is 80 m long and 35 m wide. How much wire is needed to fence the field for 3 full rounds?`,
+        svg: `
+          <svg viewBox="0 0 320 170" role="img" aria-label="Rectangular paddy field 80 m by 35 m">
+            <rect x="0" y="0" width="320" height="170" fill="${THEME.paper}" />
+            <rect x="55" y="38" width="210" height="92" fill="${THEME.posContainer}" stroke="${THEME.ink}" stroke-width="3.5" />
+            <rect x="55" y="38" width="12" height="12" fill="${THEME.yellow}" stroke="${THEME.ink}" stroke-width="1.5" />
+            <text x="160" y="26" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="${THEME.ink}">Length = 80 m</text>
+            <text x="275" y="88" text-anchor="start" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.ink}">35 m</text>
+            <text x="160" y="90" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="${THEME.green}">3 rounds of fencing</text>
+          </svg>
+        `,
+        options: [
+          `230 m`,
+          `345 m`,
+          `460 m`,
+          `690 m`
+        ],
+        correct: 3,
+        explanation: `First find 1 round (perimeter): 2 × (80 + 35) = 2 × 115 = 230 m. For 3 rounds, multiply by 3: 3 × 230 m = 690 m.`
+      },
+      {
+        topic: `Octagon Perimeter`,
+        prompt: `A regular octagonal STOP sign has 8 equal sides, each measuring 25 cm. What is its total perimeter?`,
+        options: [
+          `150 cm`,
+          `175 cm`,
+          `200 cm`,
+          `250 cm`
+        ],
+        correct: 2,
+        explanation: `A regular octagon has 8 equal sides, so Perimeter = 8 × 25 cm = 200 cm.`
+      }
+    ];
+
+    function renderQuiz() {
+      const qIdx = appState.quizCurrent;
+      const q = QUIZ_QUESTIONS[qIdx];
+      if (!q) return;
+
+      const counterEl = document.getElementById('quiz-counter-label');
+      const topicEl = document.getElementById('quiz-topic-tag');
+      const stripEl = document.getElementById('quiz-progress-strip');
+      const promptEl = document.getElementById('quiz-question-text');
+      const diagBox = document.getElementById('quiz-diagram-box');
+      const optsEl = document.getElementById('quiz-options-list');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbHead = document.getElementById('quiz-feedback-heading');
+      const fbText = document.getElementById('quiz-feedback-text');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (counterEl) counterEl.textContent = `Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+      if (topicEl) topicEl.textContent = q.topic;
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      if (diagBox) {
+        if (q.svg) {
+          diagBox.style.display = 'flex';
+          diagBox.innerHTML = q.svg;
+        } else {
+          diagBox.style.display = 'none';
+          diagBox.innerHTML = '';
+        }
+      }
+
+      if (stripEl) {
+        stripEl.innerHTML = QUIZ_QUESTIONS.map((item, i) => {
+          const ans = appState.quizAnswers[i];
+          let cls = 'quiz-step-btn';
+          if (i === qIdx) cls += ' is-current';
+          else if (ans !== undefined) cls += (ans === item.correct ? ' is-correct' : ' is-wrong');
+          return `<button type="button" class="${cls}" onclick="jumpQuiz(${i})">${i + 1}</button>`;
+        }).join('');
+      }
+
+      const selected = appState.quizAnswers[qIdx];
+      const letters = ['A', 'B', 'C', 'D'];
+      if (optsEl) {
+        optsEl.innerHTML = q.options.map((opt, idx) => {
+          let cls = 'quiz-option-btn';
+          if (selected !== undefined) {
+            if (idx === q.correct) cls += ' is-selected-correct';
+            else if (idx === selected) cls += ' is-selected-wrong';
+          }
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz(${idx})">
+              <span class="quiz-option-key">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (fbBox && fbHead && fbText) {
+        if (selected !== undefined) {
+          const isRight = selected === q.correct;
+          fbBox.style.display = 'block';
+          fbBox.className = `quiz-feedback-box ${isRight ? 'is-correct' : 'is-wrong'}`;
+          fbHead.textContent = isRight ? `Correct! Well done.` : `Not quite — check the geometry rule:`;
+          fbText.textContent = q.explanation;
+        } else {
+          fbBox.style.display = 'none';
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) nextBtn.disabled = qIdx === QUIZ_QUESTIONS.length - 1;
+
+      updateQuizScorecard();
+    }
+
+    function answerQuiz(optIdx) {
+      appState.quizAnswers[appState.quizCurrent] = optIdx;
+      renderQuiz();
+      updateHeroCounters();
+      saveState();
+    }
+
+    function stepQuiz(delta) {
+      const next = appState.quizCurrent + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      appState.quizCurrent = next;
+      renderQuiz();
+      saveState();
+    }
+
+    function jumpQuiz(idx) {
+      appState.quizCurrent = idx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to reset';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Quiz';
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Quiz';
+      }
+      appState.quizAnswers = {};
+      appState.quizCurrent = 0;
+      renderQuiz();
+      updateHeroCounters();
+      saveState();
+    }
+
+    function updateQuizScorecard() {
+      let score = 0;
+      let answered = 0;
+      QUIZ_QUESTIONS.forEach((q, i) => {
+        if (appState.quizAnswers[i] !== undefined) {
+          answered++;
+          if (appState.quizAnswers[i] === q.correct) score++;
+        }
+      });
+      const scoreEl = document.getElementById('quiz-score-display');
+      const sumEl = document.getElementById('quiz-status-summary');
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      if (sumEl) {
+        if (answered === 0) {
+          sumEl.textContent = `Answer the questions on the left to build your score. Your progress saves automatically.`;
+        } else if (answered < QUIZ_QUESTIONS.length) {
+          sumEl.textContent = `You have answered ${answered} of ${QUIZ_QUESTIONS.length} questions (${score} correct so far).`;
+        } else {
+          sumEl.textContent = `Quiz complete! You scored ${score} out of ${QUIZ_QUESTIONS.length}. You can revisit any question above or reset to practice again.`;
+        }
+      }
+    }
+
+    function updateHeroCounters() {
+      const expEl = document.getElementById('hero-explored-count');
+      const canEl = document.getElementById('hero-canvas-count');
+      const qEl = document.getElementById('hero-quiz-score');
+      if (expEl) expEl.textContent = `${appState.exploredShapes.length} / ${SHAPES_DATA.length}`;
+      if (canEl) canEl.textContent = String(appState.canvasShapes.length);
+      if (qEl) {
+        let score = 0;
+        QUIZ_QUESTIONS.forEach((q, i) => {
+          if (appState.quizAnswers[i] === q.correct) score++;
+        });
+        qEl.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      }
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    async function initWorkshop() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.anatomyShape) appState.anatomyShape = saved.anatomyShape;
+            if (saved.anatomyConcept) appState.anatomyConcept = saved.anatomyConcept;
+            if (saved.activeShapeId) appState.activeShapeId = saved.activeShapeId;
+            if (Array.isArray(saved.exploredShapes)) appState.exploredShapes = saved.exploredShapes;
+            if (saved.shapeDims && typeof saved.shapeDims === 'object') {
+              Object.assign(appState.shapeDims, saved.shapeDims);
+            }
+            if (Array.isArray(saved.canvasShapes)) appState.canvasShapes = saved.canvasShapes;
+            if (saved.selectedCanvasId) appState.selectedCanvasId = saved.selectedCanvasId;
+            if (saved.missions && typeof saved.missions === 'object') {
+              Object.assign(appState.missions, saved.missions);
+            }
+            if (typeof saved.quizCurrent === 'number') appState.quizCurrent = saved.quizCurrent;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      initDefaultCanvasShapes();
+
+      // Sync Section 1 buttons
+      document.querySelectorAll('[data-anatomy-shape]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.anatomyShape === appState.anatomyShape);
+      });
+      document.querySelectorAll('[data-concept]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.concept === appState.anatomyConcept);
+      });
+      renderAnatomyDiagram();
+
+      // Section 2
+      renderShapeSelectorGrid();
+      renderExplorerDetails();
+
+      // Section 3
+      setupCanvasEvents();
+      const wrapper = document.getElementById('canvas-wrapper');
+      if (wrapper && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resizePlaygroundCanvas());
+        ro.observe(wrapper);
+      }
+      resizePlaygroundCanvas();
+      evaluateCanvasMissions();
+      updateCanvasInspector();
+
+      // Section 4
+      renderQuiz();
+      updateHeroCounters();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initWorkshop);
+  </script>
+</body>
+</html>
