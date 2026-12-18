@@ -152,6 +152,26 @@
     .adventure::after { content: attr(data-symbol); position: absolute; right: 14px; bottom: -26px; font-size: 110px; opacity: .12; transform: rotate(-12deg); }
     .a1 { background: #fff1ce; } .a2 { background: #dff7f3; } .a3 { background: #eee8ff; }
     .a4 { background: #ffe6ec; } .a5 { background: #e3efff; } .a6 { background: #e9f5d9; }
+
+    .chapter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+    .chapter-card { display:flex; flex-direction:column; min-height:390px; padding:26px; border-radius:28px; text-decoration:none; color:#20294b; border:1px solid #e8e9f2; box-shadow:0 14px 38px #26335b0c; transition:transform .25s,box-shadow .25s; overflow:hidden; }
+    .chapter-card:hover { transform:translateY(-7px); box-shadow:0 22px 48px #26335b18; }
+    .chapter-geometry { background:linear-gradient(145deg,#f0edff,#e2eaff); }
+    .chapter-multiplication { background:linear-gradient(145deg,#e1f8f1,#e4f1ff); }
+    .chapter-topline { display:flex; justify-content:space-between; align-items:center; color:#6e61b6; font-size:11px; font-weight:950; letter-spacing:.13em; }
+    .chapter-icon { width:38px;height:38px;border-radius:13px;background:#ffffffa8;display:grid;place-items:center;font-size:25px; }
+    .chapter-art { height:125px; display:flex; align-items:center; justify-content:center; gap:18px; margin:10px 0; font-weight:950; }
+    .geometry-art span { display:grid;place-items:center;width:75px;height:75px;border-radius:20px;background:#ffffff9c;color:#7966ca;font-size:48px;box-shadow:0 8px 20px #6c60a51a; transform:rotate(var(--r,0deg)); }
+    .geometry-art span:nth-child(2){--r:8deg;color:#e58b64}.geometry-art span:nth-child(3){--r:-8deg;color:#4a9e9a}
+    .multiplication-art span { display:grid;place-items:center;min-width:66px;height:66px;padding:8px;border-radius:18px;background:#ffffffa8;color:#31866b;font-size:25px;box-shadow:0 8px 20px #3c92721a; }
+    .multiplication-art span:nth-child(2){font-size:38px;color:#6757bd}.multiplication-art span:nth-child(3){font-size:40px;color:#df8a57}
+    .chapter-card h3 { margin:8px 0 9px;font-size:25px;letter-spacing:-.045em; }
+    .chapter-card p { margin:0;color:#626e8a;line-height:1.65;font-size:14px; }
+    .chapter-link { margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-weight:950;color:#6657b7; }
+    .chapter-link b { font-size:20px; }
+    .chapter-note { text-align:center;color:#8990a6;font-size:13px;margin:22px 0 0; }
+    @media(max-width:760px){.chapter-grid{grid-template-columns:1fr}.chapter-card{min-height:350px}}
+
     .challenge {
       display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center;
       background: #f0edff; border-radius: 32px; padding: clamp(26px, 5vw, 52px);
@@ -209,7 +229,7 @@
       <h1>Big ideas.<span class="highlight">Brilliant minds.</span></h1>
       <p class="hero-copy">Welcome to our magical maths classroom! Explore numbers, solve puzzles, and discover how much fun learning can be.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#adventures">Explore Maths <span>↗</span></a>
+        <a class="btn btn-primary" href="#chapters">Explore Maths <span>↗</span></a>
         <a class="btn btn-secondary" href="#challenge">Try a challenge <span>✦</span></a>
       </div>
     </main>
@@ -231,6 +251,32 @@
       <a class="adventure a5" href="#challenge" data-symbol="△"><span class="emoji">🚀</span><h3>Geometry Galaxy</h3><p>Discover shapes, patterns and amazing angles.</p></a>
       <a class="adventure a6" href="#challenge" data-symbol="📏"><span class="emoji">📏</span><h3>Measurement World</h3><p>Explore length, weight, time and capacity.</p></a>
     </div>
+  </section>
+
+
+  <section class="section" id="chapters">
+    <div class="section-head">
+      <div class="kicker">Your learning library</div>
+      <h2>Choose a chapter to explore</h2>
+      <p>Open a lesson, explore the examples, try the activities and test what you have learned.</p>
+    </div>
+    <div class="chapter-grid">
+      <a class="chapter-card chapter-geometry" href="./chapterfiles/2%20-%20Plane%20Surfaces.html">
+        <div class="chapter-topline"><span class="chapter-number">CHAPTER 02</span><span class="chapter-icon">◇</span></div>
+        <div class="chapter-art geometry-art" aria-hidden="true"><span>△</span><span>□</span><span>⬡</span></div>
+        <h3>Plane Surfaces</h3>
+        <p>Explore plane shapes, sides, vertices, angles and perimeter. Draw shapes and practise with an interactive quiz.</p>
+        <span class="chapter-link">Open lesson <b>↗</b></span>
+      </a>
+      <a class="chapter-card chapter-multiplication" href="./chapterfiles/5.4%20and%205.5%20Multiplication%20and%20Division.html">
+        <div class="chapter-topline"><span class="chapter-number">CHAPTER 05 · 5.4 &amp; 5.5</span><span class="chapter-icon">×</span></div>
+        <div class="chapter-art multiplication-art" aria-hidden="true"><span>6 × 4</span><span>24</span><span>÷</span></div>
+        <h3>Multiplication &amp; Division</h3>
+        <p>Understand multiplication and division through visual models, arrays, lattice grids and hands-on practice.</p>
+        <span class="chapter-link">Open lesson <b>↗</b></span>
+      </a>
+    </div>
+    <p class="chapter-note">More chapters will appear here as new lessons are added to the chapterfiles folder.</p>
   </section>
 
   <section class="section" id="challenge" style="padding-top:0">
