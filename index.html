@@ -170,6 +170,13 @@
     .chapter-link { margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-weight:950;color:#6657b7; }
     .chapter-link b { font-size:20px; }
     .chapter-note { text-align:center;color:#8990a6;font-size:13px;margin:22px 0 0; }
+    .chapter-numbers { background:linear-gradient(145deg,#fff1ce,#ffe5d7); }
+    .chapter-measurement { background:linear-gradient(145deg,#e3efff,#e7e4ff); }
+    .chapter-fractions { background:linear-gradient(145deg,#ffe6ec,#fff1ce); }
+    .chapter-general { background:linear-gradient(145deg,#f0edff,#e2f7f2); }
+    .numbers-art span,.measurement-art span,.fractions-art span,.general-art span { display:grid;place-items:center;min-width:66px;height:66px;padding:8px;border-radius:18px;background:#ffffffa8;color:#6757bd;font-size:30px;box-shadow:0 8px 20px #3c92721a; }
+    .chapter-loading,.chapter-empty { grid-column:1/-1;text-align:center;padding:34px;color:#65708f;background:#f7f6ff;border-radius:20px; }
+
     @media(max-width:760px){.chapter-grid{grid-template-columns:1fr}.chapter-card{min-height:350px}}
 
     .challenge {
@@ -260,23 +267,10 @@
       <h2>Choose a chapter to explore</h2>
       <p>Open a lesson, explore the examples, try the activities and test what you have learned.</p>
     </div>
-    <div class="chapter-grid">
-      <a class="chapter-card chapter-geometry" href="./chapterfiles/2%20-%20Plane%20Surfaces.html">
-        <div class="chapter-topline"><span class="chapter-number">CHAPTER 02</span><span class="chapter-icon">◇</span></div>
-        <div class="chapter-art geometry-art" aria-hidden="true"><span>△</span><span>□</span><span>⬡</span></div>
-        <h3>Plane Surfaces</h3>
-        <p>Explore plane shapes, sides, vertices, angles and perimeter. Draw shapes and practise with an interactive quiz.</p>
-        <span class="chapter-link">Open lesson <b>↗</b></span>
-      </a>
-      <a class="chapter-card chapter-multiplication" href="./chapterfiles/5.4%20and%205.5%20Multiplication%20and%20Division.html">
-        <div class="chapter-topline"><span class="chapter-number">CHAPTER 05 · 5.4 &amp; 5.5</span><span class="chapter-icon">×</span></div>
-        <div class="chapter-art multiplication-art" aria-hidden="true"><span>6 × 4</span><span>24</span><span>÷</span></div>
-        <h3>Multiplication &amp; Division</h3>
-        <p>Understand multiplication and division through visual models, arrays, lattice grids and hands-on practice.</p>
-        <span class="chapter-link">Open lesson <b>↗</b></span>
-      </a>
+    <div class="chapter-grid" id="chapter-grid" aria-live="polite">
+      <p class="chapter-loading">Loading your lessons…</p>
     </div>
-    <p class="chapter-note">More chapters will appear here as new lessons are added to the chapterfiles folder.</p>
+    <p class="chapter-note">New lessons can be added by updating the chapter list in <code>chapters.js</code>.</p>
   </section>
 
   <section class="section" id="challenge" style="padding-top:0">
@@ -304,6 +298,76 @@
   <script type="module">
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
     import { students } from './students.js';
+    import { chapters } from './chapters.js';
+
+    // Build the chapter library from the separate chapters.js registry.
+    const chapterGrid = document.querySelector('#chapter-grid');
+    const chapterThemes = new Set(['geometry', 'multiplication', 'numbers', 'measurement', 'fractions', 'general']);
+
+    function renderChapters(items) {
+      chapterGrid.replaceChildren();
+      if (!Array.isArray(items) || items.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'chapter-empty';
+        empty.textContent = 'New lessons are on their way. Please check back soon!';
+        chapterGrid.append(empty);
+        return;
+      }
+
+      items.forEach((chapter) => {
+        if (!chapter || !chapter.title || !chapter.href) return;
+        const theme = chapterThemes.has(chapter.theme) ? chapter.theme : 'general';
+        const card = document.createElement('a');
+        card.className = `chapter-card chapter-${theme}`;
+        card.href = chapter.href;
+        if (chapter.external) {
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+        }
+
+        const top = document.createElement('div');
+        top.className = 'chapter-topline';
+        const number = document.createElement('span');
+        number.className = 'chapter-number';
+        number.textContent = chapter.label || 'LESSON';
+        const icon = document.createElement('span');
+        icon.className = 'chapter-icon';
+        icon.textContent = chapter.icon || '✦';
+        top.append(number, icon);
+
+        const art = document.createElement('div');
+        art.className = `chapter-art ${theme}-art`;
+        art.setAttribute('aria-hidden', 'true');
+        (Array.isArray(chapter.art) ? chapter.art : ['✦', '＋', '＝']).slice(0, 4).forEach((symbol) => {
+          const token = document.createElement('span');
+          token.textContent = symbol;
+          art.append(token);
+        });
+
+        const title = document.createElement('h3');
+        title.textContent = chapter.title;
+        const description = document.createElement('p');
+        description.textContent = chapter.description || 'Open this lesson and explore the activities.';
+        const link = document.createElement('span');
+        link.className = 'chapter-link';
+        const linkText = document.createElement('span');
+        linkText.textContent = chapter.linkText || 'Open lesson';
+        const arrow = document.createElement('b');
+        arrow.textContent = '↗';
+        link.append(linkText, arrow);
+        card.append(top, art, title, description, link);
+        chapterGrid.append(card);
+      });
+
+      if (!chapterGrid.children.length) {
+        const empty = document.createElement('p');
+        empty.className = 'chapter-empty';
+        empty.textContent = 'No valid lessons are listed yet. Check chapters.js.';
+        chapterGrid.append(empty);
+      }
+    }
+
+    renderChapters(chapters);
 
     const canvas = document.querySelector('#name-cloud');
     const hero = document.querySelector('.hero');
