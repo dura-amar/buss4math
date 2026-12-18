@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Grade 4 Mathematics — Chapter 15: Algebra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --on-tertiary: #2e1a28;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic & Soft Status Tints */
+      --positive: #15803d;
+      --positive-tint: #dcfce7;
+      --warning: #b45309;
+      --warning-tint: #fef3c7;
+      --error-tint: #fee2e2;
+      --sky-tint: #e0f5fc;
+      --grape-tint: #f1e9fa;
+      --pink-tint: #fde8f4;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .muted-prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pill badges & tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .tag-sky {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-sky {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-sky:hover:not(:disabled) { box-shadow: var(--shadow-sky-deep); }
+
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background-color: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background-color: var(--pink-tint);
+    }
+
+    /* Jump nav pills */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      transform: var(--pop-scale);
+      background-color: var(--pink-tint);
+      border-color: var(--primary);
+    }
+
+    /* Hero visual summary */
+    .hero-visual {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .mini-stat {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mini-stat-value {
+      font-weight: 900;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section framing */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Asymmetric concept grids */
+    .concept-grid-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Visual illustrations inside concept cards */
+    .concept-figure {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      min-height: 110px;
+    }
+    .token-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      min-height: 72px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 900;
+      font-size: 1.75rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .token-constant {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-sky);
+    }
+    .token-variable {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .token-coeff {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .token-sub {
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-top: var(--space-xs);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Interactive Variable Slider Strip */
+    .interactive-lab-bar {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .pill-value {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      border: 2px solid var(--outline);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      border: 3px solid var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      border: 3px solid var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+    }
+
+    .live-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .compare-tile {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .compare-number {
+      font-weight: 900;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Expression Anatomy Explorer */
+    .anatomy-card {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover { transform: var(--pop-scale); }
+    .chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .anatomy-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .expr-builder {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 140px;
+    }
+    .expr-part-btn {
+      min-height: 58px;
+      min-width: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 3px solid transparent;
+      font-weight: 900;
+      font-size: 1.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .expr-part-btn:hover { transform: var(--lift); }
+    .expr-part-btn.is-selected {
+      outline: 3px solid var(--on-surface);
+      outline-offset: 2px;
+      transform: var(--pop-scale);
+    }
+    .part-coeff { background-color: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-pink); }
+    .part-var { background-color: var(--secondary); color: var(--on-secondary); box-shadow: var(--shadow-grape); }
+    .part-const { background-color: var(--tertiary); color: var(--on-tertiary); box-shadow: var(--shadow-sky); }
+    .part-op { background-color: var(--surface-container-low); color: var(--on-surface); border-color: var(--outline-variant); font-size: 1.5rem; }
+    .part-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    @container (max-width: 620px) {
+      .anatomy-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .anatomy-detail {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .eval-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--pink-tint);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Balance Scale Playground */
+    .playground-shell {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .equation-hud {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .pan-readout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pan-readout-right {
+      text-align: right;
+      align-items: flex-end;
+    }
+    .pan-expr {
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .pan-total {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .balance-status-pill {
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--body-size);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .status-balanced {
+      background-color: var(--positive-tint);
+      color: var(--positive);
+    }
+    .status-tilted {
+      background-color: var(--warning-tint);
+      color: var(--warning);
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      touch-action: none;
+    }
+    #balance-canvas {
+      display: block;
+      width: 100%;
+      height: 410px;
+      cursor: grab;
+    }
+    #balance-canvas:active {
+      cursor: grabbing;
+    }
+
+    .controls-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .control-panel {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pan-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .goal-banner {
+      background-color: var(--grape-tint);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Quiz Section */
+    .quiz-shell {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .quiz-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.is-correct {
+      background-color: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      font-size: var(--label-size);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-correct {
+      background-color: var(--positive-tint);
+      color: var(--on-surface);
+    }
+    .feedback-wrong {
+      background-color: var(--error-tint);
+      color: var(--on-surface);
+    }
+    .quiz-summary {
+      background-color: var(--pink-tint);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .source-footer {
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-panel,
+      .concept-grid-asym,
+      .interactive-lab-bar,
+      .anatomy-stage,
+      .controls-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .live-compare-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel,
+      .anatomy-card,
+      .playground-shell,
+      .quiz-shell {
+        padding: var(--space-lg);
+      }
+      .equation-hud {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+      }
+      .pan-readout,
+      .pan-readout-right {
+        align-items: center;
+        text-align: center;
+      }
+      .canvas-container { min-height: 360px; }
+      #balance-canvas { height: 360px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <span class="badge">Grade 4 Mathematics • Chapter 15</span>
+        <h1 class="display">Algebra: The Mystery of <em>x</em></h1>
+        <p class="prose">
+          In algebra, letters like <strong>x</strong> and <strong>y</strong> stand in for unknown or changing numbers.
+          Once you know the rules of constants, variables, expressions, and balanced equations, you can solve math puzzles like a detective.
+        </p>
+        <nav class="chapter-nav" aria-label="Chapter sections">
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-constants')">1. Constants &amp; Variables</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-expressions')">2. Expressions</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-scale')">3. Balance Scale Lab</button>
+          <button type="button" class="nav-pill" onclick="jumpToSection('sec-quiz')">4. Practice Quiz</button>
+        </nav>
+      </div>
+
+      <aside class="hero-visual" aria-label="Chapter progress summary">
+        <p class="kicker">Your Chapter Progress</p>
+        <div class="hero-stat-row">
+          <div class="mini-stat">
+            <span class="kicker">Equations Balanced</span>
+            <span class="mini-stat-value" id="stat-balanced">0</span>
+            <span class="muted-prose">In the scale lab</span>
+          </div>
+          <div class="mini-stat">
+            <span class="kicker">Quiz Score</span>
+            <span class="mini-stat-value" id="stat-quiz">0 / 8</span>
+            <span class="muted-prose">Instant check</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="jumpToSection('sec-scale')">
+          <i data-lucide="scale" aria-hidden="true"></i>
+          Open Balance Scale Lab
+        </button>
+      </aside>
+    </header>
+
+    <!-- SECTION 1: CONSTANTS VS VARIABLES -->
+    <section id="sec-constants" class="section-block reveal">
+      <div class="section-head">
+        <span class="tag">Part 1 • चलन र अचल</span>
+        <h2 class="section-title">Fixed numbers stay put, while <em>variables</em> can change</h2>
+        <p class="prose">
+          Every algebraic puzzle is built from two kinds of pieces: numbers whose value never changes, and letter symbols whose value can vary from one problem to the next.
+        </p>
+      </div>
+
+      <div class="concept-grid-asym">
+        <article class="card card-sky">
+          <span class="tag-sky">Constant (अचल)</span>
+          <h3 class="card-title">Always keeps the exact same value</h3>
+          <div class="concept-figure" aria-hidden="true">
+            <div class="token-block token-constant">
+              <span>5</span>
+              <span class="token-sub">Fixed</span>
+            </div>
+            <div class="token-block token-constant">
+              <span>36</span>
+              <span class="token-sub">Fixed</span>
+            </div>
+          </div>
+          <p class="prose">
+            A <strong>constant</strong> is a plain number. Whether you count apples today or tomorrow, <strong>5</strong> is always 5 and <strong>36</strong> is always 36.
+          </p>
+          <p class="muted-prose">
+            <strong>Example:</strong> A week always has <strong>7</strong> days. That number is constant.
+          </p>
+        </article>
+
+        <article class="card card-grape">
+          <span class="tag">Variable (चलन)</span>
+          <h3 class="card-title">A letter holding a changing or mystery number</h3>
+          <div class="concept-figure" aria-hidden="true">
+            <div class="token-block token-variable">
+              <span>x</span>
+              <span class="token-sub">Changes</span>
+            </div>
+            <div class="token-block token-variable">
+              <span>y</span>
+              <span class="token-sub">Mystery</span>
+            </div>
+            <div class="token-block token-variable">
+              <span>a</span>
+              <span class="token-sub">Unknown</span>
+            </div>
+          </div>
+          <p class="prose">
+            A <strong>variable</strong> is a letter like <strong>x</strong>, <strong>y</strong>, or <strong>a</strong> used when a quantity can change or is not yet known.
+          </p>
+          <p class="muted-prose">
+            <strong>Example:</strong> Pemba has <strong>Rs. x</strong> in his pocket. Ram Naresh has Rs. 5 more than Pemba, which we write as <strong>x + 5</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Variable Changer -->
+      <div class="interactive-lab-bar">
+        <div class="slider-field">
+          <div class="slider-label-row">
+            <label for="var-demo-slider" class="card-title">Slide Pemba’s money (x)</label>
+            <span class="pill-value" id="var-demo-readout">x = 4</span>
+          </div>
+          <input type="range" id="var-demo-slider" min="1" max="15" value="4" oninput="updateVarDemo(this.value)">
+          <p class="muted-prose">
+            Notice that the constant <strong>5</strong> never moves, while <strong>x</strong> and <strong>x + 5</strong> change together!
+          </p>
+        </div>
+
+        <div class="live-compare-grid">
+          <div class="compare-tile">
+            <span class="kicker">Constant (अचल)</span>
+            <span class="compare-number" style="color: var(--on-surface);">5</span>
+            <span class="muted-prose">Never changes</span>
+          </div>
+          <div class="compare-tile">
+            <span class="kicker">Pemba’s Rs. (x)</span>
+            <span class="compare-number" id="demo-pemba-val" style="color: var(--secondary);">4</span>
+            <span class="muted-prose">Variable (चलन)</span>
+          </div>
+          <div class="compare-tile">
+            <span class="kicker">Ram Naresh (x + 5)</span>
+            <span class="compare-number" id="demo-ram-val" style="color: var(--primary);">9</span>
+            <span class="muted-prose" id="demo-ram-math">4 + 5 = 9</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ALGEBRAIC EXPRESSIONS -->
+    <section id="sec-expressions" class="section-block reveal">
+      <div class="section-head">
+        <span class="tag">Part 2 • बीजीय व्यञ्जक</span>
+        <h2 class="section-title">Algebraic expressions combine terms with <em>+</em> or <em>−</em></h2>
+        <p class="prose">
+          When you connect constants and variables with operations like addition or multiplication, you build an <strong>algebraic expression</strong>. Let’s take apart <strong>4x + 36</strong> from the Grade 4 model questions.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="card">
+          <span class="badge">Term (पद)</span>
+          <h3 class="card-title">Each separate chunk</h3>
+          <p class="prose">
+            <strong>Terms</strong> are the pieces separated by <strong>+</strong> or <strong>−</strong> signs. In <strong>4x + 36</strong>, there are <strong>2 terms</strong>: <strong>4x</strong> and <strong>36</strong>.
+          </p>
+        </article>
+
+        <article class="card card-sky">
+          <span class="tag-sky">Coefficient (गुणांक)</span>
+          <h3 class="card-title">The number in front of x</h3>
+          <p class="prose">
+            <strong>4x</strong> means <strong>4 × x</strong>. The number <strong>4</strong> multiplying the variable is called the <strong>coefficient</strong> of x.
+          </p>
+        </article>
+
+        <article class="card card-grape">
+          <span class="tag">No Equals Sign</span>
+          <h3 class="card-title">An expression is not an equation</h3>
+          <p class="prose">
+            An expression like <strong>4x + 36</strong> has no <strong>=</strong> sign. Its value depends on what number you plug in for <strong>x</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Expression Anatomy Explorer -->
+      <div class="anatomy-card">
+        <div class="quiz-header-bar">
+          <div>
+            <p class="kicker">Interactive Expression Anatomy</p>
+            <h3 class="card-title">Click any block to inspect its algebra name</h3>
+          </div>
+          <div class="chip-row" role="group" aria-label="Choose an expression">
+            <button type="button" class="chip is-active" id="expr-chip-0" onclick="selectExprPreset(0)">4x + 36</button>
+            <button type="button" class="chip" id="expr-chip-1" onclick="selectExprPreset(1)">3x + 5</button>
+            <button type="button" class="chip" id="expr-chip-2" onclick="selectExprPreset(2)">2y + 10</button>
+            <button type="button" class="chip" id="expr-chip-3" onclick="selectExprPreset(3)">5a</button>
+          </div>
+        </div>
+
+        <div class="anatomy-stage">
+          <div class="expr-builder" id="expr-blocks" aria-live="polite"></div>
+
+          <div class="anatomy-detail" id="anatomy-detail">
+            <span class="badge" id="detail-badge">Coefficient</span>
+            <h4 class="card-title" id="detail-title">4 is the coefficient</h4>
+            <p class="prose" id="detail-desc">
+              It tells you how many times the variable x is multiplied: 4x means x + x + x + x.
+            </p>
+            <p class="muted-prose" id="detail-terms-summary">
+              Total terms: 2 (Binomial)
+            </p>
+          </div>
+        </div>
+
+        <div class="eval-strip">
+          <div>
+            <span class="kicker">Evaluate Expression</span>
+            <div class="card-title num-tabular" id="eval-output">If x = 2, then 4(2) + 36 = 44</div>
+          </div>
+          <div class="pan-btn-row">
+            <button type="button" class="btn btn-soft btn-compact" onclick="stepExprVal(-1)" aria-label="Decrease variable value">− 1</button>
+            <span class="pill-value" id="eval-var-pill">x = 2</span>
+            <button type="button" class="btn btn-soft btn-compact" onclick="stepExprVal(1)" aria-label="Increase variable value">+ 1</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SIMPLE LINEAR EQUATIONS & INTERACTIVE BALANCE SCALE -->
+    <section id="sec-scale" class="section-block reveal">
+      <div class="section-head">
+        <span class="tag">Part 3 • सरल समीकरण</span>
+        <h2 class="section-title">A simple equation works just like a <em>balanced scale</em></h2>
+        <p class="prose">
+          When two expressions are connected by an equals sign (<strong>=</strong>), like <strong>x + 3 = 8</strong> or <strong>3x = 15</strong>, you have a <strong>simple linear equation</strong>. Both pans must hold the exact same total weight to stay level!
+        </p>
+      </div>
+
+      <div class="playground-shell">
+        <div class="quiz-header-bar">
+          <div>
+            <p class="kicker">HTML5 Balance Scale Playground</p>
+            <h3 class="card-title">Drag blocks onto the pans or slide x to balance the equation</h3>
+          </div>
+          <button type="button" class="btn btn-soft btn-compact" onclick="resetScalePreset()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Reset Current Scale
+          </button>
+        </div>
+
+        <!-- Equation Presets -->
+        <div class="chip-row" role="group" aria-label="Equation challenges">
+          <button type="button" class="chip is-active" id="scale-preset-0" onclick="loadScalePreset(0)">x + 3 = 8</button>
+          <button type="button" class="chip" id="scale-preset-1" onclick="loadScalePreset(1)">3x = 15</button>
+          <button type="button" class="chip" id="scale-preset-2" onclick="loadScalePreset(2)">2x + 4 = 10</button>
+          <button type="button" class="chip" id="scale-preset-3" onclick="loadScalePreset(3)">x + 5 = 12</button>
+          <button type="button" class="chip" id="scale-preset-4" onclick="loadScalePreset(4)">2x + 5 = 35</button>
+          <button type="button" class="chip" id="scale-preset-5" onclick="loadScalePreset(5)">Free Sandbox</button>
+        </div>
+
+        <!-- Challenge Goal Banner -->
+        <div class="goal-banner">
+          <div>
+            <span class="kicker" id="scale-goal-kicker">Challenge 1</span>
+            <div class="card-title" id="scale-goal-text">Find the value of x that balances x + 3 = 8!</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-compact" id="toggle-mystery-btn" onclick="toggleRevealX()">
+            <i data-lucide="eye" aria-hidden="true"></i>
+            <span>Hide Test Weight on x</span>
+          </button>
+        </div>
+
+        <!-- Live Equation HUD -->
+        <div class="equation-hud" aria-live="polite">
+          <div class="pan-readout">
+            <span class="kicker">Left Pan (LHS)</span>
+            <span class="pan-expr" id="hud-lhs-expr">x + 3</span>
+            <span class="pan-total" id="hud-lhs-weight">Total weight: 4</span>
+          </div>
+          <div class="balance-status-pill status-tilted" id="hud-status">
+            Tilted Right (4 &lt; 8)
+          </div>
+          <div class="pan-readout pan-readout-right">
+            <span class="kicker">Right Pan (RHS)</span>
+            <span class="pan-expr" id="hud-rhs-expr">8</span>
+            <span class="pan-total" id="hud-rhs-weight">Total weight: 8</span>
+          </div>
+        </div>
+
+        <!-- Interactive HTML5 Canvas -->
+        <div class="canvas-container" id="scale-canvas-wrap">
+          <canvas id="balance-canvas" aria-label="Interactive algebra balance scale canvas"></canvas>
+        </div>
+
+        <!-- Accessible Controls & Fair Algebra Moves -->
+        <div class="controls-split">
+          <div class="control-panel">
+            <div class="slider-label-row">
+              <label for="x-value-slider" class="card-title">Test what number x equals</label>
+              <span class="pill-value" id="x-slider-badge">x = 1</span>
+            </div>
+            <input type="range" id="x-value-slider" min="1" max="20" value="1" oninput="setTestX(this.value)">
+            <p class="muted-prose" id="x-hint-text">
+              Slide <strong>x</strong> until the Left Pan and Right Pan weigh the exact same!
+            </p>
+            <div>
+              <p class="kicker" style="margin-bottom: var(--space-xs);">Fair Balance Moves (Do to BOTH sides!)</p>
+              <div class="pan-btn-row">
+                <button type="button" class="btn btn-primary btn-compact" id="btn-sub-1" onclick="applyBothSides('sub1')">− 1 both sides</button>
+                <button type="button" class="btn btn-primary btn-compact" id="btn-sub-5" onclick="applyBothSides('sub5')">− 5 both sides</button>
+                <button type="button" class="btn btn-secondary btn-compact" id="btn-sub-x" onclick="applyBothSides('subx')">− x both sides</button>
+                <button type="button" class="btn btn-sky btn-compact" id="btn-div-2" onclick="applyBothSides('div2')">÷ 2 both sides</button>
+                <button type="button" class="btn btn-sky btn-compact" id="btn-div-3" onclick="applyBothSides('div3')">÷ 3 both sides</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <p class="card-title">Tap to add or remove blocks</p>
+            <div>
+              <p class="kicker" style="margin-bottom: var(--space-xs);">Left Pan (LHS)</p>
+              <div class="pan-btn-row">
+                <button type="button" class="btn btn-secondary btn-compact" onclick="addPanBlock('left', 'x')">+ x</button>
+                <button type="button" class="btn btn-sky btn-compact" onclick="addPanBlock('left', '5')">+ 5</button>
+                <button type="button" class="btn btn-primary btn-compact" onclick="addPanBlock('left', '1')">+ 1</button>
+                <button type="button" class="btn btn-soft btn-compact" onclick="removePanLast('left')">Undo Left</button>
+              </div>
+            </div>
+            <div>
+              <p class="kicker" style="margin-bottom: var(--space-xs);">Right Pan (RHS)</p>
+              <div class="pan-btn-row">
+                <button type="button" class="btn btn-secondary btn-compact" onclick="addPanBlock('right', 'x')">+ x</button>
+                <button type="button" class="btn btn-sky btn-compact" onclick="addPanBlock('right', '5')">+ 5</button>
+                <button type="button" class="btn btn-primary btn-compact" onclick="addPanBlock('right', '1')">+ 1</button>
+                <button type="button" class="btn btn-soft btn-compact" onclick="removePanLast('right')">Undo Right</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SELF-GRADING QUIZ -->
+    <section id="sec-quiz" class="section-block reveal">
+      <div class="section-head">
+        <span class="tag">Part 4 • Self-Check Quiz</span>
+        <h2 class="section-title">Test your algebra skills with <em>instant</em> feedback</h2>
+        <p class="prose">
+          Answer all 8 Grade 4 algebra questions below. Every answer checks itself right away and reveals a step-by-step explanation.
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-header-bar">
+          <div>
+            <p class="kicker">Progress &amp; Score</p>
+            <h3 class="card-title num-tabular" id="quiz-score-heading">0 of 8 answered • 0 correct</h3>
+          </div>
+          <button type="button" class="btn btn-soft btn-compact" id="quiz-reset-btn" onclick="handleResetQuiz(this)">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>Reset Quiz</span>
+          </button>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-label="Quiz completion" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="quiz-progress-bar">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-list" id="quiz-container"></div>
+
+        <div class="quiz-summary" id="quiz-summary" hidden>
+          <div>
+            <span class="badge" id="summary-badge">Quiz Complete</span>
+            <h3 class="card-title" id="summary-title">Awesome effort!</h3>
+            <p class="prose" id="summary-desc"></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="jumpToSection('sec-scale')">
+            Try Another Balance Puzzle
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <p class="muted-prose">
+        Aligned with Nepal Grade 4 Mathematics Curriculum — Chapter 15: Algebra (चलन र अचल, बीजीय व्यञ्जक, सरल समीकरण) and Grade 4–5 Specification Grid Model Questions (2080).
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const appState = {
+      varDemoX: 4,
+      exprPresetIndex: 0,
+      exprSelectedPart: 0,
+      exprEvalX: 2,
+      scalePresetIndex: 0,
+      testX: 1,
+      revealX: true,
+      leftBlocks: ['x', '1', '1', '1'],
+      rightBlocks: ['5', '1', '1', '1'],
+      balancedHistory: [],
+      quizAnswers: {}
+    };
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveProgress() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            varDemoX: appState.varDemoX,
+            exprPresetIndex: appState.exprPresetIndex,
+            exprEvalX: appState.exprEvalX,
+            scalePresetIndex: appState.scalePresetIndex,
+            testX: appState.testX,
+            leftBlocks: appState.leftBlocks,
+            rightBlocks: appState.rightBlocks,
+            balancedHistory: appState.balancedHistory,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          // Graceful fallback if sandbox rejects transient write
+        }
+      }
+    }
+
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: CONSTANTS VS VARIABLES DEMO
+    // =========================================================================
+    function updateVarDemo(val) {
+      const num = parseInt(val, 10) || 1;
+      appState.varDemoX = num;
+      const readout = document.getElementById('var-demo-readout');
+      const pembaEl = document.getElementById('demo-pemba-val');
+      const ramEl = document.getElementById('demo-ram-val');
+      const ramMathEl = document.getElementById('demo-ram-math');
+
+      if (readout) readout.textContent = `x = ${num}`;
+      if (pembaEl) pembaEl.textContent = `${num}`;
+      if (ramEl) ramEl.textContent = `${num + 5}`;
+      if (ramMathEl) ramMathEl.textContent = `${num} + 5 = ${num + 5}`;
+      saveProgress();
+    }
+
+    // =========================================================================
+    // SECTION 2: ALGEBRAIC EXPRESSIONS ANATOMY
+    // =========================================================================
+    const EXPR_PRESETS = [
+      {
+        label: `4x + 36`,
+        varName: `x`,
+        coeff: 4,
+        constant: 36,
+        termsCount: 2,
+        termsType: `Binomial (2 terms: 4x and 36)`,
+        parts: [
+          {
+            text: `4`,
+            caption: `Coeff`,
+            cls: `part-coeff`,
+            badge: `Coefficient (गुणांक)`,
+            title: `4 is the coefficient of x`,
+            desc: `The number 4 sits right in front of x and multiplies it. So 4x means 4 × x.`
+          },
+          {
+            text: `x`,
+            caption: `Var`,
+            cls: `part-var`,
+            badge: `Variable (चलन)`,
+            title: `x is the variable`,
+            desc: `x is a letter standing in for an unknown number. Changing x changes the value of 4x.`
+          },
+          {
+            text: `+`,
+            caption: `Op`,
+            cls: `part-op`,
+            badge: `Operator`,
+            title: `+ separates the two terms`,
+            desc: `Plus (+) or minus (−) signs divide an algebraic expression into separate terms.`
+          },
+          {
+            text: `36`,
+            caption: `Const`,
+            cls: `part-const`,
+            badge: `Constant Term (अचल)`,
+            title: `36 is the constant term`,
+            desc: `36 has no variable beside it, so it always stays 36.`
+          }
+        ]
+      },
+      {
+        label: `3x + 5`,
+        varName: `x`,
+        coeff: 3,
+        constant: 5,
+        termsCount: 2,
+        termsType: `Binomial (2 terms: 3x and 5)`,
+        parts: [
+          {
+            text: `3`,
+            caption: `Coeff`,
+            cls: `part-coeff`,
+            badge: `Coefficient (गुणांक)`,
+            title: `3 is the coefficient of x`,
+            desc: `3 multiplies x, meaning 3 groups of x (x + x + x).`
+          },
+          {
+            text: `x`,
+            caption: `Var`,
+            cls: `part-var`,
+            badge: `Variable (चलन)`,
+            title: `x is the variable`,
+            desc: `x can take any number value you choose to test.`
+          },
+          {
+            text: `+`,
+            caption: `Op`,
+            cls: `part-op`,
+            badge: `Operator`,
+            title: `+ joins the two terms`,
+            desc: `Because there is one + sign, there is one term before it (3x) and one after it (5).`
+          },
+          {
+            text: `5`,
+            caption: `Const`,
+            cls: `part-const`,
+            badge: `Constant Term (अचल)`,
+            title: `5 is the constant term`,
+            desc: `5 stays fixed at 5 no matter what number x equals.`
+          }
+        ]
+      },
+      {
+        label: `2y + 10`,
+        varName: `y`,
+        coeff: 2,
+        constant: 10,
+        termsCount: 2,
+        termsType: `Binomial (2 terms: 2y and 10)`,
+        parts: [
+          {
+            text: `2`,
+            caption: `Coeff`,
+            cls: `part-coeff`,
+            badge: `Coefficient (गुणांक)`,
+            title: `2 is the coefficient of y`,
+            desc: `2 multiplies the variable y, so 2y means 2 × y.`
+          },
+          {
+            text: `y`,
+            caption: `Var`,
+            cls: `part-var`,
+            badge: `Variable (चलन)`,
+            title: `y is the variable`,
+            desc: `Variables do not have to be x! Any letter like y, a, or n can be a variable.`
+          },
+          {
+            text: `+`,
+            caption: `Op`,
+            cls: `part-op`,
+            badge: `Operator`,
+            title: `+ separates 2y and 10`,
+            desc: `This addition sign splits the expression into 2 separate terms.`
+          },
+          {
+            text: `10`,
+            caption: `Const`,
+            cls: `part-const`,
+            badge: `Constant Term (अचल)`,
+            title: `10 is the constant term`,
+            desc: `10 is a plain number with no letter attached.`
+          }
+        ]
+      },
+      {
+        label: `5a`,
+        varName: `a`,
+        coeff: 5,
+        constant: 0,
+        termsCount: 1,
+        termsType: `Monomial (1 single term: 5a)`,
+        parts: [
+          {
+            text: `5`,
+            caption: `Coeff`,
+            cls: `part-coeff`,
+            badge: `Coefficient (गुणांक)`,
+            title: `5 is the coefficient of a`,
+            desc: `There is no + or − sign here, so 5a is a single term with coefficient 5.`
+          },
+          {
+            text: `a`,
+            caption: `Var`,
+            cls: `part-var`,
+            badge: `Variable (चलन)`,
+            title: `a is the variable`,
+            desc: `5a means 5 × a. If a = 2, then 5a = 10.`
+          }
+        ]
+      }
+    ];
+
+    function renderExprExplorer() {
+      const preset = EXPR_PRESETS[appState.exprPresetIndex] || EXPR_PRESETS[0];
+      const blocksWrap = document.getElementById('expr-blocks');
+      if (!blocksWrap) return;
+
+      EXPR_PRESETS.forEach((_, idx) => {
+        const chip = document.getElementById(`expr-chip-${idx}`);
+        if (chip) chip.classList.toggle('is-active', idx === appState.exprPresetIndex);
+      });
+
+      if (appState.exprSelectedPart >= preset.parts.length) {
+        appState.exprSelectedPart = 0;
+      }
+
+      blocksWrap.innerHTML = preset.parts.map((part, idx) => {
+        const selectedCls = idx === appState.exprSelectedPart ? 'is-selected' : '';
+        return `<button type="button" class="expr-part-btn ${part.cls} ${selectedCls}" onclick="selectExprPart(${idx})">
+          <span>${part.text}</span>
+          <span class="part-caption">${part.caption}</span>
+        </button>`;
+      }).join('');
+
+      const activePart = preset.parts[appState.exprSelectedPart];
+      const badgeEl = document.getElementById('detail-badge');
+      const titleEl = document.getElementById('detail-title');
+      const descEl = document.getElementById('detail-desc');
+      const termsEl = document.getElementById('detail-terms-summary');
+
+      if (badgeEl) badgeEl.textContent = activePart.badge;
+      if (titleEl) titleEl.textContent = activePart.title;
+      if (descEl) descEl.textContent = activePart.desc;
+      if (termsEl) termsEl.textContent = `Total terms: ${preset.termsType}`;
+
+      const val = appState.exprEvalX;
+      const total = preset.coeff * val + preset.constant;
+      const evalPill = document.getElementById('eval-var-pill');
+      const evalOut = document.getElementById('eval-output');
+      if (evalPill) evalPill.textContent = `${preset.varName} = ${val}`;
+      if (evalOut) {
+        if (preset.constant > 0) {
+          evalOut.textContent = `If ${preset.varName} = ${val}, then ${preset.coeff}(${val}) + ${preset.constant} = ${total}`;
+        } else {
+          evalOut.textContent = `If ${preset.varName} = ${val}, then ${preset.coeff}(${val}) = ${total}`;
+        }
+      }
+    }
+
+    function selectExprPreset(idx) {
+      appState.exprPresetIndex = idx;
+      appState.exprSelectedPart = 0;
+      renderExprExplorer();
+      saveProgress();
+    }
+
+    function selectExprPart(idx) {
+      appState.exprSelectedPart = idx;
+      renderExprExplorer();
+    }
+
+    function stepExprVal(delta) {
+      const next = Math.max(1, Math.min(12, appState.exprEvalX + delta));
+      appState.exprEvalX = next;
+      renderExprExplorer();
+      saveProgress();
+    }
+
+    // =========================================================================
+    // SECTION 3: INTERACTIVE HTML5 BALANCE SCALE CANVAS
+    // =========================================================================
+    const SCALE_PRESETS = [
+      {
+        id: `x3_8`,
+        title: `x + 3 = 8`,
+        goal: `Find the value of x that balances x + 3 = 8!`,
+        left: [`x`, `1`, `1`, `1`],
+        right: [`5`, `1`, `1`, `1`],
+        startX: 1,
+        targetX: 5
+      },
+      {
+        id: `3x_15`,
+        title: `3x = 15`,
+        goal: `3 mystery boxes equal 15! What does one x weigh?`,
+        left: [`x`, `x`, `x`],
+        right: [`5`, `5`, `5`],
+        startX: 2,
+        targetX: 5
+      },
+      {
+        id: `2x4_10`,
+        title: `2x + 4 = 10`,
+        goal: `Use "− 1 both sides" or slide x to solve 2x + 4 = 10!`,
+        left: [`x`, `x`, `1`, `1`, `1`, `1`],
+        right: [`5`, `5`],
+        startX: 1,
+        targetX: 3
+      },
+      {
+        id: `x5_12`,
+        title: `x + 5 = 12`,
+        goal: `Subtract 5 from both sides or slide x to balance x + 5 = 12!`,
+        left: [`x`, `5`],
+        right: [`5`, `5`, `1`, `1`],
+        startX: 3,
+        targetX: 7
+      },
+      {
+        id: `2x5_35`,
+        title: `2x + 5 = 35`,
+        goal: `Pemba (x) & Ram Naresh (x + 5) have Rs. 35 total! Solve 2x + 5 = 35.`,
+        left: [`x`, `x`, `5`],
+        right: [`5`, `5`, `5`, `5`, `5`, `5`, `5`],
+        startX: 10,
+        targetX: 15
+      },
+      {
+        id: `sandbox`,
+        title: `Free Sandbox`,
+        goal: `Drag blocks onto either pan to invent and test your own equations!`,
+        left: [`x`, `1`],
+        right: [`5`],
+        startX: 4,
+        targetX: null
+      }
+    ];
+
+    // Canvas interaction & physics state
+    let currentAngle = 0;
+    let targetAngle = 0;
+    let scaleRafId = null;
+    let dragState = null; // { type, fromSide, fromIndex, x, y }
+    let hoverPan = null;  // 'left' | 'right' | null
+    let panHitBoxes = { left: null, right: null, leftItems: [], rightItems: [], trayItems: [] };
+
+    function blockWeight(type, xVal) {
+      if (type === 'x') return xVal;
+      return parseInt(type, 10) || 0;
+    }
+
+    function countBlocks(arr) {
+      let xCount = 0;
+      let constSum = 0;
+      arr.forEach(t => {
+        if (t === 'x') xCount += 1;
+        else constSum += parseInt(t, 10) || 0;
+      });
+      return { xCount, constSum };
+    }
+
+    function formatSideExpr(arr) {
+      const { xCount, constSum } = countBlocks(arr);
+      if (xCount === 0 && constSum === 0) return `0`;
+      const parts = [];
+      if (xCount === 1) parts.push(`x`);
+      else if (xCount > 1) parts.push(`${xCount}x`);
+      if (constSum > 0) parts.push(`${constSum}`);
+      return parts.join(` + `);
+    }
+
+    function computePanWeight(arr, xVal) {
+      return arr.reduce((sum, t) => sum + blockWeight(t, xVal), 0);
+    }
+
+    function updateScaleUI() {
+      const leftW = computePanWeight(appState.leftBlocks, appState.testX);
+      const rightW = computePanWeight(appState.rightBlocks, appState.testX);
+      const leftExpr = formatSideExpr(appState.leftBlocks);
+      const rightExpr = formatSideExpr(appState.rightBlocks);
+
+      const lhsExprEl = document.getElementById('hud-lhs-expr');
+      const rhsExprEl = document.getElementById('hud-rhs-expr');
+      const lhsWeightEl = document.getElementById('hud-lhs-weight');
+      const rhsWeightEl = document.getElementById('hud-rhs-weight');
+      const statusEl = document.getElementById('hud-status');
+      const sliderEl = document.getElementById('x-value-slider');
+      const sliderBadge = document.getElementById('x-slider-badge');
+      const statBalancedEl = document.getElementById('stat-balanced');
+
+      if (lhsExprEl) lhsExprEl.textContent = leftExpr;
+      if (rhsExprEl) rhsExprEl.textContent = rightExpr;
+      if (lhsWeightEl) lhsWeightEl.textContent = `Total weight: ${leftW}`;
+      if (rhsWeightEl) rhsWeightEl.textContent = `Total weight: ${rightW}`;
+      if (sliderEl) sliderEl.value = appState.testX;
+      if (sliderBadge) sliderBadge.textContent = `x = ${appState.testX}`;
+
+      const hasBlocks = appState.leftBlocks.length > 0 || appState.rightBlocks.length > 0;
+      const isBalanced = hasBlocks && leftW === rightW;
+
+      if (statusEl) {
+        statusEl.className = 'balance-status-pill';
+        if (leftW === rightW && hasBlocks) {
+          statusEl.classList.add('status-balanced');
+          statusEl.textContent = `Balanced! (${leftW} = ${rightW})`;
+        } else if (!hasBlocks) {
+          statusEl.classList.add('status-tilted');
+          statusEl.textContent = `Add blocks to begin`;
+        } else if (leftW > rightW) {
+          statusEl.classList.add('status-tilted');
+          statusEl.textContent = `Tilted Left (${leftW} > ${rightW})`;
+        } else {
+          statusEl.classList.add('status-tilted');
+          statusEl.textContent = `Tilted Right (${leftW} < ${rightW})`;
+        }
+      }
+
+      // Record balanced preset achievement
+      const preset = SCALE_PRESETS[appState.scalePresetIndex];
+      const leftStats = countBlocks(appState.leftBlocks);
+      const rightStats = countBlocks(appState.rightBlocks);
+      const involvesVariable = leftStats.xCount > 0 || rightStats.xCount > 0;
+      if (isBalanced && involvesVariable && preset && !appState.balancedHistory.includes(preset.id)) {
+        appState.balancedHistory.push(preset.id);
+        saveProgress();
+      }
+      if (statBalancedEl) {
+        statBalancedEl.textContent = `${appState.balancedHistory.length}`;
+      }
+
+      // Enable/disable fair balance move buttons
+      const canSub1 = canSubtractConstant(appState.leftBlocks, 1) && canSubtractConstant(appState.rightBlocks, 1);
+      const canSub5 = canSubtractConstant(appState.leftBlocks, 5) && canSubtractConstant(appState.rightBlocks, 5);
+      const canSubX = appState.leftBlocks.includes('x') && appState.rightBlocks.includes('x');
+      const canDiv2 = canDivideBoth(2);
+      const canDiv3 = canDivideBoth(3);
+
+      setBtnDisabled('btn-sub-1', !canSub1);
+      setBtnDisabled('btn-sub-5', !canSub5);
+      setBtnDisabled('btn-sub-x', !canSubX);
+      setBtnDisabled('btn-div-2', !canDiv2);
+      setBtnDisabled('btn-div-3', !canDiv3);
+
+      // Compute target tilt angle in radians (-0.26 to +0.26)
+      const diff = rightW - leftW;
+      const clamped = Math.max(-12, Math.min(12, diff));
+      targetAngle = (clamped / 12) * 0.24;
+      startScaleAnimation();
+    }
+
+    function setBtnDisabled(id, disabled) {
+      const btn = document.getElementById(id);
+      if (btn) btn.disabled = disabled;
+    }
+
+    function canSubtractConstant(blocks, amount) {
+      const { constSum } = countBlocks(blocks);
+      return constSum >= amount;
+    }
+
+    function subtractConstant(blocks, amount) {
+      const { xCount, constSum } = countBlocks(blocks);
+      const nextConst = Math.max(0, constSum - amount);
+      return buildBlocksArray(xCount, nextConst);
+    }
+
+    function buildBlocksArray(xCount, constSum) {
+      const arr = [];
+      for (let i = 0; i < xCount; i++) arr.push('x');
+      let rem = constSum;
+      while (rem >= 5) {
+        arr.push('5');
+        rem -= 5;
+      }
+      while (rem >= 1) {
+        arr.push('1');
+        rem -= 1;
+      }
+      return arr;
+    }
+
+    function canDivideBoth(divisor) {
+      const l = countBlocks(appState.leftBlocks);
+      const r = countBlocks(appState.rightBlocks);
+      const nonEmpty = (l.xCount + l.constSum > 0) && (r.xCount + r.constSum > 0);
+      return nonEmpty &&
+        l.xCount % divisor === 0 &&
+        l.constSum % divisor === 0 &&
+        r.xCount % divisor === 0 &&
+        r.constSum % divisor === 0;
+    }
+
+    function applyBothSides(op) {
+      if (op === 'sub1') {
+        if (!canSubtractConstant(appState.leftBlocks, 1) || !canSubtractConstant(appState.rightBlocks, 1)) return;
+        appState.leftBlocks = subtractConstant(appState.leftBlocks, 1);
+        appState.rightBlocks = subtractConstant(appState.rightBlocks, 1);
+      } else if (op === 'sub5') {
+        if (!canSubtractConstant(appState.leftBlocks, 5) || !canSubtractConstant(appState.rightBlocks, 5)) return;
+        appState.leftBlocks = subtractConstant(appState.leftBlocks, 5);
+        appState.rightBlocks = subtractConstant(appState.rightBlocks, 5);
+      } else if (op === 'subx') {
+        const li = appState.leftBlocks.indexOf('x');
+        const ri = appState.rightBlocks.indexOf('x');
+        if (li === -1 || ri === -1) return;
+        appState.leftBlocks.splice(li, 1);
+        appState.rightBlocks.splice(ri, 1);
+      } else if (op === 'div2' || op === 'div3') {
+        const d = op === 'div2' ? 2 : 3;
+        if (!canDivideBoth(d)) return;
+        const l = countBlocks(appState.leftBlocks);
+        const r = countBlocks(appState.rightBlocks);
+        appState.leftBlocks = buildBlocksArray(l.xCount / d, l.constSum / d);
+        appState.rightBlocks = buildBlocksArray(r.xCount / d, r.constSum / d);
+      }
+      updateScaleUI();
+      saveProgress();
+    }
+
+    function loadScalePreset(idx) {
+      const preset = SCALE_PRESETS[idx] || SCALE_PRESETS[0];
+      appState.scalePresetIndex = idx;
+      appState.leftBlocks = preset.left.slice();
+      appState.rightBlocks = preset.right.slice();
+      appState.testX = preset.startX;
+
+      SCALE_PRESETS.forEach((_, i) => {
+        const chip = document.getElementById(`scale-preset-${i}`);
+        if (chip) chip.classList.toggle('is-active', i === idx);
+      });
+
+      const kicker = document.getElementById('scale-goal-kicker');
+      const goalText = document.getElementById('scale-goal-text');
+      if (kicker) kicker.textContent = idx === 5 ? `Free Sandbox` : `Challenge ${idx + 1}: ${preset.title}`;
+      if (goalText) goalText.textContent = preset.goal;
+
+      updateScaleUI();
+      saveProgress();
+    }
+
+    function resetScalePreset() {
+      loadScalePreset(appState.scalePresetIndex);
+    }
+
+    function setTestX(val) {
+      appState.testX = parseInt(val, 10) || 1;
+      updateScaleUI();
+      saveProgress();
+    }
+
+    function toggleRevealX() {
+      appState.revealX = !appState.revealX;
+      const btn = document.getElementById('toggle-mystery-btn');
+      if (btn) {
+        const span = btn.querySelector('span');
+        if (span) span.textContent = appState.revealX ? `Hide Test Weight on x` : `Show Test Weight on x`;
+      }
+      drawScaleCanvas();
+    }
+
+    function addPanBlock(side, type) {
+      const arr = side === 'left' ? appState.leftBlocks : appState.rightBlocks;
+      if (arr.length >= 16) return;
+      arr.push(type);
+      updateScaleUI();
+      saveProgress();
+    }
+
+    function removePanLast(side) {
+      const arr = side === 'left' ? appState.leftBlocks : appState.rightBlocks;
+      if (arr.length > 0) {
+        arr.pop();
+        updateScaleUI();
+        saveProgress();
+      }
+    }
+
+    // Canvas Rendering
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function drawBlockShape(ctx, type, x, y, w, h, showVal) {
+      const plum = getToken('--on-surface');
+      const white = getToken('--on-primary');
+      const pink = getToken('--primary');
+      const grape = getToken('--secondary');
+      const sky = getToken('--tertiary');
+
+      ctx.save();
+      drawRoundedRect(ctx, x, y, w, h, 10);
+      if (type === 'x') {
+        ctx.fillStyle = grape;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = white;
+        ctx.stroke();
+        ctx.fillStyle = white;
+        ctx.font = `900 ${Math.round(h * 0.48)}px "DM Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const label = showVal ? `x=${appState.testX}` : `x`;
+        if (showVal) ctx.font = `800 ${Math.round(h * 0.34)}px "DM Sans", sans-serif`;
+        ctx.fillText(label, x + w / 2, y + h / 2 + 1);
+      } else if (type === '5') {
+        ctx.fillStyle = sky;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = plum;
+        ctx.stroke();
+        ctx.fillStyle = plum;
+        ctx.font = `900 ${Math.round(h * 0.5)}px "DM Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`5`, x + w / 2, y + h / 2 + 1);
+      } else {
+        ctx.fillStyle = pink;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = white;
+        ctx.stroke();
+        ctx.fillStyle = white;
+        ctx.font = `900 ${Math.round(h * 0.5)}px "DM Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`1`, x + w / 2, y + h / 2 + 1);
+      }
+      ctx.restore();
+    }
+
+    function drawScaleCanvas() {
+      const canvas = document.getElementById('balance-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width === 0 || height === 0) return;
+
+      if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const plum = getToken('--on-surface');
+      const muted = getToken('--on-surface-variant');
+      const white = getToken('--surface-container-low');
+      const surface = getToken('--surface-container');
+      const outline = getToken('--outline-variant');
+      const pink = getToken('--primary');
+      const grape = getToken('--secondary');
+      const sky = getToken('--tertiary');
+      const positive = getToken('--positive');
+      const positiveTint = getToken('--positive-tint');
+
+      const leftW = computePanWeight(appState.leftBlocks, appState.testX);
+      const rightW = computePanWeight(appState.rightBlocks, appState.testX);
+      const hasBlocks = appState.leftBlocks.length > 0 || appState.rightBlocks.length > 0;
+      const isBalanced = hasBlocks && leftW === rightW;
+
+      // 1. Top Draggable Block Supply Tray
+      const trayH = 66;
+      const trayPad = 14;
+      drawRoundedRect(ctx, trayPad, 10, width - trayPad * 2, trayH, 16);
+      ctx.fillStyle = white;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = outline;
+      ctx.stroke();
+
+      ctx.fillStyle = muted;
+      ctx.font = `700 12px "DM Sans", sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const trayLabel = width < 520 ? `Drag blocks:` : `Drag blocks onto pans (click pan block to remove):`;
+      ctx.fillText(trayLabel, trayPad + 16, 10 + trayH / 2);
+
+      const trayTypes = ['x', '5', '1'];
+      const bw = 46;
+      const bh = 42;
+      const gap = 10;
+      const startTrayX = width - trayPad - 16 - (trayTypes.length * bw + (trayTypes.length - 1) * gap);
+      const trayY = 10 + (trayH - bh) / 2;
+
+      panHitBoxes.trayItems = [];
+      trayTypes.forEach((t, i) => {
+        const bx = startTrayX + i * (bw + gap);
+        drawBlockShape(ctx, t, bx, trayY, bw, bh, false);
+        panHitBoxes.trayItems.push({ type: t, x: bx, y: trayY, w: bw, h: bh });
+      });
+
+      // 2. Balance Stand & Fulcrum
+      const cx = width / 2;
+      const baseY = height - 24;
+      const pivotY = Math.max(152, height * 0.42);
+
+      // Base pedestal
+      drawRoundedRect(ctx, cx - 72, baseY - 14, 144, 16, 8);
+      ctx.fillStyle = plum;
+      ctx.fill();
+
+      // Pillar
+      drawRoundedRect(ctx, cx - 9, pivotY, 18, baseY - pivotY - 10, 8);
+      ctx.fillStyle = plum;
+      ctx.fill();
+
+      // Balanced celebratory aura behind pivot
+      if (isBalanced) {
+        ctx.beginPath();
+        ctx.arc(cx, pivotY, 34, 0, Math.PI * 2);
+        ctx.fillStyle = positiveTint;
+        ctx.fill();
+      }
+
+      // 3. Tilting Beam
+      const beamSpan = Math.min(width * 0.34, 240);
+      const leftAnchorX = cx - Math.cos(currentAngle) * beamSpan;
+      const leftAnchorY = pivotY - Math.sin(currentAngle) * beamSpan;
+      const rightAnchorX = cx + Math.cos(currentAngle) * beamSpan;
+      const rightAnchorY = pivotY + Math.sin(currentAngle) * beamSpan;
+
+      ctx.save();
+      ctx.translate(cx, pivotY);
+      ctx.rotate(currentAngle);
+      drawRoundedRect(ctx, -beamSpan - 12, -8, (beamSpan + 12) * 2, 16, 8);
+      ctx.fillStyle = isBalanced ? positive : grape;
+      ctx.fill();
+      ctx.restore();
+
+      // Pivot cap
+      ctx.beginPath();
+      ctx.arc(cx, pivotY, 14, 0, Math.PI * 2);
+      ctx.fillStyle = isBalanced ? positive : pink;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = white;
+      ctx.stroke();
+
+      // Equals or comparison badge on pivot
+      ctx.fillStyle = white;
+      ctx.font = `900 14px "DM Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const sign = leftW === rightW ? `=` : (leftW > rightW ? `>` : `<`);
+      ctx.fillText(sign, cx, pivotY + 1);
+
+      // 4. Hanging Pans
+      const panWidth = Math.min(width * 0.38, 210);
+      const ropeLen = Math.min(115, height * 0.28);
+
+      function drawPan(side, anchorX, anchorY, blocks) {
+        const panY = anchorY + ropeLen;
+        const panX = anchorX - panWidth / 2;
+
+        // Drop zone highlight when dragging
+        if (dragState && hoverPan === side) {
+          drawRoundedRect(ctx, panX - 10, panY - 108, panWidth + 20, 128, 18);
+          ctx.fillStyle = surface;
+          ctx.fill();
+          ctx.setLineDash([6, 6]);
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = side === 'left' ? grape : sky;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Support strings
+        ctx.beginPath();
+        ctx.moveTo(anchorX, anchorY);
+        ctx.lineTo(panX + 18, panY);
+        ctx.moveTo(anchorX, anchorY);
+        ctx.lineTo(panX + panWidth - 18, panY);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = muted;
+        ctx.stroke();
+
+        // Anchor dot
+        ctx.beginPath();
+        ctx.arc(anchorX, anchorY, 6, 0, Math.PI * 2);
+        ctx.fillStyle = white;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = plum;
+        ctx.stroke();
+
+        // Pan dish
+        drawRoundedRect(ctx, panX, panY, panWidth, 16, 8);
+        ctx.fillStyle = isBalanced ? positive : plum;
+        ctx.fill();
+
+        // Pan label beneath dish
+        ctx.fillStyle = muted;
+        ctx.font = `700 12px "DM Sans", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const label = side === 'left' ? `LHS: ${formatSideExpr(blocks)}` : `RHS: ${formatSideExpr(blocks)}`;
+        ctx.fillText(label, anchorX, panY + 22);
+
+        // Save pan hit zone (generous vertical zone above pan)
+        const hitBox = { x: panX - 14, y: panY - 125, w: panWidth + 28, h: 150 };
+        if (side === 'left') panHitBoxes.left = hitBox;
+        else panHitBoxes.right = hitBox;
+
+        // Draw blocks stacked neatly on pan
+        const itemHits = [];
+        const cols = Math.max(3, Math.floor((panWidth - 12) / 38));
+        const itemW = blocks.length > 8 ? 30 : 36;
+        const itemH = blocks.length > 8 ? 28 : 34;
+        const itemGap = 4;
+        const totalCols = Math.min(blocks.length, cols);
+
+        blocks.forEach((bType, idx) => {
+          const row = Math.floor(idx / cols);
+          const col = idx % cols;
+          const itemsInThisRow = Math.min(cols, blocks.length - row * cols);
+          const rowW = itemsInThisRow * itemW + (itemsInThisRow - 1) * itemGap;
+          const startX = anchorX - rowW / 2;
+          const bx = startX + col * (itemW + itemGap);
+          const by = panY - (row + 1) * (itemH + itemGap);
+          drawBlockShape(ctx, bType, bx, by, itemW, itemH, appState.revealX);
+          itemHits.push({ side, index: idx, type: bType, x: bx, y: by, w: itemW, h: itemH });
+        });
+
+        if (side === 'left') panHitBoxes.leftItems = itemHits;
+        else panHitBoxes.rightItems = itemHits;
+      }
+
+      drawPan('left', leftAnchorX, leftAnchorY, appState.leftBlocks);
+      drawPan('right', rightAnchorX, rightAnchorY, appState.rightBlocks);
+
+      // 5. Floating dragged block
+      if (dragState) {
+        drawBlockShape(ctx, dragState.type, dragState.x - 22, dragState.y - 20, 44, 40, false);
+      }
+
+      ctx.restore();
+    }
+
+    function startScaleAnimation() {
+      if (scaleRafId) cancelAnimationFrame(scaleRafId);
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        currentAngle = targetAngle;
+        drawScaleCanvas();
+        return;
+      }
+      function step() {
+        const diff = targetAngle - currentAngle;
+        if (Math.abs(diff) < 0.002) {
+          currentAngle = targetAngle;
+          drawScaleCanvas();
+          scaleRafId = null;
+          return;
+        }
+        currentAngle += diff * 0.16;
+        drawScaleCanvas();
+        scaleRafId = requestAnimationFrame(step);
+      }
+      scaleRafId = requestAnimationFrame(step);
+    }
+
+    function pointInBox(px, py, box) {
+      return box && px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
+    }
+
+    function initCanvasPointerEvents() {
+      const canvas = document.getElementById('balance-canvas');
+      if (!canvas) return;
+
+      function getCanvasCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const { x, y } = getCanvasCoords(e);
+
+        // Check tray items first
+        for (const item of panHitBoxes.trayItems) {
+          if (pointInBox(x, y, item)) {
+            dragState = { type: item.type, fromSide: null, fromIndex: -1, x, y, startX: x, startY: y };
+            canvas.setPointerCapture(e.pointerId);
+            drawScaleCanvas();
+            return;
+          }
+        }
+
+        // Check blocks on left or right pan
+        const allPanItems = [...panHitBoxes.leftItems, ...panHitBoxes.rightItems];
+        for (const item of allPanItems) {
+          if (pointInBox(x, y, item)) {
+            dragState = {
+              type: item.type,
+              fromSide: item.side,
+              fromIndex: item.index,
+              x,
+              y,
+              startX: x,
+              startY: y
+            };
+            canvas.setPointerCapture(e.pointerId);
+            drawScaleCanvas();
+            return;
+          }
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragState) return;
+        const { x, y } = getCanvasCoords(e);
+        dragState.x = x;
+        dragState.y = y;
+
+        if (pointInBox(x, y, panHitBoxes.left)) hoverPan = 'left';
+        else if (pointInBox(x, y, panHitBoxes.right)) hoverPan = 'right';
+        else hoverPan = null;
+
+        drawScaleCanvas();
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!dragState) return;
+        const { x, y } = getCanvasCoords(e);
+        const movedDist = Math.hypot(x - dragState.startX, y - dragState.startY);
+
+        if (dragState.fromSide !== null) {
+          // Was a pan block
+          if (movedDist < 8) {
+            // Simple click/tap removes the block
+            const arr = dragState.fromSide === 'left' ? appState.leftBlocks : appState.rightBlocks;
+            arr.splice(dragState.fromIndex, 1);
+          } else {
+            // Dragged somewhere
+            const srcArr = dragState.fromSide === 'left' ? appState.leftBlocks : appState.rightBlocks;
+            const removed = srcArr.splice(dragState.fromIndex, 1)[0];
+            if (pointInBox(x, y, panHitBoxes.left) && appState.leftBlocks.length < 16) {
+              appState.leftBlocks.push(removed);
+            } else if (pointInBox(x, y, panHitBoxes.right) && appState.rightBlocks.length < 16) {
+              appState.rightBlocks.push(removed);
+            }
+          }
+        } else {
+          // Came from top tray
+          if (pointInBox(x, y, panHitBoxes.left) && appState.leftBlocks.length < 16) {
+            appState.leftBlocks.push(dragState.type);
+          } else if (pointInBox(x, y, panHitBoxes.right) && appState.rightBlocks.length < 16) {
+            appState.rightBlocks.push(dragState.type);
+          } else if (movedDist < 8) {
+            // Quick tap on tray item adds to left pan by default? Better to place on left if left has fewer, or ignore; let's add to Left Pan if tap!
+            if (appState.leftBlocks.length < 16) {
+              appState.leftBlocks.push(dragState.type);
+            }
+          }
+        }
+
+        dragState = null;
+        hoverPan = null;
+        if (canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+        updateScaleUI();
+        saveProgress();
+      });
+
+      canvas.addEventListener('pointercancel', () => {
+        dragState = null;
+        hoverPan = null;
+        drawScaleCanvas();
+      });
+    }
+
+    // =========================================================================
+    // SECTION 4: INTERACTIVE SELF-GRADING QUIZ
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `Constants vs. Variables`,
+        prompt: `Which of the following is a constant (अचल) whose value never changes?`,
+        options: [`x`, `y`, `15`, `a`],
+        correctIndex: 2,
+        steps: `Step 1: Letters like x, y, and a are variables (चलन) because their values can change.\nStep 2: 15 is a plain number that always stays 15, so 15 is the constant.`
+      },
+      {
+        id: `q2`,
+        topic: `Variables in Daily Life`,
+        prompt: `Pemba has Rs. x in his bag. Which symbol stands for the unknown amount (variable)?`,
+        options: [`Rs.`, `x`, `Pemba`, `bag`],
+        correctIndex: 1,
+        steps: `Step 1: We do not know the exact amount of money Pemba has.\nStep 2: The letter x represents this unknown number, making x the variable (चलन).`
+      },
+      {
+        id: `q3`,
+        topic: `Counting Terms (Grade 4 Model Question)`,
+        prompt: `How many terms (पदहरू) are in the algebraic expression 4x + 36?`,
+        options: [`1 term`, `2 terms`, `3 terms`, `4 terms`],
+        correctIndex: 1,
+        steps: `Step 1: Plus (+) and minus (−) signs separate an expression into terms.\nStep 2: In 4x + 36, the first term is 4x and the second term is 36.\nStep 3: Therefore, 4x + 36 has 2 terms.`
+      },
+      {
+        id: `q4`,
+        topic: `Identifying Coefficients`,
+        prompt: `In the algebraic expression 4x + 36, what is the coefficient (गुणांक) of x?`,
+        options: [`x`, `36`, `4`, `40`],
+        correctIndex: 2,
+        steps: `Step 1: The coefficient is the number multiplying the variable.\nStep 2: Since 4x means 4 × x, the number 4 is the coefficient of x.`
+      },
+      {
+        id: `q5`,
+        topic: `Evaluating Expressions (Grade 4 Model Question)`,
+        prompt: `If x = 2, what is the value of 4x + 36?`,
+        options: [`38`, `42`, `44`, `72`],
+        correctIndex: 2,
+        steps: `Step 1: Replace x with 2 inside 4x + 36.\nStep 2: Multiply first: 4 × 2 = 8.\nStep 3: Add the constant: 8 + 36 = 44.`
+      },
+      {
+        id: `q6`,
+        topic: `Simple Linear Equations`,
+        prompt: `Solve the balanced equation x + 3 = 8. What number is x?`,
+        options: [`3`, `5`, `8`, `11`],
+        correctIndex: 1,
+        steps: `Step 1: Start with x + 3 = 8.\nStep 2: Subtract 3 from both sides to keep the scale balanced: x + 3 − 3 = 8 − 3.\nStep 3: That leaves x = 5. Check: 5 + 3 = 8!`
+      },
+      {
+        id: `q7`,
+        topic: `Multiplication Equations`,
+        prompt: `Three identical mystery boxes balance 15 unit weights (3x = 15). What does one x weigh?`,
+        options: [`3`, `5`, `12`, `45`],
+        correctIndex: 1,
+        steps: `Step 1: We have 3x = 15.\nStep 2: Divide both sides equally by 3: 3x ÷ 3 = 15 ÷ 3.\nStep 3: One box x = 5. Check: 3 × 5 = 15!`
+      },
+      {
+        id: `q8`,
+        topic: `Word Problem (Grade 4 Model Question)`,
+        prompt: `Pemba has Rs. x. Ram Naresh has Rs. 5 more than Pemba (x + 5). Together they have Rs. 35. Which equation matches this story?`,
+        options: [`x + 5 = 35`, `2x + 5 = 35`, `5x = 35`, `x − 5 = 35`],
+        correctIndex: 1,
+        steps: `Step 1: Pemba has x and Ram Naresh has x + 5.\nStep 2: Add them together: x + (x + 5) = 35.\nStep 3: Combine the two x's: 2x + 5 = 35. (Bonus: solving gives x = 15, so Pemba has Rs. 15 and Ram Naresh has Rs. 20!)`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === 'number';
+        if (isAnswered) {
+          answeredCount += 1;
+          if (chosen === q.correctIndex) correctCount += 1;
+        }
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let stateCls = '';
+          if (isAnswered) {
+            if (optIdx === q.correctIndex) stateCls = 'is-correct';
+            else if (optIdx === chosen) stateCls = 'is-wrong';
+          }
+          const disabledAttr = isAnswered ? 'disabled' : '';
+          return `<button type="button" class="option-btn ${stateCls}" ${disabledAttr} onclick="selectQuizOption('${q.id}', ${optIdx})">
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (isAnswered) {
+          const isRight = chosen === q.correctIndex;
+          const fbCls = isRight ? 'feedback-correct' : 'feedback-wrong';
+          const fbTitle = isRight
+            ? `Correct! Great job.`
+            : `Not quite — the right answer is ${letters[q.correctIndex]} (${q.options[q.correctIndex]}).`;
+          const stepsLines = q.steps.split('\n').map(line => `<div>${line}</div>`).join('');
+          feedbackHtml = `<div class="feedback-box ${fbCls}" aria-live="polite">
+            <strong>${fbTitle}</strong>
+            ${stepsLines}
+          </div>`;
+        }
+
+        return `<article class="quiz-card">
+          <div class="quiz-header-bar">
+            <span class="kicker">Question ${qIdx + 1} of ${QUIZ_QUESTIONS.length} • ${q.topic}</span>
+          </div>
+          <h4 class="card-title">${q.prompt}</h4>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+
+      const scoreHead = document.getElementById('quiz-score-heading');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const statQuiz = document.getElementById('stat-quiz');
+      const summaryEl = document.getElementById('quiz-summary');
+
+      if (scoreHead) {
+        scoreHead.textContent = `${answeredCount} of ${QUIZ_QUESTIONS.length} answered • ${correctCount} correct`;
+      }
+      if (progressBar) {
+        progressBar.setAttribute('aria-valuenow', String(answeredCount));
+      }
+      if (progressFill) {
+        const pct = Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100);
+        progressFill.style.width = `${pct}%`;
+      }
+      if (statQuiz) {
+        statQuiz.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      }
+
+      if (summaryEl) {
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          summaryEl.hidden = false;
+          const sTitle = document.getElementById('summary-title');
+          const sDesc = document.getElementById('summary-desc');
+          if (sTitle) {
+            sTitle.textContent = correctCount >= 7
+              ? `Algebra Star! You scored ${correctCount} out of ${QUIZ_QUESTIONS.length}.`
+              : `Good Practice! You scored ${correctCount} out of ${QUIZ_QUESTIONS.length}.`;
+          }
+          if (sDesc) {
+            sDesc.textContent = correctCount === 8
+              ? `You mastered constants, variables, expressions, and balanced linear equations!`
+              : `Review any step-by-step solutions above or test the equations on the Balance Scale Lab.`;
+          }
+        } else {
+          summaryEl.hidden = true;
+        }
+      }
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === 'number') return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveProgress();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      const span = btn.querySelector('span');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        if (span) span.textContent = `Click again to reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            if (span) span.textContent = `Reset Quiz`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      if (span) span.textContent = `Reset Quiz`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveProgress();
+    }
+
+    // =========================================================================
+    // SCROLL REVEALS & INITIALIZATION
+    // =========================================================================
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(el => observer.observe(el));
+    }
+
+    async function initApp() {
+      // Restore saved state if available
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.varDemoX === 'number') appState.varDemoX = saved.varDemoX;
+            if (typeof saved.exprPresetIndex === 'number') appState.exprPresetIndex = saved.exprPresetIndex;
+            if (typeof saved.exprEvalX === 'number') appState.exprEvalX = saved.exprEvalX;
+            if (typeof saved.scalePresetIndex === 'number') appState.scalePresetIndex = saved.scalePresetIndex;
+            if (typeof saved.testX === 'number') appState.testX = saved.testX;
+            if (Array.isArray(saved.leftBlocks)) appState.leftBlocks = saved.leftBlocks;
+            if (Array.isArray(saved.rightBlocks)) appState.rightBlocks = saved.rightBlocks;
+            if (Array.isArray(saved.balancedHistory)) appState.balancedHistory = saved.balancedHistory;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (err) {
+          // Proceed cleanly with defaults
+        }
+      }
+
+      // Sync UI from state
+      const demoSlider = document.getElementById('var-demo-slider');
+      if (demoSlider) demoSlider.value = appState.varDemoX;
+      updateVarDemo(appState.varDemoX);
+
+      renderExprExplorer();
+
+      // Sync scale preset labels without overwriting restored blocks
+      const preset = SCALE_PRESETS[appState.scalePresetIndex] || SCALE_PRESETS[0];
+      SCALE_PRESETS.forEach((_, i) => {
+        const chip = document.getElementById(`scale-preset-${i}`);
+        if (chip) chip.classList.toggle('is-active', i === appState.scalePresetIndex);
+      });
+      const kicker = document.getElementById('scale-goal-kicker');
+      const goalText = document.getElementById('scale-goal-text');
+      if (kicker) kicker.textContent = appState.scalePresetIndex === 5 ? `Free Sandbox` : `Challenge ${appState.scalePresetIndex + 1}: ${preset.title}`;
+      if (goalText) goalText.textContent = preset.goal;
+
+      initCanvasPointerEvents();
+      updateScaleUI();
+      window.addEventListener('resize', drawScaleCanvas);
+
+      renderQuiz();
+      initScrollReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
