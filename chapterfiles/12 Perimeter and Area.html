@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Chapter 12: Perimeter and Area — Grade 4 Mathematics</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #daf3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series, in order of use */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Semantic */
+      --positive: #137333;
+      --positive-container: #dff5e6;
+      --warning: #b45309;
+      --warning-container: #fef1d6;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+      --figure-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Component tokens */
+      --border-control: 2px solid var(--outline);
+      --border-focus: 2px solid var(--primary);
+      --focus-ring: 0 0 0 3px var(--focus);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+
+    .key-figure {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--figure-size);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .key-figure--pink { color: var(--primary); }
+    .key-figure--grape { color: var(--secondary); }
+
+    /* Cards & Panels */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-2xl) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card--sky { box-shadow: var(--shadow-sky); }
+    .card--grape { box-shadow: var(--shadow-grape); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .formula-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-soft[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Progress strip in Hero */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      width: 100%;
+      margin-top: var(--space-sm);
+    }
+
+    .progress-pill-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill--pink { background: var(--primary); }
+    .progress-fill--grape { background: var(--secondary); }
+
+    /* Concept Cards */
+    .concept-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+
+    .concept-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .mini-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .mini-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    .mini-readout {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      text-align: center;
+      min-height: 28px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Comparison strip */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .compare-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .compare-tile:hover { transform: var(--lift); }
+    .compare-tile[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+      outline: 2px solid var(--secondary);
+    }
+
+    /* Playground */
+    .playground-wrapper {
+      container-type: inline-size;
+    }
+
+    .playground-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (max-width: 780px) {
+      .playground-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+    }
+
+    #grid-canvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+      border-radius: var(--rounded);
+    }
+
+    .canvas-instruction {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .readout-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Slider + Number input rows */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .slider-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      width: 84px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: var(--border-control);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    input[type="number"]:focus {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .mission-box {
+      background: var(--tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mission-box.is-complete {
+      background: var(--positive-container);
+    }
+
+    /* Farmer Story Card */
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .story-layout { grid-template-columns: 1fr; }
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      opacity: 0.45;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .step-item.is-revealed {
+      opacity: 1;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Quiz & Stickers */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+
+    .quiz-diagram {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 120px;
+    }
+
+    .options-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+    }
+    .opt-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .opt-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .feedback-pill {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-pill--idle {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .feedback-pill--correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback-pill--hint {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Sticker Album */
+    .sticker-shelf {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sticker-slot {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      opacity: 0.55;
+      transition: transform var(--dur-long) var(--ease-bounce),
+                  opacity var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sticker-slot.is-unlocked {
+      opacity: 1;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      transform: scale(1.02);
+    }
+
+    .sticker-disc {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--rounded-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .sticker-slot.is-unlocked .sticker-disc {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .sticker-slot.is-unlocked:nth-child(3n+2) .sticker-disc {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .sticker-slot.is-unlocked:nth-child(3n+3) .sticker-disc {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .footer-note {
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      padding-bottom: var(--space-xl);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-panel {
+        padding: var(--space-lg);
+      }
+      .readout-pair {
+        grid-template-columns: 1fr;
+      }
+      .options-col {
+        grid-template-columns: 1fr;
+      }
+      #grid-canvas {
+        height: 290px;
+      }
+      .canvas-stage {
+        min-height: 290px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-panel">
+      <span class="badge">
+        <i data-lucide="ruler" width="14" height="14" aria-hidden="true"></i>
+        Grade 4 Mathematics · Chapter 12
+      </span>
+      <h1 class="display">Measure the <em>edge</em> and the inside</h1>
+      <p class="lede">
+        Every flat shape has two stories to tell. <strong>Perimeter</strong> measures the outer boundary you walk along, while <strong>Area</strong> counts the unit squares packed inside.
+      </p>
+
+      <div class="progress-strip" aria-label="Learning progress">
+        <div class="progress-pill-card">
+          <span class="label-voice">Concepts Tested</span>
+          <strong id="prog-concepts-text">0 of 2 explored</strong>
+          <div class="progress-track"><div class="progress-fill" id="prog-concepts-bar"></div></div>
+        </div>
+        <div class="progress-pill-card">
+          <span class="label-voice">Playground Builds</span>
+          <strong id="prog-builds-text">0 shapes measured</strong>
+          <div class="progress-track"><div class="progress-fill progress-fill--grape" id="prog-builds-bar"></div></div>
+        </div>
+        <div class="progress-pill-card">
+          <span class="label-voice">Stickers Earned</span>
+          <strong id="prog-stickers-text">0 of 6 unlocked</strong>
+          <div class="progress-track"><div class="progress-fill progress-fill--pink" id="prog-stickers-bar"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: INTERACTIVE CONCEPT CARDS -->
+    <section class="section-block reveal-item" aria-labelledby="sec-concepts-heading">
+      <div>
+        <h2 class="section-title" id="sec-concepts-heading">Two ways to measure a <em>shape</em></h2>
+        <p class="prose">
+          Test both ideas right here. Walk around the fence for perimeter, then snap unit tiles inside for area.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Concept Card 1: Perimeter -->
+        <article class="card concept-card" id="card-perimeter">
+          <div class="concept-header">
+            <div>
+              <span class="label-voice">Concept 1 · Boundary Length</span>
+              <h3 class="card-title">Perimeter: Walk the Outside</h3>
+            </div>
+            <span class="tag">Units (cm, m)</span>
+          </div>
+
+          <p class="prose">
+            Perimeter is the total distance around the outer edge of a closed figure. Imagine tying a ribbon around a book or putting a fence around a field.
+          </p>
+
+          <div class="mini-stage">
+            <div class="segmented" role="group" aria-label="Choose perimeter demo shape">
+              <button type="button" class="seg-btn" id="perim-shape-rect" aria-pressed="true" onclick="setPerimeterDemoShape('rect')">Rectangle 4×3</button>
+              <button type="button" class="seg-btn" id="perim-shape-sq" aria-pressed="false" onclick="setPerimeterDemoShape('square')">Square 3×3</button>
+            </div>
+
+            <svg id="svg-perim-demo" class="mini-svg" viewBox="0 0 260 190" role="img" aria-label="Interactive perimeter boundary diagram">
+              <g id="perim-svg-grid"></g>
+              <g id="perim-svg-edges"></g>
+              <g id="perim-svg-labels"></g>
+              <circle id="perim-walker" cx="50" cy="35" r="8" fill="var(--primary)" opacity="0"></circle>
+            </svg>
+
+            <div class="mini-readout" id="perim-demo-readout">
+              Click Walk the Boundary to trace all 4 sides!
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="animatePerimeterCard()">
+                <i data-lucide="footprints" width="18" height="18" aria-hidden="true"></i>
+                Walk the Boundary
+              </button>
+              <button type="button" class="btn btn-quiet" onclick="resetPerimeterCard()">Reset</button>
+            </div>
+          </div>
+
+          <div class="formula-pill">
+            <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+            <span id="perim-formula-text">Perimeter = 2 × (Length + Breadth)</span>
+          </div>
+        </article>
+
+        <!-- Concept Card 2: Area -->
+        <article class="card card--sky concept-card" id="card-area">
+          <div class="concept-header">
+            <div>
+              <span class="label-voice">Concept 2 · Unit Square Count</span>
+              <h3 class="card-title">Area: Cover the Inside</h3>
+            </div>
+            <span class="tag">Square Units (sq cm)</span>
+          </div>
+
+          <p class="prose">
+            Area tells us how much flat surface a shape covers. We measure it by counting how many <strong>1 × 1 unit squares</strong> fit neatly inside without overlapping.
+          </p>
+
+          <div class="mini-stage">
+            <div class="segmented" role="group" aria-label="Choose area demo shape">
+              <button type="button" class="seg-btn" id="area-shape-rect" aria-pressed="true" onclick="setAreaDemoShape('rect')">Rectangle 4×3</button>
+              <button type="button" class="seg-btn" id="area-shape-sq" aria-pressed="false" onclick="setAreaDemoShape('square')">Square 3×3</button>
+            </div>
+
+            <svg id="svg-area-demo" class="mini-svg" viewBox="0 0 260 190" role="img" aria-label="Interactive unit square area diagram">
+              <g id="area-svg-cells"></g>
+            </svg>
+
+            <div class="mini-readout" id="area-demo-readout">
+              0 of 12 unit squares filled — tap squares or click Fill!
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="animateAreaCard()">
+                <i data-lucide="grid-2x2" width="18" height="18" aria-hidden="true"></i>
+                Fill Unit Squares
+              </button>
+              <button type="button" class="btn btn-quiet" onclick="resetAreaCard()">Clear Tiles</button>
+            </div>
+          </div>
+
+          <div class="formula-pill">
+            <i data-lucide="layers" width="16" height="16" aria-hidden="true"></i>
+            <span id="area-formula-text">Area = Length × Breadth (rows × columns)</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Discovery Comparison Card -->
+      <article class="card card--grape">
+        <div class="concept-header">
+          <div>
+            <span class="label-voice">Big Idea Check</span>
+            <h3 class="card-title">Same 12-Unit Fence, Different Inside Space!</h3>
+          </div>
+          <span class="badge" id="compare-summary-badge">Perimeter = 12 units</span>
+        </div>
+        <p class="prose">
+          Even when three rectangles use the exact same <strong>12 units</strong> of fence, their areas change depending on how wide or skinny you make them. Click each shape to compare:
+        </p>
+
+        <div class="compare-grid" role="group" aria-label="Compare rectangles with perimeter 12">
+          <button type="button" class="compare-tile" id="cmp-btn-1" aria-pressed="true" onclick="selectCompareShape(1, 5)">
+            <svg width="160" height="72" viewBox="0 0 160 72" aria-hidden="true">
+              <rect x="20" y="22" width="120" height="24" rx="4" fill="var(--tertiary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+              <line x1="44" y1="22" x2="44" y2="46" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="68" y1="22" x2="68" y2="46" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="92" y1="22" x2="92" y2="46" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="116" y1="22" x2="116" y2="46" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+            </svg>
+            <strong>5 × 1 Skinny Strip</strong>
+            <span class="label-voice">P = 12 · Area = 5 sq units</span>
+          </button>
+
+          <button type="button" class="compare-tile" id="cmp-btn-2" aria-pressed="false" onclick="selectCompareShape(2, 4)">
+            <svg width="160" height="72" viewBox="0 0 160 72" aria-hidden="true">
+              <rect x="32" y="12" width="96" height="48" rx="4" fill="var(--tertiary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+              <line x1="56" y1="12" x2="56" y2="60" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="80" y1="12" x2="80" y2="60" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="104" y1="12" x2="104" y2="60" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="32" y1="36" x2="128" y2="36" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+            </svg>
+            <strong>4 × 2 Garden</strong>
+            <span class="label-voice">P = 12 · Area = 8 sq units</span>
+          </button>
+
+          <button type="button" class="compare-tile" id="cmp-btn-3" aria-pressed="false" onclick="selectCompareShape(3, 3)">
+            <svg width="160" height="72" viewBox="0 0 160 72" aria-hidden="true">
+              <rect x="44" y="4" width="66" height="64" rx="4" fill="var(--tertiary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+              <line x1="66" y1="4" x2="66" y2="68" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="88" y1="4" x2="88" y2="68" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="44" y1="25" x2="110" y2="25" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+              <line x1="44" y1="47" x2="110" y2="47" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+            </svg>
+            <strong>3 × 3 Square</strong>
+            <span class="label-voice">P = 12 · Area = 9 sq units</span>
+          </button>
+        </div>
+
+        <p class="prose" id="compare-insight-text">
+          A <strong>5 × 1</strong> rectangle has perimeter <strong>2 × (5 + 1) = 12 units</strong>, but only holds <strong>5 unit squares</strong> inside! Try clicking the 3 × 3 Square to see how much extra space it fits.
+        </p>
+      </article>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE HTML5 GRID CANVAS PLAYGROUND -->
+    <section class="section-block playground-wrapper reveal-item" aria-labelledby="sec-playground-heading">
+      <div>
+        <h2 class="section-title" id="sec-playground-heading">Build and measure on the <em>geoboard</em></h2>
+        <p class="prose">
+          Stretch shapes with dimension sliders, snap virtual rubber bands between pegs, or stamp individual unit tiles on the 14 × 10 grid to watch perimeter and area update live.
+        </p>
+      </div>
+
+      <div class="playground-layout">
+        <!-- Left: Canvas Card -->
+        <div class="card canvas-card">
+          <div class="canvas-toolbar">
+            <div class="segmented" role="group" aria-label="Playground mode">
+              <button type="button" class="seg-btn" id="mode-sliders" aria-pressed="true" onclick="setPlaygroundMode('sliders')">Sliders</button>
+              <button type="button" class="seg-btn" id="mode-rubber" aria-pressed="false" onclick="setPlaygroundMode('rubber')">Rubber Band</button>
+              <button type="button" class="seg-btn" id="mode-tiles" aria-pressed="false" onclick="setPlaygroundMode('tiles')">Unit Tiles</button>
+            </div>
+
+            <button type="button" class="btn btn-soft" id="btn-toggle-numbers" aria-pressed="true" onclick="toggleGridNumbers()">
+              <i data-lucide="hash" width="16" height="16" aria-hidden="true"></i>
+              Show Counts
+            </button>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="grid-canvas" aria-label="Interactive 14 by 10 math geoboard grid"></canvas>
+          </div>
+
+          <div class="canvas-instruction" id="canvas-hint-bar">
+            <i data-lucide="sliders-horizontal" width="16" height="16" aria-hidden="true"></i>
+            <span id="canvas-hint-text">Drag the Length and Breadth sliders, or tap Animate to count squares and walk the boundary.</span>
+          </div>
+        </div>
+
+        <!-- Right: Controls & Live Calculations -->
+        <div class="controls-stack">
+          <!-- Live Metric Cards -->
+          <div class="card card--sky">
+            <div class="concept-header" style="margin-bottom: var(--space-sm);">
+              <span class="label-voice">Live Measurements</span>
+              <span class="tag" id="shape-type-badge">Rectangle</span>
+            </div>
+
+            <div class="readout-pair">
+              <div class="metric-well">
+                <span class="label-voice">Perimeter</span>
+                <div class="key-figure key-figure--pink" id="live-perimeter">20 units</div>
+                <span class="prose" style="font-size: 0.88rem;" id="live-perim-formula">2 × (6 + 4) = 20</span>
+              </div>
+              <div class="metric-well">
+                <span class="label-voice">Area</span>
+                <div class="key-figure key-figure--grape" id="live-area">24 sq units</div>
+                <span class="prose" style="font-size: 0.88rem;" id="live-area-formula">6 × 4 = 24 squares</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode-Specific Controls Card -->
+          <div class="card" id="panel-sliders-controls">
+            <span class="label-voice">Adjust Dimensions</span>
+
+            <div class="input-group" style="margin-top: var(--space-sm);">
+              <label for="slider-length" class="label-voice">Length (columns, 1–14 units)</label>
+              <div class="input-row">
+                <div class="slider-wrap">
+                  <input type="range" id="slider-length" min="1" max="14" value="6" oninput="syncLengthFromSlider(this.value)">
+                </div>
+                <input type="number" id="number-length" min="1" max="14" value="6" aria-label="Length value" oninput="syncLengthFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="input-group" style="margin-top: var(--space-md);">
+              <label for="slider-breadth" class="label-voice">Breadth (rows, 1–10 units)</label>
+              <div class="input-row">
+                <div class="slider-wrap">
+                  <input type="range" id="slider-breadth" min="1" max="10" value="4" oninput="syncBreadthFromSlider(this.value)">
+                </div>
+                <input type="number" id="number-breadth" min="1" max="10" value="4" aria-label="Breadth value" oninput="syncBreadthFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="playSquareCounterAnimation()">
+                <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+                Count Squares
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="playBoundaryTraceAnimation()">
+                <i data-lucide="route" width="16" height="16" aria-hidden="true"></i>
+                Trace Fence
+              </button>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              <span class="label-voice">Quick Presets</span>
+              <div class="btn-row" style="margin-top: var(--space-xs);">
+                <button type="button" class="btn btn-soft" onclick="applySliderPreset(5, 5)">Square 5×5</button>
+                <button type="button" class="btn btn-soft" onclick="applySliderPreset(10, 2)">Strip 10×2</button>
+                <button type="button" class="btn btn-soft" onclick="applySliderPreset(8, 5)">Paddy 8×5</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rubber Band Controls -->
+          <div class="card" id="panel-rubber-controls" style="display: none;">
+            <span class="label-voice">Geoboard Rubber-Band Tools</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              Click pegs along the same row or column to stretch your rubber band. Click the glowing starting peg to close the loop!
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="loadRubberPreset('lshape')">L-Shape</button>
+              <button type="button" class="btn btn-secondary" onclick="loadRubberPreset('plus')">Plus Sign</button>
+              <button type="button" class="btn btn-soft" onclick="undoRubberPeg()">Undo Peg</button>
+              <button type="button" class="btn btn-quiet" onclick="clearRubberBoard()">Clear Board</button>
+            </div>
+          </div>
+
+          <!-- Unit Tiles Controls -->
+          <div class="card" id="panel-tiles-controls" style="display: none;">
+            <span class="label-voice">Unit-Tile Stamp Tools</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.95rem;">
+              Click any square on the grid to place or remove a 1 × 1 unit tile. Watch the pink boundary fence recalculate every outer edge!
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="loadTilePreset('stairs')">Staircase</button>
+              <button type="button" class="btn btn-secondary" onclick="loadTilePreset('ushape')">U-Shape</button>
+              <button type="button" class="btn btn-soft" onclick="clearTileBoard()">Clear Tiles</button>
+            </div>
+          </div>
+
+          <!-- Mini Mission Card -->
+          <div class="mission-box" id="playground-mission-box">
+            <div class="concept-header">
+              <span class="label-voice" id="mission-status-label">Geoboard Mission 1 of 3</span>
+              <button type="button" class="btn btn-quiet" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" onclick="nextPlaygroundMission()">Next Mission</button>
+            </div>
+            <strong id="mission-prompt-text">Build any shape with Area = 16 sq units and Perimeter = 20 units!</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: REAL-WORLD STORY PROBLEM (MODEL QUESTION #8) -->
+    <section class="section-block reveal-item" aria-labelledby="sec-farmer-heading">
+      <div>
+        <h2 class="section-title" id="sec-farmer-heading">Real-world puzzle: The farmer&rsquo;s <em>paddy</em> field</h2>
+        <p class="prose">
+          Let&rsquo;s solve a classic Grade 4 word problem step by step. A farmer is growing paddy in a rectangular field <strong>80 m long</strong> and <strong>35 m wide</strong>, and wants to fence it with <strong>wire</strong> to protect the crop from cattle.
+        </p>
+      </div>
+
+      <article class="card card--sky story-layout">
+        <div class="mini-stage">
+          <div class="segmented" role="group" aria-label="Select fence rounds">
+            <button type="button" class="seg-btn" id="fence-round-1" aria-pressed="false" onclick="setFarmerRounds(1)">1 Round</button>
+            <button type="button" class="seg-btn" id="fence-round-2" aria-pressed="false" onclick="setFarmerRounds(2)">2 Rounds</button>
+            <button type="button" class="seg-btn" id="fence-round-3" aria-pressed="true" onclick="setFarmerRounds(3)">3 Rounds</button>
+          </div>
+
+          <svg id="svg-farmer-field" viewBox="0 0 340 210" width="100%" style="max-width: 340px;" role="img" aria-label="Rectangular paddy field 80 meters by 35 meters with wire fence">
+            <rect x="40" y="38" width="260" height="120" rx="10" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="2"></rect>
+            <text x="170" y="96" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="15" fill="var(--positive)">Paddy Field</text>
+            <text x="170" y="116" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="600" font-size="13" fill="var(--on-surface-variant)">Area = 80 × 35 = 2,800 sq m</text>
+            <!-- Dynamic wire rounds -->
+            <g id="farmer-wire-layers"></g>
+            <!-- Dimension labels -->
+            <text x="170" y="24" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="14" fill="var(--primary)">Length = 80 m</text>
+            <text x="170" y="185" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="14" fill="var(--primary)">Length = 80 m</text>
+            <text x="20" y="102" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="13" fill="var(--secondary)" transform="rotate(-90 20 102)">35 m</text>
+            <text x="322" y="102" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="13" fill="var(--secondary)" transform="rotate(90 322 102)">35 m</text>
+          </svg>
+
+          <div class="formula-pill" id="farmer-wire-total-pill">
+            3 rounds = 690 m of wire needed
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="step-list">
+            <div class="step-item is-revealed" id="farmer-step-1">
+              <span class="label-voice">Step 1 · Find 1 Round (Perimeter)</span>
+              <strong>Perimeter = 2 × (80 m + 35 m) = 2 × 115 m = 230 m</strong>
+            </div>
+            <div class="step-item" id="farmer-step-2">
+              <span class="label-voice">Step 2 · Multiply by <span id="farmer-step-rounds-label">3</span> Rounds</span>
+              <strong id="farmer-step-2-text">Wire needed = 3 × 230 m = 690 m</strong>
+            </div>
+            <div class="step-item" id="farmer-step-3">
+              <span class="label-voice">Step 3 · If 15 m of Wire Was Short</span>
+              <strong>Wire purchased = 690 m − 15 m = 675 m</strong>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-farmer-next" onclick="revealNextFarmerStep()">
+              <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+              Reveal Next Step
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="resetFarmerSteps()">Hide Steps</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: PRACTICE QUIZ & STICKER REWARDS -->
+    <section class="section-block reveal-item" aria-labelledby="sec-quiz-heading">
+      <div class="concept-header">
+        <div>
+          <h2 class="section-title" id="sec-quiz-heading">Practice quiz and <em>sticker</em> rewards</h2>
+          <p class="prose">
+            Solve all 6 challenges to unlock every sticker in your collection. Missed on the first try? Read the clue and try again!
+          </p>
+        </div>
+        <button type="button" class="btn btn-soft" id="btn-reset-quiz" onclick="handleResetQuiz(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          Reset Quiz
+        </button>
+      </div>
+
+      <!-- Sticker Album -->
+      <article class="card">
+        <div class="concept-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="label-voice">Your Reward Shelf</span>
+            <h3 class="card-title" id="album-headline">Collect all 6 Chapter 12 stickers!</h3>
+          </div>
+          <span class="badge" id="quiz-score-badge">0 / 6 Solved</span>
+        </div>
+        <div class="sticker-shelf" id="sticker-shelf"></div>
+      </article>
+
+      <!-- Quiz Cards -->
+      <div class="quiz-grid" id="quiz-container"></div>
+    </section>
+
+    <footer class="footer-note">
+      <p>
+        Aligned with Grade 4 Mathematics Curriculum · Chapter 12: Perimeter and Area, including rectangular field fencing examples adapted from the Grade 4–5 Mathematics Specification Grid and Model Questions.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE & THEME TOKENS
+       ============================================================ */
+    const THEME = {
+      primary: '',
+      onPrimary: '',
+      secondary: '',
+      tertiary: '',
+      tertiaryContainer: '',
+      primaryContainer: '',
+      onSurface: '',
+      onSurfaceVariant: '',
+      outline: '',
+      outlineVariant: '',
+      surfaceLow: '',
+      surface: '',
+      positive: '',
+      positiveContainer: '',
+      data4: ''
+    };
+
+    function loadThemeTokens() {
+      const cs = getComputedStyle(document.documentElement);
+      THEME.primary = cs.getPropertyValue('--primary').trim();
+      THEME.onPrimary = cs.getPropertyValue('--on-primary').trim();
+      THEME.secondary = cs.getPropertyValue('--secondary').trim();
+      THEME.tertiary = cs.getPropertyValue('--tertiary').trim();
+      THEME.tertiaryContainer = cs.getPropertyValue('--tertiary-container').trim();
+      THEME.primaryContainer = cs.getPropertyValue('--primary-container').trim();
+      THEME.onSurface = cs.getPropertyValue('--on-surface').trim();
+      THEME.onSurfaceVariant = cs.getPropertyValue('--on-surface-variant').trim();
+      THEME.outline = cs.getPropertyValue('--outline').trim();
+      THEME.outlineVariant = cs.getPropertyValue('--outline-variant').trim();
+      THEME.surfaceLow = cs.getPropertyValue('--surface-container-low').trim();
+      THEME.surface = cs.getPropertyValue('--surface-container').trim();
+      THEME.positive = cs.getPropertyValue('--positive').trim();
+      THEME.positiveContainer = cs.getPropertyValue('--positive-container').trim();
+      THEME.data4 = cs.getPropertyValue('--data-4').trim();
+    }
+
+    const appState = {
+      exploredPerimeter: false,
+      exploredArea: false,
+      buildsCount: 0,
+      playgroundMode: 'sliders',
+      sliderL: 6,
+      sliderB: 4,
+      showNumbers: true,
+      rubberPegs: [
+        { c: 2, r: 2 }, { c: 7, r: 2 }, { c: 7, r: 5 },
+        { c: 5, r: 5 }, { c: 5, r: 7 }, { c: 2, r: 7 }
+      ],
+      rubberClosed: true,
+      tilesSet: ['2,2','3,2','2,3','3,3','4,3','2,4','3,4','4,4'],
+      missionIndex: 0,
+      farmerRounds: 3,
+      farmerStepsRevealed: 1,
+      quizSolved: {},
+      quizAttempts: {}
+    };
+
+    /* ============================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ============================================================ */
+    async function saveProgress() {
+      updateProgressStrip();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors outside host
+        }
+      }
+    }
+
+    function updateProgressStrip() {
+      const conceptCount = (appState.exploredPerimeter ? 1 : 0) + (appState.exploredArea ? 1 : 0);
+      const conceptText = document.getElementById('prog-concepts-text');
+      const conceptBar = document.getElementById('prog-concepts-bar');
+      if (conceptText) conceptText.textContent = `${conceptCount} of 2 explored`;
+      if (conceptBar) conceptBar.style.width = `${(conceptCount / 2) * 100}%`;
+
+      const buildsText = document.getElementById('prog-builds-text');
+      const buildsBar = document.getElementById('prog-builds-bar');
+      const cappedBuilds = Math.min(appState.buildsCount, 5);
+      if (buildsText) buildsText.textContent = `${appState.buildsCount} shape${appState.buildsCount === 1 ? '' : 's'} measured`;
+      if (buildsBar) buildsBar.style.width = `${(cappedBuilds / 5) * 100}%`;
+
+      const solvedCount = Object.keys(appState.quizSolved).filter(k => appState.quizSolved[k]).length;
+      const stickersText = document.getElementById('prog-stickers-text');
+      const stickersBar = document.getElementById('prog-stickers-bar');
+      if (stickersText) stickersText.textContent = `${solvedCount} of 6 unlocked`;
+      if (stickersBar) stickersBar.style.width = `${(solvedCount / 6) * 100}%`;
+    }
+
+    /* ============================================================
+       SECTION 1: INTERACTIVE CONCEPT CARDS (SVG)
+       ============================================================ */
+    let perimDemoShape = 'rect';
+    let perimAnimTimer = null;
+
+    function setPerimeterDemoShape(shape) {
+      perimDemoShape = shape;
+      const bRect = document.getElementById('perim-shape-rect');
+      const bSq = document.getElementById('perim-shape-sq');
+      if (bRect) bRect.setAttribute('aria-pressed', shape === 'rect' ? 'true' : 'false');
+      if (bSq) bSq.setAttribute('aria-pressed', shape === 'square' ? 'true' : 'false');
+
+      const formulaEl = document.getElementById('perim-formula-text');
+      if (formulaEl) {
+        formulaEl.textContent = shape === 'rect'
+          ? `Perimeter = 2 × (4 + 3) = 14 cm`
+          : `Perimeter = 4 × side = 4 × 3 = 12 cm`;
+      }
+      resetPerimeterCard();
+    }
+
+    function renderPerimeterSvg(highlightStep) {
+      const cols = perimDemoShape === 'rect' ? 4 : 3;
+      const rows = 3;
+      const cell = 38;
+      const ox = (260 - cols * cell) / 2;
+      const oy = (190 - rows * cell) / 2;
+
+      const gridG = document.getElementById('perim-svg-grid');
+      const edgeG = document.getElementById('perim-svg-edges');
+      const labelG = document.getElementById('perim-svg-labels');
+      if (!gridG || !edgeG || !labelG) return;
+
+      gridG.innerHTML = '';
+      edgeG.innerHTML = '';
+      labelG.innerHTML = '';
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', ox + c * cell);
+          rect.setAttribute('y', oy + r * cell);
+          rect.setAttribute('width', cell);
+          rect.setAttribute('height', cell);
+          rect.setAttribute('fill', THEME.surfaceLow);
+          rect.setAttribute('stroke', THEME.outlineVariant);
+          rect.setAttribute('stroke-width', '1.5');
+          gridG.appendChild(rect);
+        }
+      }
+
+      const sides = [
+        { x1: ox, y1: oy, x2: ox + cols * cell, y2: oy, lx: ox + (cols * cell) / 2, ly: oy - 12, text: `${cols} cm` },
+        { x1: ox + cols * cell, y1: oy, x2: ox + cols * cell, y2: oy + rows * cell, lx: ox + cols * cell + 24, ly: oy + (rows * cell) / 2 + 5, text: `${rows} cm` },
+        { x1: ox + cols * cell, y1: oy + rows * cell, x2: ox, y2: oy + rows * cell, lx: ox + (cols * cell) / 2, ly: oy + rows * cell + 20, text: `${cols} cm` },
+        { x1: ox, y1: oy + rows * cell, x2: ox, y2: oy, lx: ox - 24, ly: oy + (rows * cell) / 2 + 5, text: `${rows} cm` }
+      ];
+
+      sides.forEach((s, idx) => {
+        const active = idx < highlightStep;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', s.x1);
+        line.setAttribute('y1', s.y1);
+        line.setAttribute('x2', s.x2);
+        line.setAttribute('y2', s.y2);
+        line.setAttribute('stroke', active ? THEME.primary : THEME.outline);
+        line.setAttribute('stroke-width', active ? '6' : '3');
+        line.setAttribute('stroke-linecap', 'round');
+        edgeG.appendChild(line);
+
+        const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        lbl.setAttribute('x', s.lx);
+        lbl.setAttribute('y', s.ly);
+        lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('font-family', 'DM Sans, sans-serif');
+        lbl.setAttribute('font-size', '13');
+        lbl.setAttribute('font-weight', active ? '900' : '700');
+        lbl.setAttribute('fill', active ? THEME.primary : THEME.onSurfaceVariant);
+        lbl.textContent = s.text;
+        labelG.appendChild(lbl);
+      });
+
+      const walker = document.getElementById('perim-walker');
+      if (walker) {
+        if (highlightStep > 0 && highlightStep <= 4) {
+          const cur = sides[highlightStep - 1];
+          walker.setAttribute('cx', cur.x2);
+          walker.setAttribute('cy', cur.y2);
+          walker.setAttribute('opacity', '1');
+        } else {
+          walker.setAttribute('opacity', '0');
+        }
+      }
+    }
+
+    function animatePerimeterCard() {
+      clearInterval(perimAnimTimer);
+      const cols = perimDemoShape === 'rect' ? 4 : 3;
+      const rows = 3;
+      const parts = [cols, rows, cols, rows];
+      let step = 0;
+
+      appState.exploredPerimeter = true;
+      saveProgress();
+
+      perimAnimTimer = setInterval(() => {
+        step += 1;
+        renderPerimeterSvg(step);
+        const sumParts = parts.slice(0, step);
+        const total = sumParts.reduce((a, b) => a + b, 0);
+        const readout = document.getElementById('perim-demo-readout');
+        if (readout) {
+          readout.textContent = step < 4
+            ? `Walking: ${sumParts.join(' + ')} = ${total} cm…`
+            : `Total Perimeter = ${parts.join(' + ')} = ${total} cm!`;
+        }
+        if (step >= 4) {
+          clearInterval(perimAnimTimer);
+        }
+      }, 420);
+    }
+
+    function resetPerimeterCard() {
+      clearInterval(perimAnimTimer);
+      renderPerimeterSvg(0);
+      const readout = document.getElementById('perim-demo-readout');
+      if (readout) readout.textContent = `Click Walk the Boundary to trace all 4 sides!`;
+    }
+
+    /* Area Concept Card */
+    let areaDemoShape = 'rect';
+    let areaFilledSet = new Set();
+    let areaAnimTimer = null;
+
+    function setAreaDemoShape(shape) {
+      areaDemoShape = shape;
+      const bRect = document.getElementById('area-shape-rect');
+      const bSq = document.getElementById('area-shape-sq');
+      if (bRect) bRect.setAttribute('aria-pressed', shape === 'rect' ? 'true' : 'false');
+      if (bSq) bSq.setAttribute('aria-pressed', shape === 'square' ? 'true' : 'false');
+
+      const formulaEl = document.getElementById('area-formula-text');
+      if (formulaEl) {
+        formulaEl.textContent = shape === 'rect'
+          ? `Area = 4 × 3 = 12 square cm`
+          : `Area = side × side = 3 × 3 = 9 square cm`;
+      }
+      resetAreaCard();
+    }
+
+    function renderAreaSvg() {
+      const cols = areaDemoShape === 'rect' ? 4 : 3;
+      const rows = 3;
+      const total = cols * rows;
+      const cell = 40;
+      const ox = (260 - cols * cell) / 2;
+      const oy = (190 - rows * cell) / 2;
+
+      const g = document.getElementById('area-svg-cells');
+      if (!g) return;
+      g.innerHTML = '';
+
+      let count = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          const isFilled = areaFilledSet.has(idx);
+          if (isFilled) count += 1;
+
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', ox + c * cell + 2);
+          rect.setAttribute('y', oy + r * cell + 2);
+          rect.setAttribute('width', cell - 4);
+          rect.setAttribute('height', cell - 4);
+          rect.setAttribute('rx', '6');
+          rect.setAttribute('fill', isFilled ? THEME.tertiary : THEME.surfaceLow);
+          rect.setAttribute('stroke', isFilled ? THEME.tertiary : THEME.outlineVariant);
+          rect.setAttribute('stroke-width', '2');
+          rect.style.cursor = 'pointer';
+          rect.addEventListener('click', () => {
+            clearInterval(areaAnimTimer);
+            if (areaFilledSet.has(idx)) {
+              areaFilledSet.delete(idx);
+            } else {
+              areaFilledSet.add(idx);
+            }
+            appState.exploredArea = true;
+            saveProgress();
+            renderAreaSvg();
+          });
+          g.appendChild(rect);
+
+          if (isFilled) {
+            const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            txt.setAttribute('x', ox + c * cell + cell / 2);
+            txt.setAttribute('y', oy + r * cell + cell / 2 + 5);
+            txt.setAttribute('text-anchor', 'middle');
+            txt.setAttribute('font-family', 'DM Sans, sans-serif');
+            txt.setAttribute('font-size', '14');
+            txt.setAttribute('font-weight', '800');
+            txt.setAttribute('fill', THEME.onPrimary);
+            txt.style.pointerEvents = 'none';
+            txt.textContent = String(count);
+            g.appendChild(txt);
+          }
+        }
+      }
+
+      const readout = document.getElementById('area-demo-readout');
+      if (readout) {
+        readout.textContent = count === total
+          ? `Full! ${count} unit squares = ${count} sq cm!`
+          : `${count} of ${total} unit squares filled — tap squares or click Fill!`;
+      }
+    }
+
+    function animateAreaCard() {
+      clearInterval(areaAnimTimer);
+      areaFilledSet.clear();
+      const cols = areaDemoShape === 'rect' ? 4 : 3;
+      const total = cols * 3;
+      let idx = 0;
+
+      appState.exploredArea = true;
+      saveProgress();
+
+      renderAreaSvg();
+      areaAnimTimer = setInterval(() => {
+        areaFilledSet.add(idx);
+        renderAreaSvg();
+        idx += 1;
+        if (idx >= total) {
+          clearInterval(areaAnimTimer);
+        }
+      }, 140);
+    }
+
+    function resetAreaCard() {
+      clearInterval(areaAnimTimer);
+      areaFilledSet.clear();
+      renderAreaSvg();
+    }
+
+    /* Comparison Strip */
+    function selectCompareShape(b, l) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById(`cmp-btn-${i}`);
+        if (el) el.setAttribute('aria-pressed', i === b ? 'true' : 'false');
+      }
+      const area = b * l;
+      const insight = document.getElementById('compare-insight-text');
+      if (insight) {
+        const label = b === l ? `Square` : `Rectangle`;
+        insight.innerHTML = `A <strong>${l} × ${b} ${label}</strong> has perimeter <strong>2 × (${l} + ${b}) = 12 units</strong>, and holds <strong>${area} unit squares</strong> inside!`;
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: HTML5 GRID CANVAS PLAYGROUND & GEOBOARD
+       ============================================================ */
+    const GRID_COLS = 14;
+    const GRID_ROWS = 10;
+    let canvasLayout = { cell: 32, ox: 20, oy: 20, width: 600, height: 360 };
+    let canvasAnimId = null;
+    let animSquareLimit = null;
+    let animFenceStep = null;
+
+    const MISSIONS = [
+      {
+        prompt: `Build any shape with Area = 16 sq units and Perimeter = 20 units!`,
+        check: (area, perim) => area === 16 && perim === 20
+      },
+      {
+        prompt: `Build a Square whose Area and Perimeter have the exact same number (16)!`,
+        check: (area, perim, kind) => area === 16 && perim === 16 && kind === 'Square'
+      },
+      {
+        prompt: `Use Rubber Band or Unit Tiles to build a shape with Area = 7 sq units!`,
+        check: (area) => area === 7
+      }
+    ];
+
+    function setPlaygroundMode(mode) {
+      appState.playgroundMode = mode;
+      cancelCanvasAnimations();
+
+      ['sliders', 'rubber', 'tiles'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        const panel = document.getElementById(`panel-${m}-controls`);
+        if (btn) btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+        if (panel) panel.style.display = m === mode ? 'block' : 'none';
+      });
+
+      const hint = document.getElementById('canvas-hint-text');
+      if (hint) {
+        if (mode === 'sliders') {
+          hint.textContent = `Adjust Length and Breadth sliders, or tap Count Squares / Trace Fence to animate.`;
+        } else if (mode === 'rubber') {
+          hint.textContent = `Click pegs in the same row or column to stretch rubber bands. Click the first peg to close!`;
+        } else {
+          hint.textContent = `Click any square on the grid to place or erase unit tiles and measure your custom shape.`;
+        }
+      }
+
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    function toggleGridNumbers() {
+      appState.showNumbers = !appState.showNumbers;
+      const btn = document.getElementById('btn-toggle-numbers');
+      if (btn) btn.setAttribute('aria-pressed', appState.showNumbers ? 'true' : 'false');
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    /* Dedicated Slider/Number Sync Handlers */
+    function syncLengthFromSlider(val) {
+      const n = clampInt(val, 1, 14, 6);
+      appState.sliderL = n;
+      const numEl = document.getElementById('number-length');
+      if (numEl) numEl.value = n;
+      onSliderShapeChanged();
+    }
+
+    function syncLengthFromNumber(val) {
+      const n = clampInt(val, 1, 14, 6);
+      appState.sliderL = n;
+      const slEl = document.getElementById('slider-length');
+      if (slEl) slEl.value = n;
+      onSliderShapeChanged();
+    }
+
+    function syncBreadthFromSlider(val) {
+      const n = clampInt(val, 1, 10, 4);
+      appState.sliderB = n;
+      const numEl = document.getElementById('number-breadth');
+      if (numEl) numEl.value = n;
+      onSliderShapeChanged();
+    }
+
+    function syncBreadthFromNumber(val) {
+      const n = clampInt(val, 1, 10, 4);
+      appState.sliderB = n;
+      const slEl = document.getElementById('slider-breadth');
+      if (slEl) slEl.value = n;
+      onSliderShapeChanged();
+    }
+
+    function applySliderPreset(l, b) {
+      appState.sliderL = l;
+      appState.sliderB = b;
+      const slL = document.getElementById('slider-length');
+      const nuL = document.getElementById('number-length');
+      const slB = document.getElementById('slider-breadth');
+      const nuB = document.getElementById('number-breadth');
+      if (slL) slL.value = l;
+      if (nuL) nuL.value = l;
+      if (slB) slB.value = b;
+      if (nuB) nuB.value = b;
+      onSliderShapeChanged();
+    }
+
+    function onSliderShapeChanged() {
+      cancelCanvasAnimations();
+      appState.buildsCount += 1;
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    function clampInt(val, min, max, fallback) {
+      const num = parseInt(val, 10);
+      if (Number.isNaN(num)) return fallback;
+      return Math.max(min, Math.min(max, num));
+    }
+
+    function cancelCanvasAnimations() {
+      if (canvasAnimId !== null) {
+        clearInterval(canvasAnimId);
+        canvasAnimId = null;
+      }
+      animSquareLimit = null;
+      animFenceStep = null;
+    }
+
+    function playSquareCounterAnimation() {
+      cancelCanvasAnimations();
+      const total = appState.sliderL * appState.sliderB;
+      animSquareLimit = 0;
+      drawGridCanvas();
+      const stepMs = total > 60 ? 35 : 85;
+      canvasAnimId = setInterval(() => {
+        animSquareLimit += 1;
+        drawGridCanvas();
+        if (animSquareLimit >= total) {
+          cancelCanvasAnimations();
+          drawGridCanvas();
+        }
+      }, stepMs);
+    }
+
+    function playBoundaryTraceAnimation() {
+      cancelCanvasAnimations();
+      const totalPerim = 2 * (appState.sliderL + appState.sliderB);
+      animFenceStep = 0;
+      drawGridCanvas();
+      canvasAnimId = setInterval(() => {
+        animFenceStep += 1;
+        drawGridCanvas();
+        if (animFenceStep >= totalPerim) {
+          cancelCanvasAnimations();
+          drawGridCanvas();
+        }
+      }, 110);
+    }
+
+    /* Rubber Band Tools */
+    function loadRubberPreset(type) {
+      if (type === 'lshape') {
+        appState.rubberPegs = [
+          { c: 3, r: 2 }, { c: 6, r: 2 }, { c: 6, r: 5 },
+          { c: 9, r: 5 }, { c: 9, r: 8 }, { c: 3, r: 8 }
+        ];
+      } else {
+        appState.rubberPegs = [
+          { c: 6, r: 1 }, { c: 8, r: 1 }, { c: 8, r: 3 },
+          { c: 10, r: 3 }, { c: 10, r: 5 }, { c: 8, r: 5 },
+          { c: 8, r: 7 }, { c: 6, r: 7 }, { c: 6, r: 5 },
+          { c: 4, r: 5 }, { c: 4, r: 3 }, { c: 6, r: 3 }
+        ];
+      }
+      appState.rubberClosed = true;
+      appState.buildsCount += 1;
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    function undoRubberPeg() {
+      if (appState.rubberClosed) {
+        appState.rubberClosed = false;
+      } else if (appState.rubberPegs.length > 0) {
+        appState.rubberPegs.pop();
+      }
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    function clearRubberBoard() {
+      appState.rubberPegs = [];
+      appState.rubberClosed = false;
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    /* Tile Stamp Tools */
+    function loadTilePreset(type) {
+      if (type === 'stairs') {
+        appState.tilesSet = [
+          '3,6','4,6','5,6','6,6',
+          '4,5','5,5','6,5',
+          '5,4','6,4',
+          '6,3'
+        ];
+      } else {
+        appState.tilesSet = [
+          '4,2','4,3','4,4','4,5','4,6',
+          '5,6','6,6','7,6',
+          '8,2','8,3','8,4','8,5','8,6'
+        ];
+      }
+      appState.buildsCount += 1;
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    function clearTileBoard() {
+      appState.tilesSet = [];
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    /* Orthogonal Polygon Area & Perimeter Math */
+    function computePolygonMetrics(pegs, isClosed) {
+      if (!isClosed || pegs.length < 4) {
+        // Compute partial path length if open
+        let partial = 0;
+        for (let i = 0; i < pegs.length - 1; i++) {
+          partial += Math.abs(pegs[i + 1].c - pegs[i].c) + Math.abs(pegs[i + 1].r - pegs[i].r);
+        }
+        return { area: 0, perimeter: partial, cells: [] };
+      }
+
+      let shoelace = 0;
+      let perim = 0;
+      for (let i = 0; i < pegs.length; i++) {
+        const a = pegs[i];
+        const b = pegs[(i + 1) % pegs.length];
+        shoelace += (a.c * b.r - b.c * a.r);
+        perim += Math.abs(b.c - a.c) + Math.abs(b.r - a.r);
+      }
+      const area = Math.abs(shoelace) / 2;
+
+      // Determine unit cells inside polygon via point-in-polygon at cell centers
+      const cells = [];
+      for (let r = 0; r < GRID_ROWS; r++) {
+        for (let c = 0; c < GRID_COLS; c++) {
+          if (pointInOrthogonalPolygon(c + 0.5, r + 0.5, pegs)) {
+            cells.push({ c, r });
+          }
+        }
+      }
+      return { area, perimeter: perim, cells };
+    }
+
+    function pointInOrthogonalPolygon(px, py, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i].c, yi = poly[i].r;
+        const xj = poly[j].c, yj = poly[j].r;
+        const intersect = ((yi > py) !== (yj > py)) &&
+          (px < ((xj - xi) * (py - yi)) / (yj - yi) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    /* Tile Set Perimeter & Boundary Segments */
+    function computeTilesMetrics(tileKeys) {
+      const set = new Set(tileKeys);
+      const cells = [];
+      const boundaryEdges = [];
+
+      set.forEach(key => {
+        const parts = key.split(',');
+        const c = parseInt(parts[0], 10);
+        const r = parseInt(parts[1], 10);
+        if (Number.isNaN(c) || Number.isNaN(r)) return;
+        cells.push({ c, r });
+
+        // Top
+        if (!set.has(`${c},${r - 1}`)) boundaryEdges.push({ x1: c, y1: r, x2: c + 1, y2: r });
+        // Bottom
+        if (!set.has(`${c},${r + 1}`)) boundaryEdges.push({ x1: c, y1: r + 1, x2: c + 1, y2: r + 1 });
+        // Left
+        if (!set.has(`${c - 1},${r}`)) boundaryEdges.push({ x1: c, y1: r, x2: c, y2: r + 1 });
+        // Right
+        if (!set.has(`${c + 1},${r}`)) boundaryEdges.push({ x1: c + 1, y1: r, x2: c + 1, y2: r + 1 });
+      });
+
+      return { area: cells.length, perimeter: boundaryEdges.length, cells, boundaryEdges };
+    }
+
+    /* Canvas Rendering */
+    function drawGridCanvas() {
+      const canvas = document.getElementById('grid-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = Math.max(300, Math.floor(rect.width));
+      const cssH = Math.max(260, Math.floor(rect.height));
+
+      if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
+        canvas.width = Math.floor(cssW * dpr);
+        canvas.height = Math.floor(cssH * dpr);
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const pad = 28;
+      const cell = Math.floor(Math.min((cssW - pad * 2) / GRID_COLS, (cssH - pad * 2) / GRID_ROWS));
+      const ox = Math.floor((cssW - cell * GRID_COLS) / 2);
+      const oy = Math.floor((cssH - cell * GRID_ROWS) / 2);
+      canvasLayout = { cell, ox, oy, width: cssW, height: cssH };
+
+      // Background board
+      ctx.fillStyle = THEME.surfaceLow;
+      ctx.fillRect(ox, oy, cell * GRID_COLS, cell * GRID_ROWS);
+
+      // Gridlines
+      ctx.strokeStyle = THEME.outlineVariant;
+      ctx.lineWidth = 1;
+      for (let c = 0; c <= GRID_COLS; c++) {
+        ctx.beginPath();
+        ctx.moveTo(ox + c * cell, oy);
+        ctx.lineTo(ox + c * cell, oy + GRID_ROWS * cell);
+        ctx.stroke();
+      }
+      for (let r = 0; r <= GRID_ROWS; r++) {
+        ctx.beginPath();
+        ctx.moveTo(ox, oy + r * cell);
+        ctx.lineTo(ox + GRID_COLS * cell, oy + r * cell);
+        ctx.stroke();
+      }
+
+      let currentArea = 0;
+      let currentPerim = 0;
+      let shapeKind = 'Rectangle';
+      let perimFormula = '';
+      let areaFormula = '';
+
+      if (appState.playgroundMode === 'sliders') {
+        const L = appState.sliderL;
+        const B = appState.sliderB;
+        const startC = Math.floor((GRID_COLS - L) / 2);
+        const startR = Math.floor((GRID_ROWS - B) / 2);
+
+        currentArea = L * B;
+        currentPerim = 2 * (L + B);
+        shapeKind = L === B ? 'Square' : 'Rectangle';
+        perimFormula = L === B ? `4 × ${L} = ${currentPerim}` : `2 × (${L} + ${B}) = ${currentPerim}`;
+        areaFormula = `${L} × ${B} = ${currentArea} unit squares`;
+
+        const limit = animSquareLimit !== null ? animSquareLimit : currentArea;
+        let count = 0;
+        for (let r = 0; r < B; r++) {
+          for (let c = 0; c < L; c++) {
+            count += 1;
+            if (count <= limit) {
+              const x = ox + (startC + c) * cell;
+              const y = oy + (startR + r) * cell;
+              ctx.fillStyle = THEME.tertiaryContainer;
+              ctx.fillRect(x + 1.5, y + 1.5, cell - 3, cell - 3);
+
+              if (appState.showNumbers && cell >= 18) {
+                ctx.fillStyle = THEME.onSurface;
+                ctx.font = `700 ${Math.max(10, Math.floor(cell * 0.36))}px DM Sans, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(count), x + cell / 2, y + cell / 2);
+              }
+            }
+          }
+        }
+
+        // Outer boundary stroke
+        const rx = ox + startC * cell;
+        const ry = oy + startR * cell;
+        const rw = L * cell;
+        const rh = B * cell;
+
+        ctx.strokeStyle = THEME.primary;
+        ctx.lineWidth = 4;
+        ctx.lineJoin = 'round';
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        // Animated fence trace segments
+        if (animFenceStep !== null) {
+          const segs = [];
+          for (let c = 0; c < L; c++) segs.push([startC + c, startR, startC + c + 1, startR]);
+          for (let r = 0; r < B; r++) segs.push([startC + L, startR + r, startC + L, startR + r + 1]);
+          for (let c = L; c > 0; c--) segs.push([startC + c, startR + B, startC + c - 1, startR + B]);
+          for (let r = B; r > 0; r--) segs.push([startC, startR + r, startC, startR + r - 1]);
+
+          ctx.strokeStyle = THEME.data4;
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < Math.min(animFenceStep, segs.length); i++) {
+            const s = segs[i];
+            ctx.beginPath();
+            ctx.moveTo(ox + s[0] * cell, oy + s[1] * cell);
+            ctx.lineTo(ox + s[2] * cell, oy + s[3] * cell);
+            ctx.stroke();
+          }
+        }
+
+        // Side labels
+        if (appState.showNumbers) {
+          ctx.fillStyle = THEME.primary;
+          ctx.font = `800 13px DM Sans, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(`L = ${L} units`, rx + rw / 2, ry - 6);
+          ctx.textBaseline = 'top';
+          ctx.fillText(`${L} units`, rx + rw / 2, ry + rh + 6);
+
+          ctx.fillStyle = THEME.secondary;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${B}`, rx - 8, ry + rh / 2);
+          ctx.textAlign = 'left';
+          ctx.fillText(`B = ${B}`, rx + rw + 8, ry + rh / 2);
+        }
+      } else if (appState.playgroundMode === 'rubber') {
+        const metrics = computePolygonMetrics(appState.rubberPegs, appState.rubberClosed);
+        currentArea = metrics.area;
+        currentPerim = metrics.perimeter;
+        shapeKind = appState.rubberClosed ? 'Geoboard Shape' : 'Drawing…';
+        perimFormula = appState.rubberClosed
+          ? `Outer edges = ${currentPerim} units`
+          : `Path so far = ${currentPerim} units`;
+        areaFormula = appState.rubberClosed
+          ? `Counted ${currentArea} unit squares`
+          : `Close loop to count area`;
+
+        // Shade interior cells
+        metrics.cells.forEach((pt, idx) => {
+          const x = ox + pt.c * cell;
+          const y = oy + pt.r * cell;
+          ctx.fillStyle = THEME.tertiaryContainer;
+          ctx.fillRect(x + 1.5, y + 1.5, cell - 3, cell - 3);
+          if (appState.showNumbers && cell >= 18) {
+            ctx.fillStyle = THEME.onSurface;
+            ctx.font = `700 ${Math.max(10, Math.floor(cell * 0.36))}px DM Sans, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(idx + 1), x + cell / 2, y + cell / 2);
+          }
+        });
+
+        // Draw rubber band lines
+        const pegs = appState.rubberPegs;
+        if (pegs.length > 0) {
+          ctx.strokeStyle = THEME.primary;
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ox + pegs[0].c * cell, oy + pegs[0].r * cell);
+          for (let i = 1; i < pegs.length; i++) {
+            ctx.lineTo(ox + pegs[i].c * cell, oy + pegs[i].r * cell);
+          }
+          if (appState.rubberClosed) ctx.closePath();
+          ctx.stroke();
+
+          // Edge length labels when closed
+          if (appState.rubberClosed && appState.showNumbers) {
+            for (let i = 0; i < pegs.length; i++) {
+              const a = pegs[i];
+              const b = pegs[(i + 1) % pegs.length];
+              const len = Math.abs(b.c - a.c) + Math.abs(b.r - a.r);
+              if (len > 0) {
+                const mx = ox + ((a.c + b.c) / 2) * cell;
+                const my = oy + ((a.r + b.r) / 2) * cell;
+                ctx.fillStyle = THEME.surfaceLow;
+                ctx.beginPath();
+                ctx.arc(mx, my, 10, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = THEME.primary;
+                ctx.font = `800 11px DM Sans, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(len), mx, my);
+              }
+            }
+          }
+        }
+
+        // Draw geoboard pegs
+        const lastPeg = !appState.rubberClosed && pegs.length > 0 ? pegs[pegs.length - 1] : null;
+        const startPeg = !appState.rubberClosed && pegs.length >= 3 ? pegs[0] : null;
+
+        for (let r = 0; r <= GRID_ROWS; r++) {
+          for (let c = 0; c <= GRID_COLS; c++) {
+            const px = ox + c * cell;
+            const py = oy + r * cell;
+            const isValidNext = lastPeg && ((c === lastPeg.c) !== (r === lastPeg.r));
+            const isStart = startPeg && c === startPeg.c && r === startPeg.r &&
+              ((c === lastPeg.c) !== (r === lastPeg.r));
+
+            ctx.beginPath();
+            ctx.arc(px, py, isStart ? 7 : isValidNext ? 4.5 : 2.8, 0, Math.PI * 2);
+            if (isStart) {
+              ctx.fillStyle = THEME.data4;
+            } else if (isValidNext) {
+              ctx.fillStyle = THEME.secondary;
+            } else {
+              ctx.fillStyle = THEME.outline;
+            }
+            ctx.fill();
+          }
+        }
+
+        // Highlight placed pegs
+        pegs.forEach((p, idx) => {
+          ctx.beginPath();
+          ctx.arc(ox + p.c * cell, oy + p.r * cell, idx === 0 && !appState.rubberClosed ? 7 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = idx === 0 ? THEME.data4 : THEME.primary;
+          ctx.fill();
+        });
+      } else {
+        // Unit Tiles mode
+        const metrics = computeTilesMetrics(appState.tilesSet);
+        currentArea = metrics.area;
+        currentPerim = metrics.perimeter;
+        shapeKind = currentArea === 0 ? 'Empty Grid' : 'Tile Shape';
+        perimFormula = `${currentPerim} outer tile edges`;
+        areaFormula = `${currentArea} unit tiles shaded`;
+
+        metrics.cells.forEach((pt, idx) => {
+          const x = ox + pt.c * cell;
+          const y = oy + pt.r * cell;
+          ctx.fillStyle = THEME.tertiaryContainer;
+          ctx.fillRect(x + 1.5, y + 1.5, cell - 3, cell - 3);
+          if (appState.showNumbers && cell >= 18) {
+            ctx.fillStyle = THEME.onSurface;
+            ctx.font = `700 ${Math.max(10, Math.floor(cell * 0.36))}px DM Sans, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(idx + 1), x + cell / 2, y + cell / 2);
+          }
+        });
+
+        ctx.strokeStyle = THEME.primary;
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        metrics.boundaryEdges.forEach(edge => {
+          ctx.beginPath();
+          ctx.moveTo(ox + edge.x1 * cell, oy + edge.y1 * cell);
+          ctx.lineTo(ox + edge.x2 * cell, oy + edge.y2 * cell);
+          ctx.stroke();
+        });
+      }
+
+      updateLiveReadouts(currentArea, currentPerim, shapeKind, perimFormula, areaFormula);
+    }
+
+    function updateLiveReadouts(area, perim, kind, perimFormula, areaFormula) {
+      const pEl = document.getElementById('live-perimeter');
+      const aEl = document.getElementById('live-area');
+      const pfEl = document.getElementById('live-perim-formula');
+      const afEl = document.getElementById('live-area-formula');
+      const bEl = document.getElementById('shape-type-badge');
+
+      if (pEl) pEl.textContent = `${perim} unit${perim === 1 ? '' : 's'}`;
+      if (aEl) aEl.textContent = `${area} sq unit${area === 1 ? '' : 's'}`;
+      if (pfEl) pfEl.textContent = perimFormula;
+      if (afEl) afEl.textContent = areaFormula;
+      if (bEl) bEl.textContent = kind;
+
+      // Check active mission
+      const m = MISSIONS[appState.missionIndex];
+      const mBox = document.getElementById('playground-mission-box');
+      const mLabel = document.getElementById('mission-status-label');
+      if (m && mBox && mLabel) {
+        const done = m.check(area, perim, kind);
+        mBox.classList.toggle('is-complete', done);
+        mLabel.textContent = done
+          ? `Mission ${appState.missionIndex + 1} Complete!`
+          : `Geoboard Mission ${appState.missionIndex + 1} of ${MISSIONS.length}`;
+      }
+    }
+
+    function nextPlaygroundMission() {
+      appState.missionIndex = (appState.missionIndex + 1) % MISSIONS.length;
+      const mText = document.getElementById('mission-prompt-text');
+      if (mText) mText.textContent = MISSIONS[appState.missionIndex].prompt;
+      drawGridCanvas();
+      saveProgress();
+    }
+
+    function handleCanvasClick(evt) {
+      if (appState.playgroundMode === 'sliders') return;
+
+      const canvas = document.getElementById('grid-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = evt.clientX - rect.left;
+      const y = evt.clientY - rect.top;
+      const { cell, ox, oy } = canvasLayout;
+
+      if (appState.playgroundMode === 'rubber') {
+        const c = Math.round((x - ox) / cell);
+        const r = Math.round((y - oy) / cell);
+        if (c < 0 || c > GRID_COLS || r < 0 || r > GRID_ROWS) return;
+
+        if (appState.rubberClosed) {
+          // Start fresh rubber band from clicked peg
+          appState.rubberPegs = [{ c, r }];
+          appState.rubberClosed = false;
+        } else if (appState.rubberPegs.length === 0) {
+          appState.rubberPegs.push({ c, r });
+        } else {
+          const last = appState.rubberPegs[appState.rubberPegs.length - 1];
+          const first = appState.rubberPegs[0];
+          const isAligned = (c === last.c) !== (r === last.r);
+          if (!isAligned) return;
+
+          if (appState.rubberPegs.length >= 3 && c === first.c && r === first.r) {
+            appState.rubberClosed = true;
+            appState.buildsCount += 1;
+          } else if (!appState.rubberPegs.some(p => p.c === c && p.r === r)) {
+            appState.rubberPegs.push({ c, r });
+          }
+        }
+        drawGridCanvas();
+        saveProgress();
+      } else if (appState.playgroundMode === 'tiles') {
+        const c = Math.floor((x - ox) / cell);
+        const r = Math.floor((y - oy) / cell);
+        if (c < 0 || c >= GRID_COLS || r < 0 || r >= GRID_ROWS) return;
+        const key = `${c},${r}`;
+        const idx = appState.tilesSet.indexOf(key);
+        if (idx >= 0) {
+          appState.tilesSet.splice(idx, 1);
+        } else {
+          appState.tilesSet.push(key);
+          appState.buildsCount += 1;
+        }
+        drawGridCanvas();
+        saveProgress();
+      }
+    }
+
+    /* ============================================================
+       SECTION 3: FARMER'S PADDY FIELD STORY
+       ============================================================ */
+    function setFarmerRounds(rounds) {
+      appState.farmerRounds = rounds;
+      for (let r = 1; r <= 3; r++) {
+        const btn = document.getElementById(`fence-round-${r}`);
+        if (btn) btn.setAttribute('aria-pressed', r === rounds ? 'true' : 'false');
+      }
+      renderFarmerVisual();
+      saveProgress();
+    }
+
+    function renderFarmerVisual() {
+      const rounds = appState.farmerRounds;
+      const g = document.getElementById('farmer-wire-layers');
+      if (g) {
+        g.innerHTML = '';
+        for (let i = 0; i < rounds; i++) {
+          const offset = i * 5;
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', 40 - offset);
+          rect.setAttribute('y', 38 - offset);
+          rect.setAttribute('width', 260 + offset * 2);
+          rect.setAttribute('height', 120 + offset * 2);
+          rect.setAttribute('rx', 10 + offset);
+          rect.setAttribute('fill', 'none');
+          rect.setAttribute('stroke', i === 0 ? THEME.primary : i === 1 ? THEME.secondary : THEME.data4);
+          rect.setAttribute('stroke-width', '2.5');
+          rect.setAttribute('stroke-dasharray', i === 0 ? 'none' : '6 4');
+          g.appendChild(rect);
+        }
+      }
+
+      const totalWire = rounds * 230;
+      const pill = document.getElementById('farmer-wire-total-pill');
+      if (pill) pill.textContent = `${rounds} round${rounds === 1 ? '' : 's'} = ${totalWire} m of wire needed`;
+
+      const lbl = document.getElementById('farmer-step-rounds-label');
+      const txt = document.getElementById('farmer-step-2-text');
+      if (lbl) lbl.textContent = String(rounds);
+      if (txt) txt.textContent = `Wire needed = ${rounds} × 230 m = ${totalWire} m`;
+
+      for (let s = 1; s <= 3; s++) {
+        const el = document.getElementById(`farmer-step-${s}`);
+        if (el) el.classList.toggle('is-revealed', s <= appState.farmerStepsRevealed);
+      }
+
+      const nextBtn = document.getElementById('btn-farmer-next');
+      if (nextBtn) nextBtn.disabled = appState.farmerStepsRevealed >= 3;
+    }
+
+    function revealNextFarmerStep() {
+      if (appState.farmerStepsRevealed < 3) {
+        appState.farmerStepsRevealed += 1;
+        renderFarmerVisual();
+        saveProgress();
+      }
+    }
+
+    function resetFarmerSteps() {
+      appState.farmerStepsRevealed = 1;
+      renderFarmerVisual();
+      saveProgress();
+    }
+
+    /* ============================================================
+       SECTION 4: PRACTICE QUIZ & STICKER ALBUM
+       ============================================================ */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        stickerTitle: `Boundary Walker`,
+        stickerIcon: `footprints`,
+        prompt: `A notebook cover is 20 cm long and 15 cm wide. What is its perimeter?`,
+        options: [`35 cm`, `70 cm`, `300 cm`, `50 cm`],
+        correctIdx: 1,
+        hint: `Remember to add all 4 sides: 20 + 15 + 20 + 15, or 2 × (20 + 15).`,
+        explain: `Correct! Perimeter = 2 × (20 + 15) = 2 × 35 = 70 cm.`,
+        svg: `<svg width="200" height="100" viewBox="0 0 200 100" aria-hidden="true">
+          <rect x="40" y="18" width="120" height="62" rx="6" fill="var(--tertiary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+          <text x="100" y="13" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="12" fill="var(--primary)">20 cm</text>
+          <text x="176" y="53" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="12" fill="var(--secondary)">15 cm</text>
+        </svg>`
+      },
+      {
+        id: 'q2',
+        stickerTitle: `Square Counter`,
+        stickerIcon: `grid-2x2`,
+        prompt: `Count the unit squares in this 5-column by 3-row grid. What is the area?`,
+        options: [`8 sq units`, `16 sq units`, `15 sq units`, `12 sq units`],
+        correctIdx: 2,
+        hint: `Multiply the 5 columns by the 3 rows, or count every shaded tile inside!`,
+        explain: `Awesome! 3 rows of 5 unit squares equals 15 sq units.`,
+        svg: `<svg width="190" height="104" viewBox="0 0 190 104" aria-hidden="true">
+          <rect x="20" y="12" width="150" height="84" rx="6" fill="var(--tertiary-container)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+          <line x1="50" y1="12" x2="50" y2="96" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+          <line x1="80" y1="12" x2="80" y2="96" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+          <line x1="110" y1="12" x2="110" y2="96" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+          <line x1="140" y1="12" x2="140" y2="96" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+          <line x1="20" y1="40" x2="170" y2="40" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+          <line x1="20" y1="68" x2="170" y2="68" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+        </svg>`
+      },
+      {
+        id: 'q3',
+        stickerTitle: `Tile Specialist`,
+        stickerIcon: `square`,
+        prompt: `Every side of a square floor tile is 9 cm long. What is the perimeter of the tile?`,
+        options: [`18 cm`, `81 cm`, `27 cm`, `36 cm`],
+        correctIdx: 3,
+        hint: `A square has 4 equal sides. Add 9 + 9 + 9 + 9 (or 4 × 9)!`,
+        explain: `Spot on! 4 × 9 cm = 36 cm around the square tile.`,
+        svg: `<svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true">
+          <rect x="44" y="16" width="72" height="72" rx="6" fill="var(--secondary-container)" stroke="var(--primary)" stroke-width="3"></rect>
+          <text x="80" y="56" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="13" fill="var(--secondary)">9 cm side</text>
+        </svg>`
+      },
+      {
+        id: 'q4',
+        stickerTitle: `Shape Detective`,
+        stickerIcon: `search`,
+        prompt: `Which shape has a larger area: a 6 m × 4 m rectangle or a 5 m × 5 m square?`,
+        options: [`6 m × 4 m rectangle`, `5 m × 5 m square`, `Both are equal`, `Cannot tell`],
+        correctIdx: 1,
+        hint: `Find each area: 6 × 4 vs. 5 × 5. Which number of square meters is bigger?`,
+        explain: `Yes! The 5 m × 5 m square has 25 sq m, beating the rectangle's 24 sq m.`,
+        svg: `<svg width="210" height="100" viewBox="0 0 210 100" aria-hidden="true">
+          <rect x="14" y="24" width="84" height="54" rx="5" fill="var(--tertiary-container)" stroke="var(--secondary)" stroke-width="2.5"></rect>
+          <text x="56" y="55" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="12" fill="var(--on-surface)">6 m × 4 m</text>
+          <rect x="122" y="16" width="68" height="68" rx="5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"></rect>
+          <text x="156" y="54" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="12" fill="var(--on-surface)">5 m × 5 m</text>
+        </svg>`
+      },
+      {
+        id: 'q5',
+        stickerTitle: `Fence Builder`,
+        stickerIcon: `shield-check`,
+        prompt: `A rectangular garden is 12 m long and 8 m wide. How much wire is needed for 2 rounds of fencing?`,
+        options: [`40 m`, `80 m`, `96 m`, `20 m`],
+        correctIdx: 1,
+        hint: `First find 1 round: 2 × (12 + 8) = 40 m. Then multiply by 2 rounds!`,
+        explain: `Well done! 1 round = 40 m, so 2 rounds = 2 × 40 = 80 m of wire.`,
+        svg: `<svg width="200" height="100" viewBox="0 0 200 100" aria-hidden="true">
+          <rect x="34" y="18" width="132" height="64" rx="8" fill="var(--positive-container)" stroke="var(--primary)" stroke-width="3"></rect>
+          <rect x="28" y="12" width="144" height="76" rx="12" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4"></rect>
+          <text x="100" y="54" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="13" fill="var(--positive)">12 m × 8 m (2 rounds)</text>
+        </svg>`
+      },
+      {
+        id: 'q6',
+        stickerTitle: `Master Geometer`,
+        stickerIcon: `award`,
+        prompt: `Look at this L-shape made of 5 unit squares. Count every outer edge — what is its perimeter?`,
+        options: [`5 units`, `12 units`, `10 units`, `8 units`],
+        correctIdx: 2,
+        hint: `Walk carefully around the outside: top (2) + step down (1) + step right (1) + right edge (1) + bottom (3) + left (2).`,
+        explain: `Brilliant! The L-shape has Area = 5 sq units and Perimeter = 10 outer units.`,
+        svg: `<svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true">
+          <path d="M35 20 H95 V50 H125 V80 H35 Z" fill="var(--tertiary-container)" stroke="var(--primary)" stroke-width="3.5" stroke-linejoin="round"></path>
+          <line x1="65" y1="20" x2="65" y2="80" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+          <line x1="95" y1="50" x2="95" y2="80" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+          <line x1="35" y1="50" x2="95" y2="50" stroke="var(--outline-variant)" stroke-width="1.5"></line>
+        </svg>`
+      }
+    ];
+
+    function renderStickerShelf() {
+      const shelf = document.getElementById('sticker-shelf');
+      if (!shelf) return;
+      shelf.innerHTML = '';
+
+      let solvedTotal = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        const unlocked = Boolean(appState.quizSolved[q.id]);
+        if (unlocked) solvedTotal += 1;
+
+        const slot = document.createElement('div');
+        slot.className = `sticker-slot${unlocked ? ' is-unlocked' : ''}`;
+        slot.innerHTML = `
+          <div class="sticker-disc">
+            <i data-lucide="${unlocked ? q.stickerIcon : 'lock'}" width="28" height="28" aria-hidden="true"></i>
+          </div>
+          <strong>${q.stickerTitle}</strong>
+          <span class="label-voice">${unlocked ? 'Unlocked' : 'Locked'}</span>
+        `;
+        shelf.appendChild(slot);
+      });
+
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      if (scoreBadge) scoreBadge.textContent = `${solvedTotal} / 6 Solved`;
+
+      const albumHeadline = document.getElementById('album-headline');
+      if (albumHeadline) {
+        albumHeadline.textContent = solvedTotal === 6
+          ? `All 6 stickers unlocked — Chapter 12 Champion!`
+          : `Collect all 6 Chapter 12 stickers!`;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderQuizCards() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      QUIZ_QUESTIONS.forEach((q, qIdx) => {
+        const isSolved = Boolean(appState.quizSolved[q.id]);
+        const lastAttempt = appState.quizAttempts[q.id];
+
+        const card = document.createElement('article');
+        card.className = `card${qIdx % 3 === 1 ? ' card--sky' : qIdx % 3 === 2 ? ' card--grape' : ''} quiz-card`;
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let cls = 'opt-btn';
+          if (isSolved && oIdx === q.correctIdx) {
+            cls += ' is-correct';
+          } else if (!isSolved && lastAttempt === oIdx) {
+            cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" ${isSolved ? 'disabled' : ''} onclick="answerQuizQuestion('${q.id}', ${oIdx})">${opt}</button>`;
+        }).join('');
+
+        let fbClass = 'feedback-pill--idle';
+        let fbText = `Pick an answer to earn the ${q.stickerTitle} sticker.`;
+        if (isSolved) {
+          fbClass = 'feedback-pill--correct';
+          fbText = q.explain;
+        } else if (typeof lastAttempt === 'number') {
+          fbClass = 'feedback-pill--hint';
+          fbText = q.hint;
+        }
+
+        card.innerHTML = `
+          <div>
+            <span class="label-voice">Question ${qIdx + 1} · ${q.stickerTitle}</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">${q.prompt}</h3>
+          </div>
+          <div class="quiz-diagram">${q.svg}</div>
+          <div class="options-col">${optionsHtml}</div>
+          <div class="feedback-pill ${fbClass}">${fbText}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerQuizQuestion(qId, optionIdx) {
+      const q = QUIZ_QUESTIONS.find(item => item.id === qId);
+      if (!q || appState.quizSolved[qId]) return;
+
+      appState.quizAttempts[qId] = optionIdx;
+      if (optionIdx === q.correctIdx) {
+        appState.quizSolved[qId] = true;
+      }
+
+      renderStickerShelf();
+      renderQuizCards();
+      saveProgress();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reset Quiz`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reset Quiz`;
+      appState.quizSolved = {};
+      appState.quizAttempts = {};
+      renderStickerShelf();
+      renderQuizCards();
+      saveProgress();
+    }
+
+    /* ============================================================
+       SCROLL REVEAL & INITIALIZATION
+       ============================================================ */
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(el => observer.observe(el));
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.exploredPerimeter === 'boolean') appState.exploredPerimeter = saved.exploredPerimeter;
+      if (typeof saved.exploredArea === 'boolean') appState.exploredArea = saved.exploredArea;
+      if (typeof saved.buildsCount === 'number') appState.buildsCount = saved.buildsCount;
+      if (typeof saved.playgroundMode === 'string') appState.playgroundMode = saved.playgroundMode;
+      if (typeof saved.sliderL === 'number') appState.sliderL = clampInt(saved.sliderL, 1, 14, 6);
+      if (typeof saved.sliderB === 'number') appState.sliderB = clampInt(saved.sliderB, 1, 10, 4);
+      if (typeof saved.showNumbers === 'boolean') appState.showNumbers = saved.showNumbers;
+      if (Array.isArray(saved.rubberPegs)) appState.rubberPegs = saved.rubberPegs;
+      if (typeof saved.rubberClosed === 'boolean') appState.rubberClosed = saved.rubberClosed;
+      if (Array.isArray(saved.tilesSet)) appState.tilesSet = saved.tilesSet;
+      if (typeof saved.missionIndex === 'number') appState.missionIndex = saved.missionIndex % MISSIONS.length;
+      if (typeof saved.farmerRounds === 'number') appState.farmerRounds = clampInt(saved.farmerRounds, 1, 3, 3);
+      if (typeof saved.farmerStepsRevealed === 'number') appState.farmerStepsRevealed = clampInt(saved.farmerStepsRevealed, 1, 3, 1);
+      if (saved.quizSolved && typeof saved.quizSolved === 'object') appState.quizSolved = saved.quizSolved;
+      if (saved.quizAttempts && typeof saved.quizAttempts === 'object') appState.quizAttempts = saved.quizAttempts;
+    }
+
+    async function initApp() {
+      loadThemeTokens();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        } catch (err) {
+          // Continue with defaults
+        }
+      }
+
+      // Sync UI controls from state
+      const slL = document.getElementById('slider-length');
+      const nuL = document.getElementById('number-length');
+      const slB = document.getElementById('slider-breadth');
+      const nuB = document.getElementById('number-breadth');
+      if (slL) slL.value = appState.sliderL;
+      if (nuL) nuL.value = appState.sliderL;
+      if (slB) slB.value = appState.sliderB;
+      if (nuB) nuB.value = appState.sliderB;
+
+      const numToggle = document.getElementById('btn-toggle-numbers');
+      if (numToggle) numToggle.setAttribute('aria-pressed', appState.showNumbers ? 'true' : 'false');
+
+      const mText = document.getElementById('mission-prompt-text');
+      if (mText) mText.textContent = MISSIONS[appState.missionIndex].prompt;
+
+      // Initialize Concept Cards
+      renderPerimeterSvg(0);
+      renderAreaSvg();
+      selectCompareShape(1, 5);
+
+      // Initialize Playground
+      const canvas = document.getElementById('grid-canvas');
+      if (canvas) {
+        canvas.addEventListener('click', handleCanvasClick);
+      }
+      window.addEventListener('resize', drawGridCanvas);
+      setPlaygroundMode(appState.playgroundMode);
+
+      // Initialize Farmer Story
+      setFarmerRounds(appState.farmerRounds);
+
+      // Initialize Quiz & Stickers
+      renderStickerShelf();
+      renderQuizCards();
+      updateProgressStrip();
+      initRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
