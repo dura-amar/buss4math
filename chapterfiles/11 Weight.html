@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>Grade 4 Mathematics — Lesson 11: Weight (तौल)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Devanagari:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0b6e46;
+      --positive-bg: #e3f5ec;
+      --warning: #9c5700;
+      --warning-bg: #fff3d6;
+      --error-bg: #fde8e9;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Canvas palette tokens */
+      --canvas-paper: #fdfbf6;
+      --canvas-wood: #c78b4b;
+      --canvas-brass: #e0a81b;
+      --canvas-iron: #283566;
+      --canvas-green: #0b6e46;
+      --canvas-orange: #d9531e;
+
+      /* Fonts */
+      --font-headline: 'Archivo', 'Noto Sans Devanagari', sans-serif;
+      --font-body: 'Work Sans', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Space Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Focus */
+      --focus: #006aa8;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Typography */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.03;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.28rem);
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+    }
+
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .kicker-magenta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: inline-block;
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 600;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ink blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-alt {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-blue-shadow {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    /* Section framing */
+    .lesson-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-border);
+    }
+
+    /* Hero header */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-tile-alt {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Quick jump nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-sm);
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--primary-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-yellow:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+
+    .btn-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Card Grids */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .unit-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .unit-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .unit-symbol {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .example-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .example-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px dashed var(--outline-variant);
+      font-size: 0.95rem;
+    }
+
+    .example-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Scale Comparison Chart */
+    .chart-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .riso-bar-1 { fill: var(--data-1); mix-blend-mode: multiply; }
+    .riso-bar-2 { fill: var(--data-2); mix-blend-mode: multiply; }
+    .riso-bar-3 { fill: var(--data-3); mix-blend-mode: multiply; }
+    .riso-bar-4 { fill: var(--data-4); mix-blend-mode: multiply; }
+
+    /* Weighing tools schematics */
+    .tool-schematic {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 185px;
+    }
+
+    .weights-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .weight-spec-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .weight-spec-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    /* Conversion workbench */
+    .conversion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .rules-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .rules-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .rules-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .rules-table tr.row-highlight {
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .riso-input, .riso-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .riso-select {
+      padding-right: var(--space-lg);
+    }
+
+    .riso-input:focus, .riso-select:focus {
+      box-shadow: var(--offset-sm);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .conversion-breakdown {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* Playground layout */
+    .playground-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .canvas-stage {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--canvas-paper);
+      overflow: hidden;
+    }
+
+    #scale-canvas {
+      width: 100%;
+      height: 410px;
+      min-height: 410px;
+      display: block;
+      cursor: pointer;
+    }
+
+    .canvas-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .playground-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .weight-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .weight-btn {
+      min-height: 48px;
+      flex-direction: column;
+      padding: var(--space-xs) var(--space-sm);
+      gap: 2px;
+    }
+
+    .weight-btn-sub {
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .pan-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 38px;
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      align-items: center;
+    }
+
+    .pan-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .pan-chip:hover {
+      background: var(--secondary);
+    }
+
+    .readout-card {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm-pink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .readout-cell {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .balance-banner {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .banner-balanced {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .banner-unbalanced {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .banner-empty {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .challenge-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .challenge-dot {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 2px var(--space-sm);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .challenge-dot.done {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Column arithmetic stepper */
+    .arithmetic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .column-board {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .col-math-table {
+      width: 100%;
+      max-width: 380px;
+      margin: var(--space-md) auto;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-math-table th {
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      text-align: right;
+    }
+
+    .col-math-table td {
+      padding: var(--space-sm);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .col-op-cell {
+      width: 44px;
+      text-align: center !important;
+      color: var(--tertiary);
+    }
+
+    .col-carry-row td {
+      font-size: 0.9rem;
+      color: var(--tertiary);
+      padding-bottom: 0;
+      min-height: 28px;
+    }
+
+    .col-answer-row td {
+      border-top: 3px solid var(--outline);
+      border-bottom: 3px double var(--outline);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .crossed-val {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      margin-right: var(--space-xs);
+    }
+
+    .step-explanation {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Practice Quiz */
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+    }
+
+    .quiz-progress-track {
+      flex: 1 1 220px;
+      height: 14px;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-card:nth-child(even) {
+      box-shadow: var(--offset-blue);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(1px, 1px);
+    }
+
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      box-shadow: 3px 3px 0 var(--positive);
+    }
+
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      box-shadow: 3px 3px 0 var(--error);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .quiz-feedback.fb-correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback.fb-wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .lesson-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive container & mobile rules */
+    @media (max-width: 900px) {
+      .hero-header,
+      .conversion-grid,
+      .playground-shell,
+      .arithmetic-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .input-row,
+      .quiz-options,
+      .weight-buttons-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #scale-canvas {
+        height: 350px;
+        min-height: 350px;
+      }
+      .canvas-wrap {
+        min-height: 350px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div>
+        <div class="hero-meta-row">
+          <span class="stamp">Grade 4 Mathematics · Lesson 11</span>
+          <span class="stamp stamp-yellow">Measurement &amp; Arithmetic</span>
+        </div>
+        <h1 class="misregister hero-title">Weight (तौल)</h1>
+        <p class="lede" style="margin-top: var(--space-md);">
+          Every object around us—from a 5-gram chili to a 1-kilogram bag of rice or a 100-kilogram sack of grain—has weight. Mastering <span class="highlight-flood">grams, kilograms, and quintals</span> lets us compare loads fairly, convert units accurately, and add or subtract weights in everyday shopping.
+        </p>
+        <nav class="jump-nav" aria-label="Lesson sections">
+          <a class="jump-link" href="#units">1. Standard Units</a>
+          <a class="jump-link" href="#tools">2. Weighing Tools</a>
+          <a class="jump-link" href="#conversions">3. Conversions</a>
+          <a class="jump-link" href="#playground">4. Scale Playground</a>
+          <a class="jump-link" href="#arithmetic">5. Column Math</a>
+          <a class="jump-link" href="#quiz">6. Practice Quiz</a>
+        </nav>
+      </div>
+
+      <div class="hero-stats-grid" aria-label="Lesson key facts and progress">
+        <div class="stat-tile">
+          <span class="stat-label">Core Bridge</span>
+          <span class="stat-value">1,000 g</span>
+          <span class="stat-note">= 1 Kilogram (kg)</span>
+        </div>
+        <div class="stat-tile stat-tile-alt">
+          <span class="stat-label">Heavy Bridge</span>
+          <span class="stat-value">100 kg</span>
+          <span class="stat-note">= 1 Quintal</span>
+        </div>
+        <div class="stat-tile stat-tile-alt">
+          <span class="stat-label">Items Balanced</span>
+          <span class="stat-value" id="hero-balanced-count">0 / 6</span>
+          <span class="stat-note">Scale Playground</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Quiz Mastery</span>
+          <span class="stat-value" id="hero-quiz-score">0 / 8</span>
+          <span class="stat-note">Instant Check</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: STANDARD UNITS -->
+    <section id="units" class="lesson-section reveal-section">
+      <div>
+        <span class="kicker-magenta">01 · Choosing the Right Unit</span>
+        <h2 class="misregister section-title">Three Standard Units Cover Every Load</h2>
+        <p>
+          To measure weight accurately without huge or tiny numbers, we match the unit to the size of the object: <strong>grams</strong> for light items, <strong>kilograms</strong> for medium everyday loads, and <strong>quintals</strong> for heavy farm and cargo sacks.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="ink-block unit-card">
+          <div class="unit-badge-row">
+            <div>
+              <span class="kicker-magenta">Light Objects</span>
+              <h3>Gram</h3>
+            </div>
+            <span class="unit-symbol">g</span>
+          </div>
+          <p>Used for small, light items you can easily hold in one hand—such as spices, biscuits, medicines, and single fruits.</p>
+          <ul class="example-list">
+            <li><span>A red chili or coin</span><strong class="mono-num">~5 g</strong></li>
+            <li><span>A small spice packet</span><strong class="mono-num">50 g</strong></li>
+            <li><span>One medium apple</span><strong class="mono-num">150 g</strong></li>
+            <li><span>Packet of butter</span><strong class="mono-num">250 g</strong></li>
+          </ul>
+        </article>
+
+        <article class="ink-block-alt unit-card">
+          <div class="unit-badge-row">
+            <div>
+              <span class="kicker-magenta">Everyday Loads</span>
+              <h3>Kilogram</h3>
+            </div>
+            <span class="unit-symbol">kg</span>
+          </div>
+          <p>The main unit for grocery shopping, school bags, and body weight. One kilogram equals <strong>1,000 grams</strong>.</p>
+          <ul class="example-list">
+            <li><span>Packet of sugar or salt</span><strong class="mono-num">1 kg</strong></li>
+            <li><span>Bag of potatoes</span><strong class="mono-num">2 kg</strong></li>
+            <li><span>Full school backpack</span><strong class="mono-num">4 kg</strong></li>
+            <li><span>Small sack of rice</span><strong class="mono-num">25 kg</strong></li>
+          </ul>
+        </article>
+
+        <article class="ink-block unit-card">
+          <div class="unit-badge-row">
+            <div>
+              <span class="kicker-magenta">Heavy Bulk Loads</span>
+              <h3>Quintal</h3>
+            </div>
+            <span class="unit-symbol">q</span>
+          </div>
+          <p>Used by farmers, mills, and traders for very heavy grain harvests or cargo. One quintal equals <strong>100 kilograms</strong>.</p>
+          <ul class="example-list">
+            <li><span>Full grain sack (large)</span><strong class="mono-num">1 quintal</strong></li>
+            <li><span>2 sacks of wheat</span><strong class="mono-num">200 kg</strong></li>
+            <li><span>Small harvest cartload</span><strong class="mono-num">5 quintals</strong></li>
+            <li><span>In grams (100 × 1,000)</span><strong class="mono-num">100,000 g</strong></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Visual Magnitude Ladder SVG -->
+      <div class="chart-box">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <h3 style="margin:0;">How the Standard Units Stack Up</h3>
+          <span class="kicker-magenta" style="margin:0;">Overprint Benchmark Strip</span>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 820 175" role="img" aria-label="Comparison bar showing 250g is a quarter of 1kg, 500g is half of 1kg, 1kg is 1000g, and 1 quintal is 100 kg">
+          <!-- Baseline -->
+          <line x1="150" y1="20" x2="150" y2="145" stroke="var(--outline)" stroke-width="2"></line>
+          <line x1="150" y1="145" x2="790" y2="145" stroke="var(--outline)" stroke-width="2"></line>
+          <!-- Gridlines -->
+          <line x1="305" y1="20" x2="305" y2="145" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+          <line x1="460" y1="20" x2="460" y2="145" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+          <line x1="615" y1="20" x2="615" y2="145" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+          <line x1="770" y1="20" x2="770" y2="145" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+
+          <!-- Row 1: 250 g -->
+          <text x="140" y="42" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">1/4 kg (250 g)</text>
+          <rect class="riso-bar-2" x="150" y="27" width="155" height="22"></rect>
+          <text x="315" y="42" font-family="Space Mono, monospace" font-size="11" fill="var(--tertiary)">Quarter of 1 kg</text>
+
+          <!-- Row 2: 500 g -->
+          <text x="140" y="74" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">1/2 kg (500 g)</text>
+          <rect class="riso-bar-1" x="150" y="59" width="310" height="22"></rect>
+          <text x="470" y="74" font-family="Space Mono, monospace" font-size="11" fill="var(--primary)">Half of 1 kg</text>
+
+          <!-- Row 3: 1 kg = 1000 g -->
+          <text x="140" y="106" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">1 kg (1,000 g)</text>
+          <rect class="riso-bar-1" x="150" y="91" width="620" height="22"></rect>
+          <rect class="riso-bar-2" x="150" y="91" width="155" height="22"></rect>
+          <text x="640" y="106" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">4 × 250 g = 1 kg</text>
+
+          <!-- Row 4: 1 Quintal note -->
+          <text x="140" y="136" text-anchor="end" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">1 Quintal</text>
+          <rect class="riso-bar-3" x="150" y="121" width="620" height="18"></rect>
+          <text x="460" y="134" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">= 100 bars of 1 kg (100 kg total)</text>
+
+          <!-- X-axis ticks -->
+          <text x="150" y="164" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="var(--on-surface-variant)">0 g</text>
+          <text x="305" y="164" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="var(--on-surface-variant)">250 g</text>
+          <text x="460" y="164" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="var(--on-surface-variant)">500 g</text>
+          <text x="615" y="164" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="var(--on-surface-variant)">750 g</text>
+          <text x="770" y="164" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="var(--on-surface-variant)">1,000 g</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WEIGHING TOOLS -->
+    <section id="tools" class="lesson-section reveal-section">
+      <div>
+        <span class="kicker-magenta">02 · Instruments &amp; Standard Weights</span>
+        <h2 class="misregister section-title">Beam Balances Compare, Digital Scales Compute</h2>
+        <p>
+          In local markets and shops, two weighing tools do most of the work. Knowing how both read weight helps you verify quantities when buying produce or measuring ingredients.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="ink-block">
+          <div class="tool-schematic">
+            <svg width="320" height="160" viewBox="0 0 320 160" aria-hidden="true">
+              <!-- Base & pillar -->
+              <rect x="115" y="140" width="90" height="12" rx="3" fill="var(--on-surface)"></rect>
+              <rect x="154" y="40" width="12" height="100" fill="var(--primary)"></rect>
+              <!-- Center dial & pointer -->
+              <circle cx="160" cy="40" r="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></circle>
+              <line x1="160" y1="40" x2="160" y2="16" stroke="var(--tertiary)" stroke-width="3"></line>
+              <polygon points="160,10 155,20 165,20" fill="var(--tertiary)"></polygon>
+              <!-- Beam -->
+              <rect x="45" y="36" width="230" height="8" rx="4" fill="var(--on-surface)"></rect>
+              <!-- Left pan -->
+              <line x1="55" y1="44" x2="32" y2="108" stroke="var(--outline)" stroke-width="2"></line>
+              <line x1="55" y1="44" x2="78" y2="108" stroke="var(--outline)" stroke-width="2"></line>
+              <path d="M24 108 Q55 124 86 108 Z" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"></path>
+              <circle cx="55" cy="96" r="13" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"></circle>
+              <text x="55" y="100" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">ITEM</text>
+              <!-- Right pan -->
+              <line x1="265" y1="44" x2="242" y2="108" stroke="var(--outline)" stroke-width="2"></line>
+              <line x1="265" y1="44" x2="288" y2="108" stroke="var(--outline)" stroke-width="2"></line>
+              <path d="M234 108 Q265 124 296 108 Z" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></path>
+              <rect x="249" y="88" width="32" height="20" rx="2" fill="var(--on-surface)"></rect>
+              <text x="265" y="101" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="var(--on-primary)">1 kg</text>
+              <!-- Labels -->
+              <text x="55" y="142" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">Goods Pan</text>
+              <text x="265" y="142" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">Weights Pan</text>
+            </svg>
+          </div>
+          <span class="kicker-magenta">Traditional Comparison Tool</span>
+          <h3>Double-Pan Beam Balance (तराजु)</h3>
+          <p>
+            A beam balance works by comparing two sides. You place the object on one pan and add <strong>standard weights (ढक)</strong> to the other pan until the beam sits completely level and the center pointer points straight up.
+          </p>
+        </article>
+
+        <article class="ink-block-alt">
+          <div class="tool-schematic">
+            <svg width="320" height="160" viewBox="0 0 320 160" aria-hidden="true">
+              <!-- Weighing plate -->
+              <rect x="75" y="42" width="170" height="10" rx="3" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></rect>
+              <rect x="135" y="52" width="50" height="10" fill="var(--on-surface)"></rect>
+              <!-- Item on plate -->
+              <rect x="122" y="14" width="76" height="28" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="160" y="32" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">SUGAR</text>
+              <!-- Scale body -->
+              <rect x="65" y="62" width="190" height="82" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"></rect>
+              <!-- LCD Display -->
+              <rect x="85" y="76" width="150" height="36" rx="4" fill="var(--on-surface)"></rect>
+              <text x="160" y="100" text-anchor="middle" font-family="Space Mono, monospace" font-size="18" font-weight="700" fill="var(--primary-container)">1.250 kg</text>
+              <!-- Keypad dots -->
+              <rect x="92" y="122" width="28" height="12" rx="2" fill="var(--primary)"></rect>
+              <rect x="128" y="122" width="28" height="12" rx="2" fill="var(--primary)"></rect>
+              <rect x="164" y="122" width="28" height="12" rx="2" fill="var(--primary)"></rect>
+              <rect x="200" y="122" width="28" height="12" rx="2" fill="var(--tertiary)"></rect>
+            </svg>
+          </div>
+          <span class="kicker-magenta">Electronic Measurement Tool</span>
+          <h3>Digital / Electronic Scale</h3>
+          <p>
+            A digital scale uses an internal electronic sensor to measure downward force and displays the exact weight on a screen—often down to <strong>1 gram</strong>. For example, <span class="mono-num">1.250 kg</span> means <strong>1 kg 250 g</strong>.
+          </p>
+        </article>
+      </div>
+
+      <!-- Standard Weights Reference -->
+      <div>
+        <h3 style="margin-bottom:var(--space-sm);">Standard Weights You Will Use in the Playground</h3>
+        <div class="weights-strip">
+          <div class="weight-spec-tile">
+            <span class="stamp">100 g</span>
+            <strong>One-Tenth Kilogram</strong>
+            <span class="mono-num" style="font-size:0.85rem; color:var(--on-surface-variant);">10 × 100 g = 1 kg</span>
+          </div>
+          <div class="weight-spec-tile">
+            <span class="stamp">200 g</span>
+            <strong>One-Fifth Kilogram</strong>
+            <span class="mono-num" style="font-size:0.85rem; color:var(--on-surface-variant);">5 × 200 g = 1 kg</span>
+          </div>
+          <div class="weight-spec-tile">
+            <span class="stamp">250 g</span>
+            <strong>Quarter Kilogram (¼ kg)</strong>
+            <span class="mono-num" style="font-size:0.85rem; color:var(--on-surface-variant);">4 × 250 g = 1 kg</span>
+          </div>
+          <div class="weight-spec-tile">
+            <span class="stamp">500 g</span>
+            <strong>Half Kilogram (½ kg)</strong>
+            <span class="mono-num" style="font-size:0.85rem; color:var(--on-surface-variant);">2 × 500 g = 1 kg</span>
+          </div>
+          <div class="weight-spec-tile">
+            <span class="stamp">1 kg</span>
+            <strong>Base Kilogram (1,000 g)</strong>
+            <span class="mono-num" style="font-size:0.85rem; color:var(--on-surface-variant);">100 × 1 kg = 1 quintal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: UNIT CONVERSIONS -->
+    <section id="conversions" class="lesson-section reveal-section">
+      <div>
+        <span class="kicker-magenta">03 · Unit Conversion Rules</span>
+        <h2 class="misregister section-title">Multiply Going Down, Divide Going Up</h2>
+        <p>
+          To switch from a <strong>bigger unit</strong> to a <strong>smaller unit</strong>, multiply. To switch from a <strong>smaller unit</strong> to a <strong>bigger unit</strong>, divide—and keep any leftover remainder in the smaller unit.
+        </p>
+      </div>
+
+      <div class="conversion-grid">
+        <!-- Rules Reference Table -->
+        <div class="ink-block">
+          <h3 style="margin-bottom:var(--space-sm);">Golden Conversion Rules</h3>
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Conversion</th>
+                <th>Rule</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>kg → g</strong></td>
+                <td class="mono-num">× 1,000</td>
+                <td class="mono-num">3 kg = 3,000 g</td>
+              </tr>
+              <tr>
+                <td><strong>g → kg &amp; g</strong></td>
+                <td class="mono-num">÷ 1,000</td>
+                <td class="mono-num">2,450 g = 2 kg 450 g</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>quintal → kg</strong></td>
+                <td class="mono-num">× 100</td>
+                <td class="mono-num">4 q = 400 kg</td>
+              </tr>
+              <tr>
+                <td><strong>kg → q &amp; kg</strong></td>
+                <td class="mono-num">÷ 100</td>
+                <td class="mono-num">325 kg = 3 q 25 kg</td>
+              </tr>
+              <tr>
+                <td><strong>½ kg / ¼ kg / ¾ kg</strong></td>
+                <td class="mono-num">Fractions of 1,000 g</td>
+                <td class="mono-num">500 g / 250 g / 750 g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Converter Lab -->
+        <div class="ink-block-alt">
+          <span class="kicker-magenta">Interactive Unit Converter</span>
+          <h3>Test Any Weight Conversion Live</h3>
+          <p style="font-size:0.95rem; margin-bottom:var(--space-md);">
+            Type into any box below—or pick a Grade 4 benchmark preset—to watch quintals, kilograms, and grams update together.
+          </p>
+
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="conv-quintal">Quintals (q)</label>
+              <input class="riso-input" id="conv-quintal" type="number" min="0" step="0.01" value="0.015" oninput="convertFromQuintal(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="conv-kg">Kilograms (kg)</label>
+              <input class="riso-input" id="conv-kg" type="number" min="0" step="0.001" value="1.5" oninput="convertFromKg(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="conv-g">Grams (g)</label>
+              <input class="riso-input" id="conv-g" type="number" min="0" step="1" value="1500" oninput="convertFromGram(this.value)">
+            </div>
+          </div>
+
+          <div class="preset-row" aria-label="Benchmark conversion presets">
+            <button type="button" class="btn btn-secondary" onclick="applyConvPreset(250)">¼ kg (250 g)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyConvPreset(500)">½ kg (500 g)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyConvPreset(750)">¾ kg (750 g)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyConvPreset(2350)">2 kg 350 g</button>
+            <button type="button" class="btn btn-secondary" onclick="applyConvPreset(100000)">1 Quintal</button>
+          </div>
+
+          <div class="conversion-breakdown" id="conv-breakdown" aria-live="polite">
+            <strong>Mixed Unit Breakdown:</strong> 1 kg 500 g<br>
+            <strong>Step-by-step:</strong> 1.5 kg × 1,000 = 1,500 g · 1.5 kg ÷ 100 = 0.015 quintals
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE CANVAS WEIGHING SCALE PLAYGROUND -->
+    <section id="playground" class="lesson-section reveal-section">
+      <div>
+        <span class="kicker-magenta">04 · Hands-On Simulation</span>
+        <h2 class="misregister section-title">Interactive Weighing Scale Playground</h2>
+        <p>
+          Place standard weights (<strong>100 g, 200 g, 250 g, 500 g, 1 kg</strong>) onto the double-pan balance to match everyday items or experiment with two-pan unit equivalences. Watch the beam tilt, the needle swing, and the unit readouts update live.
+        </p>
+      </div>
+
+      <div class="playground-shell">
+        <!-- Canvas Stage -->
+        <div class="canvas-stage">
+          <div class="canvas-toolbar">
+            <div class="mode-switch" role="group" aria-label="Scale playground mode">
+              <button type="button" id="mode-item-btn" class="btn btn-active" onclick="setScaleMode('item')">Balance Items</button>
+              <button type="button" id="mode-equiv-btn" class="btn btn-secondary" onclick="setScaleMode('equiv')">Compare Both Pans</button>
+            </div>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" onclick="undoLastWeight()">
+                <i data-lucide="undo-2" style="width:16px;height:16px;"></i> Undo
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="clearPans()">
+                <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="scale-canvas" aria-label="Interactive double-pan weighing balance simulation"></canvas>
+          </div>
+
+          <div class="canvas-hint">
+            <span>Tip: Click any weight on a pan in the canvas (or its chip) to remove it.</span>
+            <span class="mono-num" id="canvas-angle-readout">Tilt: 0.0°</span>
+          </div>
+        </div>
+
+        <!-- Playground Controls & Live Readout -->
+        <div class="playground-controls">
+          <!-- Item Picker (Item Mode) OR Target Pan Picker (Equivalence Mode) -->
+          <div class="ink-block" id="item-mode-panel">
+            <div class="field-group">
+              <label class="field-label" for="item-select">Select Item for Left Pan</label>
+              <select class="riso-select" id="item-select" onchange="selectPlaygroundItem(this.value)">
+                <option value="apples">Basket of Apples (750 g)</option>
+                <option value="sugar">Sugar Packet (1 kg 250 g)</option>
+                <option value="potatoes">Bag of Potatoes (1 kg 500 g)</option>
+                <option value="spices">Spice &amp; Chili Jar (450 g)</option>
+                <option value="watermelon">Watermelon (2 kg 300 g)</option>
+                <option value="rice">Rice Sack (3 kg 100 g)</option>
+                <option value="mystery">Mystery Box (? g)</option>
+              </select>
+            </div>
+
+            <div id="mystery-row" style="display:none; margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-yellow" style="width:100%;" onclick="generateMysteryWeight()">
+                <i data-lucide="shuffle" style="width:16px;height:16px;"></i> New Mystery Weight
+              </button>
+            </div>
+
+            <div style="margin-top:var(--space-md);">
+              <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">Items Balanced So Far</span>
+              <div class="challenge-badges" id="challenge-badges"></div>
+            </div>
+          </div>
+
+          <div class="ink-block" id="equiv-mode-panel" style="display:none;">
+            <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">Target Pan for Adding Weights</span>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-sm);">
+              <button type="button" id="target-left-btn" class="btn btn-secondary" onclick="setActivePan('left')">Add to Left Pan</button>
+              <button type="button" id="target-right-btn" class="btn btn-active" onclick="setActivePan('right')">Add to Right Pan</button>
+            </div>
+            <p style="font-size:0.9rem; margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant);">
+              Try putting <strong>1 kg</strong> on the Left Pan and <strong>500 g + 250 g + 250 g</strong> on the Right Pan!
+            </p>
+          </div>
+
+          <!-- Standard Weight Tray -->
+          <div class="ink-block-blue-shadow">
+            <span class="field-label" style="display:block; margin-bottom:var(--space-sm);">Add Standard Weights (<span id="active-pan-label">Right Pan</span>)</span>
+            <div class="weight-buttons-grid">
+              <button type="button" class="btn btn-yellow weight-btn" onclick="addWeightToPan(100)">
+                <span>+ 100 g</span>
+                <span class="weight-btn-sub">1/10 kg</span>
+              </button>
+              <button type="button" class="btn btn-yellow weight-btn" onclick="addWeightToPan(200)">
+                <span>+ 200 g</span>
+                <span class="weight-btn-sub">1/5 kg</span>
+              </button>
+              <button type="button" class="btn btn-yellow weight-btn" onclick="addWeightToPan(250)">
+                <span>+ 250 g</span>
+                <span class="weight-btn-sub">¼ kg</span>
+              </button>
+              <button type="button" class="btn btn-yellow weight-btn" onclick="addWeightToPan(500)">
+                <span>+ 500 g</span>
+                <span class="weight-btn-sub">½ kg</span>
+              </button>
+              <button type="button" class="btn btn-primary weight-btn" style="grid-column: span 2;" onclick="addWeightToPan(1000)">
+                <span>+ 1 kg (1,000 g)</span>
+                <span class="weight-btn-sub">Standard Kilogram</span>
+              </button>
+            </div>
+
+            <div id="left-pan-chips-wrap" style="display:none; margin-top:var(--space-md);">
+              <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">Left Pan Weights (click to remove)</span>
+              <div class="pan-chips" id="left-pan-chips"></div>
+            </div>
+
+            <div style="margin-top:var(--space-md);">
+              <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">Right Pan Weights (click to remove)</span>
+              <div class="pan-chips" id="right-pan-chips"></div>
+            </div>
+          </div>
+
+          <!-- Live Load & Unit Conversion Readout -->
+          <div class="readout-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="field-label">Live Digital Readout</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" id="unit-fmt-mixed" class="btn btn-active" style="min-height:36px; padding:2px 8px; font-size:0.7rem;" onclick="setReadoutFormat('mixed')">kg &amp; g</button>
+                <button type="button" id="unit-fmt-grams" class="btn btn-secondary" style="min-height:36px; padding:2px 8px; font-size:0.7rem;" onclick="setReadoutFormat('grams')">Grams</button>
+                <button type="button" id="unit-fmt-dec" class="btn btn-secondary" style="min-height:36px; padding:2px 8px; font-size:0.7rem;" onclick="setReadoutFormat('decimal')">Decimal kg</button>
+              </div>
+            </div>
+
+            <div class="readout-grid">
+              <div class="readout-cell">
+                <span class="stat-label" style="display:block;">Left Pan</span>
+                <strong class="mono-num" id="left-readout" style="font-size:1.1rem;">750 g</strong>
+              </div>
+              <div class="readout-cell">
+                <span class="stat-label" style="display:block;">Right Pan</span>
+                <strong class="mono-num" id="right-readout" style="font-size:1.1rem;">0 g</strong>
+              </div>
+            </div>
+
+            <div class="balance-banner banner-unbalanced" id="balance-status-banner" aria-live="polite">
+              Place weights on the right pan to balance the item.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VERTICAL COLUMN ADDITION & SUBTRACTION -->
+    <section id="arithmetic" class="lesson-section reveal-section">
+      <div>
+        <span class="kicker-magenta">05 · Column Arithmetic with 1,000 g = 1 kg</span>
+        <h2 class="misregister section-title">Vertical Addition &amp; Subtraction With Carry &amp; Borrow</h2>
+        <p>
+          When adding or subtracting weights in columns, keep <strong>kg</strong> and <strong>g</strong> in separate columns. Remember that the bridge between columns is <span class="highlight-flood">1,000</span>, not 10!
+        </p>
+      </div>
+
+      <div class="arithmetic-layout">
+        <!-- Controls & Rules -->
+        <div class="ink-block-alt">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);" role="group" aria-label="Operation type">
+            <button type="button" id="op-add-btn" class="btn btn-active" onclick="setArithOp('add')">Addition (+ Carry)</button>
+            <button type="button" id="op-sub-btn" class="btn btn-secondary" onclick="setArithOp('sub')">Subtraction (− Borrow)</button>
+          </div>
+
+          <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">Try Textbook Examples</span>
+          <div class="preset-row" style="margin-bottom:var(--space-md);" id="arith-presets">
+            <button type="button" class="btn btn-secondary" onclick="loadArithPreset('add', 4, 750, 2, 650)">4 kg 750 g + 2 kg 650 g</button>
+            <button type="button" class="btn btn-secondary" onclick="loadArithPreset('add', 5, 800, 3, 450)">5 kg 800 g + 3 kg 450 g</button>
+            <button type="button" class="btn btn-secondary" onclick="loadArithPreset('sub', 8, 250, 3, 700)">8 kg 250 g − 3 kg 700 g</button>
+            <button type="button" class="btn btn-secondary" onclick="loadArithPreset('sub', 10, 150, 4, 650)">10 kg 150 g − 4 kg 650 g</button>
+          </div>
+
+          <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">Or Enter Your Own Weights</span>
+          <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="arith-kg1">Top kg</label>
+              <input class="riso-input" id="arith-kg1" type="number" min="0" max="999" value="4" oninput="updateCustomArith()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="arith-g1">Top g (0–999)</label>
+              <input class="riso-input" id="arith-g1" type="number" min="0" max="999" value="750" oninput="updateCustomArith()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="arith-kg2">Bottom kg</label>
+              <input class="riso-input" id="arith-kg2" type="number" min="0" max="999" value="2" oninput="updateCustomArith()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="arith-g2">Bottom g (0–999)</label>
+              <input class="riso-input" id="arith-g2" type="number" min="0" max="999" value="650" oninput="updateCustomArith()">
+            </div>
+          </div>
+          <div id="arith-input-error" style="font-family:var(--font-label); font-size:0.8rem; color:var(--error); min-height:20px;"></div>
+        </div>
+
+        <!-- Vertical Column Board -->
+        <div class="column-board">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 style="margin:0;" id="arith-board-title">Vertical Addition with Carry-Over</h3>
+            <span class="stamp" id="arith-step-badge">Step 4 of 4</span>
+          </div>
+
+          <table class="col-math-table" aria-label="Vertical column arithmetic workspace">
+            <thead>
+              <tr>
+                <th></th>
+                <th>kg</th>
+                <th>g</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="col-carry-row" id="col-carry-row">
+                <td></td>
+                <td id="carry-kg-cell"></td>
+                <td id="carry-g-cell"></td>
+              </tr>
+              <tr>
+                <td></td>
+                <td id="row1-kg-cell">4</td>
+                <td id="row1-g-cell">750</td>
+              </tr>
+              <tr>
+                <td class="col-op-cell" id="col-op-symbol">+</td>
+                <td id="row2-kg-cell">2</td>
+                <td id="row2-g-cell">650</td>
+              </tr>
+              <tr class="col-answer-row">
+                <td>=</td>
+                <td id="ans-kg-cell">7</td>
+                <td id="ans-g-cell">400</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="step-explanation">
+            <div class="step-pills">
+              <button type="button" id="arith-step-1" class="btn btn-secondary" style="min-height:36px; padding:4px 10px;" onclick="setArithStep(1)">1. Align</button>
+              <button type="button" id="arith-step-2" class="btn btn-secondary" style="min-height:36px; padding:4px 10px;" onclick="setArithStep(2)">2. Grams</button>
+              <button type="button" id="arith-step-3" class="btn btn-secondary" style="min-height:36px; padding:4px 10px;" onclick="setArithStep(3)">3. Carry/Borrow</button>
+              <button type="button" id="arith-step-4" class="btn btn-yellow" style="min-height:36px; padding:4px 10px;" onclick="setArithStep(4)">4. Final</button>
+            </div>
+            <div id="arith-step-text" style="font-size:0.95rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRACTICE QUIZ -->
+    <section id="quiz" class="lesson-section reveal-section">
+      <div>
+        <span class="kicker-magenta">06 · Mastery Check</span>
+        <h2 class="misregister section-title">Practice Quiz With Step-by-Step Explanations</h2>
+        <p>
+          Test your understanding of units, conversions, beam balance equivalences, and vertical column arithmetic. Select an answer for instant feedback and a complete worked solution.
+        </p>
+      </div>
+
+      <div class="quiz-header-bar">
+        <div>
+          <span class="stat-label" style="display:block;">Your Score</span>
+          <strong class="mono-num" id="quiz-score-banner" style="font-size:1.35rem;">0 / 8 Correct (0 Answered)</strong>
+        </div>
+        <div class="quiz-progress-track" aria-label="Quiz completion progress">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetQuiz(this)">Reset Quiz</button>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="lesson-footer">
+      <span>Grade 4 Mathematics · Lesson 11: Weight (तौल)</span>
+      <span>Content grounded in Grade 4 Mathematics Curriculum and Grade 4–5 Specification Grid &amp; Model Questions (2080).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA & STATE
+    // =========================================================================
+    const PLAYGROUND_ITEMS = [
+      { id: `apples`, name: `Basket of Apples`, grams: 750, colorToken: `--secondary` },
+      { id: `sugar`, name: `Sugar Packet`, grams: 1250, colorToken: `--primary` },
+      { id: `potatoes`, name: `Bag of Potatoes`, grams: 1500, colorToken: `--canvas-wood` },
+      { id: `spices`, name: `Spice & Chili Jar`, grams: 450, colorToken: `--tertiary` },
+      { id: `watermelon`, name: `Watermelon`, grams: 2300, colorToken: `--canvas-green` },
+      { id: `rice`, name: `Rice Sack`, grams: 3100, colorToken: `--primary-container` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `Standard Units`,
+        prompt: `A farmer harvests 1 large sack of paddy that weighs 100 kg. Which unit best describes this sack?`,
+        options: [`100 grams`, `1 quintal`, `10 quintals`, `1 kilogram`],
+        correctIndex: 1,
+        explanation: `1 quintal equals 100 kg. Heavy farm grain sacks weighing 100 kg are measured as 1 quintal.`
+      },
+      {
+        id: `q2`,
+        topic: `Unit Conversion (kg to g)`,
+        prompt: `A bag of flour weighs 3 kg 450 g. What is its total weight in grams?`,
+        options: [`345 g`, `3,045 g`, `3,450 g`, `34,500 g`],
+        correctIndex: 2,
+        explanation: `Since 1 kg = 1,000 g, multiply 3 × 1,000 = 3,000 g. Then add 450 g: 3,000 g + 450 g = 3,450 g.`
+      },
+      {
+        id: `q3`,
+        topic: `Quintal Conversion`,
+        prompt: `A storekeeper has 4 quintals 25 kg of wheat. How many kilograms of wheat is that in total?`,
+        options: [`425 kg`, `4,025 kg`, `42.5 kg`, `65 kg`],
+        correctIndex: 0,
+        explanation: `1 quintal = 100 kg, so 4 quintals = 4 × 100 = 400 kg. Adding 25 kg gives 400 + 25 = 425 kg.`
+      },
+      {
+        id: `q4`,
+        topic: `Beam Balance Equivalence`,
+        prompt: `Which set of standard weights on the right pan will balance a 1 kg 500 g bag of potatoes on the left pan?`,
+        options: [
+          `1 kg + 250 g`,
+          `500 g + 500 g + 250 g`,
+          `1 kg + 250 g + 250 g`,
+          `500 g + 200 g + 100 g`
+        ],
+        correctIndex: 2,
+        explanation: `1 kg 500 g equals 1,500 g. Adding 1 kg (1,000 g) + 250 g + 250 g gives 1,500 g, so both pans balance evenly.`
+      },
+      {
+        id: `q5`,
+        topic: `Vertical Addition (Carry-Over)`,
+        prompt: `Maya buys 2 kg 650 g of apples and 1 kg 750 g of oranges. What is the total weight of the fruits?`,
+        options: [`3 kg 400 g`, `4 kg 400 g`, `4 kg 300 g`, `3 kg 1,400 g`],
+        correctIndex: 1,
+        explanation: `Add grams first: 650 g + 750 g = 1,400 g. Since 1,400 g = 1 kg + 400 g, write 400 g and carry 1 kg to the kg column: 2 + 1 + 1 = 4 kg. Total = 4 kg 400 g.`
+      },
+      {
+        id: `q6`,
+        topic: `Vertical Subtraction (Borrowing)`,
+        prompt: `A sack had 7 kg 200 g of rice. After using 2 kg 750 g for a family feast, how much rice remains?`,
+        options: [`5 kg 550 g`, `4 kg 450 g`, `4 kg 550 g`, `5 kg 450 g`],
+        correctIndex: 1,
+        explanation: `We cannot subtract 750 g from 200 g. Borrow 1 kg (= 1,000 g) from 7 kg, leaving 6 kg and making 1,200 g. Now subtract: 1,200 g − 750 g = 450 g, and 6 kg − 2 kg = 4 kg. Remaining = 4 kg 450 g.`
+      },
+      {
+        id: `q7`,
+        topic: `Fraction of a Kilogram`,
+        prompt: `A shopkeeper puts one 500 g weight and one 250 g weight on a scale. How much of a kilogram is this?`,
+        options: [`¼ kg`, `½ kg`, `¾ kg`, `1 kg`],
+        correctIndex: 2,
+        explanation: `500 g + 250 g = 750 g. Because 250 g is ¼ kg and 500 g is ½ kg (2/4 kg), together they make 3/4 kg (750 g).`
+      },
+      {
+        id: `q8`,
+        topic: `Equal Bundles Problem`,
+        prompt: `A farmer buys 3 bundles of fencing wire of equal weight. All 3 bundles together weigh 15 kg 600 g. What is the weight of 1 bundle?`,
+        options: [`5 kg 200 g`, `5 kg 300 g`, `4 kg 200 g`, `5 kg 600 g`],
+        correctIndex: 0,
+        explanation: `Divide both units equally by 3: 15 kg ÷ 3 = 5 kg, and 600 g ÷ 3 = 200 g. Each bundle weighs 5 kg 200 g.`
+      }
+    ];
+
+    const state = {
+      scaleMode: `item`, // 'item' | 'equiv'
+      activePan: `right`, // 'left' | 'right'
+      selectedItemId: `apples`,
+      mysteryGrams: 1350,
+      leftWeights: [],
+      rightWeights: [],
+      weightHistory: [], // { pan: 'left'|'right', grams: number }
+      readoutFormat: `mixed`, // 'mixed' | 'grams' | 'decimal'
+      balancedItems: new Set(),
+      arithOp: `add`,
+      arithKg1: 4,
+      arithG1: 750,
+      arithKg2: 2,
+      arithG2: 650,
+      arithStep: 4,
+      quizAnswers: {} // { q1: chosenIndex }
+    };
+
+    // Canvas animation state
+    let animFrameId = null;
+    let currentAngle = 0; // radians
+    let angleVelocity = 0;
+    let canvasHitBoxes = []; // clickable weight rects on pans
+
+    // =========================================================================
+    // FORMATTING HELPERS
+    // =========================================================================
+    function formatGramsReadable(grams, mode) {
+      const g = Math.max(0, Math.round(grams));
+      if (mode === `grams`) {
+        return `${g.toLocaleString(`en-US`)} g`;
+      }
+      if (mode === `decimal`) {
+        return `${(g / 1000).toFixed(3).replace(/\.?0+$/, ``) || `0`} kg`;
+      }
+      // mixed
+      const kg = Math.floor(g / 1000);
+      const rem = g % 1000;
+      if (kg === 0) return `${rem} g`;
+      if (rem === 0) return `${kg} kg`;
+      return `${kg} kg ${rem} g`;
+    }
+
+    function getTokenColor(varName, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      return val || fallback;
+    }
+
+    // =========================================================================
+    // PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function loadAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) {
+        return null;
+      }
+      try {
+        return await window.notebookAppApi.getAppState();
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState({
+          balancedItems: Array.from(state.balancedItems),
+          quizAnswers: state.quizAnswers,
+          scaleMode: state.scaleMode,
+          selectedItemId: state.selectedItemId
+        });
+      } catch (err) {
+        // Ignore persistence errors outside sandbox
+      }
+    }
+
+    // =========================================================================
+    // SECTION 3: CONVERSION WORKBENCH
+    // =========================================================================
+    function updateConversionDisplay(totalGrams) {
+      const g = Math.max(0, Math.round(totalGrams));
+      const kg = Math.floor(g / 1000);
+      const remG = g % 1000;
+      const q = g / 100000;
+      const qWhole = Math.floor(g / 100000);
+      const qRemKg = Math.floor((g % 100000) / 1000);
+
+      const breakdown = document.getElementById(`conv-breakdown`);
+      if (!breakdown) return;
+
+      let mixedText = formatGramsReadable(g, `mixed`);
+      if (qWhole > 0) {
+        mixedText = `${qWhole} quintal${qWhole > 1 ? `s` : ``} ${qRemKg} kg ${remG} g`;
+      }
+
+      breakdown.innerHTML =
+        `<strong>Mixed Unit Breakdown:</strong> ${mixedText}<br>` +
+        `<strong>Step-by-step:</strong> ${(g / 1000).toFixed(3).replace(/\.?0+$/, ``)} kg × 1,000 = ${g.toLocaleString(`en-US`)} g · ` +
+        `${(g / 1000).toFixed(3).replace(/\.?0+$/, ``)} kg ÷ 100 = ${q.toFixed(4).replace(/\.?0+$/, ``)} quintals`;
+    }
+
+    function convertFromQuintal(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num < 0) return;
+      const grams = Math.round(num * 100000);
+      const kgEl = document.getElementById(`conv-kg`);
+      const gEl = document.getElementById(`conv-g`);
+      if (kgEl) kgEl.value = (grams / 1000).toString();
+      if (gEl) gEl.value = grams.toString();
+      updateConversionDisplay(grams);
+    }
+
+    function convertFromKg(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num < 0) return;
+      const grams = Math.round(num * 1000);
+      const qEl = document.getElementById(`conv-quintal`);
+      const gEl = document.getElementById(`conv-g`);
+      if (qEl) qEl.value = (grams / 100000).toString();
+      if (gEl) gEl.value = grams.toString();
+      updateConversionDisplay(grams);
+    }
+
+    function convertFromGram(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num < 0) return;
+      const grams = Math.round(num);
+      const qEl = document.getElementById(`conv-quintal`);
+      const kgEl = document.getElementById(`conv-kg`);
+      if (qEl) qEl.value = (grams / 100000).toString();
+      if (kgEl) kgEl.value = (grams / 1000).toString();
+      updateConversionDisplay(grams);
+    }
+
+    function applyConvPreset(grams) {
+      const qEl = document.getElementById(`conv-quintal`);
+      const kgEl = document.getElementById(`conv-kg`);
+      const gEl = document.getElementById(`conv-g`);
+      if (qEl) qEl.value = (grams / 100000).toString();
+      if (kgEl) kgEl.value = (grams / 1000).toString();
+      if (gEl) gEl.value = grams.toString();
+      updateConversionDisplay(grams);
+    }
+
+    // =========================================================================
+    // SECTION 4: CANVAS WEIGHING SCALE PLAYGROUND
+    // =========================================================================
+    function getLeftPanGrams() {
+      if (state.scaleMode === `item`) {
+        if (state.selectedItemId === `mystery`) return state.mysteryGrams;
+        const found = PLAYGROUND_ITEMS.find((it) => it.id === state.selectedItemId);
+        return found ? found.grams : 750;
+      }
+      return state.leftWeights.reduce((acc, w) => acc + w, 0);
+    }
+
+    function getRightPanGrams() {
+      return state.rightWeights.reduce((acc, w) => acc + w, 0);
+    }
+
+    function setScaleMode(mode) {
+      state.scaleMode = mode;
+      const itemBtn = document.getElementById(`mode-item-btn`);
+      const equivBtn = document.getElementById(`mode-equiv-btn`);
+      const itemPanel = document.getElementById(`item-mode-panel`);
+      const equivPanel = document.getElementById(`equiv-mode-panel`);
+      const leftChipsWrap = document.getElementById(`left-pan-chips-wrap`);
+
+      if (mode === `item`) {
+        state.activePan = `right`;
+        if (itemBtn) itemBtn.className = `btn btn-active`;
+        if (equivBtn) equivBtn.className = `btn btn-secondary`;
+        if (itemPanel) itemPanel.style.display = `block`;
+        if (equivPanel) equivPanel.style.display = `none`;
+        if (leftChipsWrap) leftChipsWrap.style.display = `none`;
+      } else {
+        if (itemBtn) itemBtn.className = `btn btn-secondary`;
+        if (equivBtn) equivBtn.className = `btn btn-active`;
+        if (itemPanel) itemPanel.style.display = `none`;
+        if (equivPanel) equivPanel.style.display = `block`;
+        if (leftChipsWrap) leftChipsWrap.style.display = `block`;
+      }
+      updateActivePanUI();
+      updatePlaygroundUI();
+      saveAppState();
+    }
+
+    function setActivePan(pan) {
+      state.activePan = pan;
+      updateActivePanUI();
+    }
+
+    function updateActivePanUI() {
+      const leftBtn = document.getElementById(`target-left-btn`);
+      const rightBtn = document.getElementById(`target-right-btn`);
+      const label = document.getElementById(`active-pan-label`);
+      if (state.scaleMode === `item`) {
+        if (label) label.textContent = `Right Pan`;
+        return;
+      }
+      if (state.activePan === `left`) {
+        if (leftBtn) leftBtn.className = `btn btn-active`;
+        if (rightBtn) rightBtn.className = `btn btn-secondary`;
+        if (label) label.textContent = `Left Pan`;
+      } else {
+        if (leftBtn) leftBtn.className = `btn btn-secondary`;
+        if (rightBtn) rightBtn.className = `btn btn-active`;
+        if (label) label.textContent = `Right Pan`;
+      }
+    }
+
+    function selectPlaygroundItem(itemId) {
+      state.selectedItemId = itemId;
+      const mysteryRow = document.getElementById(`mystery-row`);
+      if (mysteryRow) {
+        mysteryRow.style.display = itemId === `mystery` ? `block` : `none`;
+      }
+      updatePlaygroundUI();
+      saveAppState();
+    }
+
+    function generateMysteryWeight() {
+      // Random multiple of 50g between 350g and 2500g
+      const steps = Math.floor(Math.random() * 44) + 7;
+      state.mysteryGrams = steps * 50;
+      state.rightWeights = [];
+      state.weightHistory = [];
+      updatePlaygroundUI();
+    }
+
+    function addWeightToPan(grams) {
+      const targetPan = state.scaleMode === `item` ? `right` : state.activePan;
+      const arr = targetPan === `left` ? state.leftWeights : state.rightWeights;
+      if (arr.length >= 16) return; // Keep stack clean on pan
+      arr.push(grams);
+      state.weightHistory.push({ pan: targetPan, grams: grams });
+      updatePlaygroundUI();
+    }
+
+    function removeWeightAt(pan, idx) {
+      const arr = pan === `left` ? state.leftWeights : state.rightWeights;
+      if (idx >= 0 && idx < arr.length) {
+        arr.splice(idx, 1);
+        updatePlaygroundUI();
+      }
+    }
+
+    function undoLastWeight() {
+      while (state.weightHistory.length > 0) {
+        const last = state.weightHistory.pop();
+        const arr = last.pan === `left` ? state.leftWeights : state.rightWeights;
+        const pos = arr.lastIndexOf(last.grams);
+        if (pos !== -1) {
+          arr.splice(pos, 1);
+          break;
+        }
+      }
+      updatePlaygroundUI();
+    }
+
+    function clearPans() {
+      state.leftWeights = [];
+      state.rightWeights = [];
+      state.weightHistory = [];
+      updatePlaygroundUI();
+    }
+
+    function setReadoutFormat(fmt) {
+      state.readoutFormat = fmt;
+      const bMixed = document.getElementById(`unit-fmt-mixed`);
+      const bGrams = document.getElementById(`unit-fmt-grams`);
+      const bDec = document.getElementById(`unit-fmt-dec`);
+      if (bMixed) bMixed.className = fmt === `mixed` ? `btn btn-active` : `btn btn-secondary`;
+      if (bGrams) bGrams.className = fmt === `grams` ? `btn btn-active` : `btn btn-secondary`;
+      if (bDec) bDec.className = fmt === `decimal` ? `btn btn-active` : `btn btn-secondary`;
+      updatePlaygroundUI();
+    }
+
+    function renderPanChips(containerId, weights, panName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (weights.length === 0) {
+        container.innerHTML = `<span style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant);">Empty pan</span>`;
+        return;
+      }
+      container.innerHTML = ``;
+      weights.forEach((w, idx) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `pan-chip`;
+        btn.textContent = `${w === 1000 ? `1 kg` : `${w} g`} ×`;
+        btn.setAttribute(`aria-label`, `Remove ${w === 1000 ? `1 kg` : `${w} g`} from ${panName} pan`);
+        btn.onclick = function () { removeWeightAt(panName, idx); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderChallengeBadges() {
+      const wrap = document.getElementById(`challenge-badges`);
+      if (!wrap) return;
+      wrap.innerHTML = ``;
+      PLAYGROUND_ITEMS.forEach((item) => {
+        const done = state.balancedItems.has(item.id);
+        const span = document.createElement(`span`);
+        span.className = done ? `challenge-dot done` : `challenge-dot`;
+        span.textContent = done ? `✓ ${item.name}` : item.name;
+        wrap.appendChild(span);
+      });
+
+      const heroCount = document.getElementById(`hero-balanced-count`);
+      if (heroCount) {
+        heroCount.textContent = `${state.balancedItems.size} / ${PLAYGROUND_ITEMS.length}`;
+      }
+    }
+
+    function updatePlaygroundUI() {
+      const leftG = getLeftPanGrams();
+      const rightG = getRightPanGrams();
+
+      const leftReadout = document.getElementById(`left-readout`);
+      const rightReadout = document.getElementById(`right-readout`);
+      const banner = document.getElementById(`balance-status-banner`);
+
+      if (leftReadout) {
+        if (state.scaleMode === `item` && state.selectedItemId === `mystery` && leftG !== rightG) {
+          leftReadout.textContent = `? (Mystery)`;
+        } else {
+          leftReadout.textContent = formatGramsReadable(leftG, state.readoutFormat);
+        }
+      }
+      if (rightReadout) {
+        rightReadout.textContent = formatGramsReadable(rightG, state.readoutFormat);
+      }
+
+      if (banner) {
+        if (leftG === 0 && rightG === 0) {
+          banner.className = `balance-banner banner-empty`;
+          banner.textContent = `Add weights to either pan to begin comparing loads.`;
+        } else if (leftG === rightG) {
+          banner.className = `balance-banner banner-balanced`;
+          banner.textContent = `BALANCED! Both pans hold ${formatGramsReadable(rightG, `mixed`)} (${rightG.toLocaleString(`en-US`)} g).`;
+          if (state.scaleMode === `item` && state.selectedItemId !== `mystery`) {
+            if (!state.balancedItems.has(state.selectedItemId)) {
+              state.balancedItems.add(state.selectedItemId);
+              saveAppState();
+            }
+          }
+        } else if (rightG < leftG) {
+          const diff = leftG - rightG;
+          banner.className = `balance-banner banner-unbalanced`;
+          if (state.scaleMode === `item` && state.selectedItemId === `mystery`) {
+            banner.textContent = `Left pan is heavier — add more weights to the right pan!`;
+          } else {
+            banner.textContent = `Left pan is heavier by ${formatGramsReadable(diff, state.readoutFormat)} — add more on the right.`;
+          }
+        } else {
+          const diff = rightG - leftG;
+          banner.className = `balance-banner banner-unbalanced`;
+          if (state.scaleMode === `item` && state.selectedItemId === `mystery`) {
+            banner.textContent = `Right pan is heavier — remove some weights to balance!`;
+          } else {
+            banner.textContent = `Right pan is heavier by ${formatGramsReadable(diff, state.readoutFormat)} — remove some weight.`;
+          }
+        }
+      }
+
+      renderPanChips(`left-pan-chips`, state.leftWeights, `left`);
+      renderPanChips(`right-pan-chips`, state.rightWeights, `right`);
+      renderChallengeBadges();
+    }
+
+    // Canvas Rendering Loop
+    function resizeScaleCanvas() {
+      const canvas = document.getElementById(`scale-canvas`);
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = Math.max(300, Math.floor(rect.width));
+      const cssH = Math.max(340, Math.floor(rect.height));
+      if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+        canvas.width = cssW * dpr;
+        canvas.height = cssH * dpr;
+      }
+      return { canvas: canvas, ctx: canvas.getContext(`2d`), w: cssW, h: cssH, dpr: dpr };
+    }
+
+    function drawStandardWeightBlock(ctx, cx, bottomY, grams, colors) {
+      let w = 36;
+      let h = 22;
+      let fill = colors.iron;
+      let textFill = colors.white;
+      let label = `${grams}g`;
+
+      if (grams === 1000) {
+        w = 56; h = 32; fill = colors.navy; textFill = colors.white; label = `1 kg`;
+      } else if (grams === 500) {
+        w = 48; h = 28; fill = colors.blue; textFill = colors.white; label = `500g`;
+      } else if (grams === 250) {
+        w = 42; h = 24; fill = colors.yellow; textFill = colors.navy; label = `250g`;
+      } else if (grams === 200) {
+        w = 38; h = 22; fill = colors.pink; textFill = colors.navy; label = `200g`;
+      } else {
+        w = 34; h = 19; fill = colors.paper; textFill = colors.navy; label = `100g`;
+      }
+
+      const x = cx - w / 2;
+      const y = bottomY - h;
+
+      // Small top handle knob
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = colors.navy;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(cx - w * 0.18, y - 5, w * 0.36, 6, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Trapezoid/rect body
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = textFill;
+      ctx.font = `700 10px "Space Mono", monospace`;
+      ctx.textAlign = `center`;
+      ctx.textBaseline = `middle`;
+      ctx.fillText(label, cx, y + h / 2 + 1);
+
+      return { x: x, y: y - 5, w: w, h: h + 5, heightUsed: h + 6 };
+    }
+
+    function drawItemIllustration(ctx, cx, panY, itemId, colors) {
+      ctx.save();
+      ctx.strokeStyle = colors.navy;
+      ctx.lineWidth = 2;
+
+      if (itemId === `apples`) {
+        // Basket + 3 apples
+        ctx.fillStyle = colors.wood;
+        ctx.beginPath();
+        ctx.moveTo(cx - 34, panY - 26);
+        ctx.lineTo(cx + 34, panY - 26);
+        ctx.lineTo(cx + 24, panY);
+        ctx.lineTo(cx - 24, panY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        const appleOffsets = [-16, 0, 16];
+        appleOffsets.forEach((dx, i) => {
+          ctx.fillStyle = i === 1 ? colors.magenta : colors.pink;
+          ctx.beginPath();
+          ctx.arc(cx + dx, panY - 32, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+      } else if (itemId === `sugar`) {
+        ctx.fillStyle = colors.white;
+        ctx.beginPath();
+        ctx.roundRect(cx - 26, panY - 56, 52, 56, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = colors.blue;
+        ctx.fillRect(cx - 26, panY - 36, 52, 18);
+        ctx.fillStyle = colors.white;
+        ctx.font = `700 10px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`SUGAR`, cx, panY - 24);
+      } else if (itemId === `potatoes`) {
+        ctx.fillStyle = colors.wood;
+        ctx.beginPath();
+        ctx.roundRect(cx - 30, panY - 50, 60, 50, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = colors.navy;
+        ctx.font = `700 9px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`POTATOES`, cx, panY - 22);
+      } else if (itemId === `spices`) {
+        ctx.fillStyle = colors.yellow;
+        ctx.beginPath();
+        ctx.roundRect(cx - 20, panY - 46, 40, 46, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = colors.navy;
+        ctx.fillRect(cx - 16, panY - 54, 32, 8);
+        ctx.font = `700 9px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`SPICE`, cx, panY - 20);
+      } else if (itemId === `watermelon`) {
+        ctx.fillStyle = colors.green;
+        ctx.beginPath();
+        ctx.ellipse(cx, panY - 26, 36, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = colors.yellow;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, panY - 26, 20, -0.7, 0.7);
+        ctx.stroke();
+      } else if (itemId === `rice`) {
+        ctx.fillStyle = colors.yellow;
+        ctx.beginPath();
+        ctx.roundRect(cx - 34, panY - 62, 68, 62, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = colors.navy;
+        ctx.font = `700 11px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`RICE`, cx, panY - 28);
+      } else {
+        // Mystery box
+        ctx.fillStyle = colors.pink;
+        ctx.beginPath();
+        ctx.roundRect(cx - 28, panY - 54, 56, 54, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = colors.navy;
+        ctx.font = `700 24px "Archivo", sans-serif`;
+        ctx.textAlign = `center`;
+        ctx.fillText(`?`, cx, panY - 20);
+      }
+
+      ctx.restore();
+    }
+
+    function drawPanWeightsStack(ctx, panCenterX, panSurfaceY, weights, panName, colors) {
+      // Arrange in neat rows of up to 4 per layer
+      const perRow = 3;
+      const spacingX = 48;
+      let layerBottomY = panSurfaceY;
+
+      for (let i = 0; i < weights.length; i += perRow) {
+        const slice = weights.slice(i, i + perRow);
+        const rowWidth = (slice.length - 1) * spacingX;
+        let maxLayerH = 0;
+
+        slice.forEach((grams, colIdx) => {
+          const cx = panCenterX - rowWidth / 2 + colIdx * spacingX;
+          const box = drawStandardWeightBlock(ctx, cx, layerBottomY, grams, colors);
+          maxLayerH = Math.max(maxLayerH, box.heightUsed);
+          canvasHitBoxes.push({
+            pan: panName,
+            index: i + colIdx,
+            x: box.x,
+            y: box.y,
+            w: box.w,
+            h: box.h
+          });
+        });
+        layerBottomY -= (maxLayerH + 2);
+      }
+    }
+
+    function renderScaleFrame() {
+      const info = resizeScaleCanvas();
+      if (!info) return;
+      const { ctx, w, h, dpr } = info;
+
+      const colors = {
+        paper: getTokenColor(`--canvas-paper`, `#fdfbf6`),
+        navy: getTokenColor(`--on-surface`, `#1d2a5a`),
+        blue: getTokenColor(`--primary`, `#006aa8`),
+        pink: getTokenColor(`--secondary`, `#ff52b4`),
+        magenta: getTokenColor(`--tertiary`, `#d00074`),
+        yellow: getTokenColor(`--primary-container`, `#ffe800`),
+        green: getTokenColor(`--positive`, `#0b6e46`),
+        wood: getTokenColor(`--canvas-wood`, `#c78b4b`),
+        iron: getTokenColor(`--canvas-iron`, `#283566`),
+        white: getTokenColor(`--on-primary`, `#ffffff`),
+        muted: getTokenColor(`--outline-variant`, `#c3c6d9`)
+      };
+
+      const leftG = getLeftPanGrams();
+      const rightG = getRightPanGrams();
+      const diff = rightG - leftG; // positive => right heavier (clockwise tilt)
+      const maxTilt = 0.24; // ~13.7 degrees
+      const targetAngle = Math.max(-maxTilt, Math.min(maxTilt, diff / 1600));
+
+      // Spring-damper physics
+      const stiffness = 0.12;
+      const damping = 0.78;
+      angleVelocity = (angleVelocity + (targetAngle - currentAngle) * stiffness) * damping;
+      currentAngle += angleVelocity;
+
+      const degReadout = document.getElementById(`canvas-angle-readout`);
+      if (degReadout) {
+        const deg = (currentAngle * 180 / Math.PI).toFixed(1);
+        degReadout.textContent = `Tilt: ${deg}°`;
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle graph background lines
+      ctx.strokeStyle = colors.muted;
+      ctx.lineWidth = 0.6;
+      for (let gx = 40; gx < w; gx += 40) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 40; gy < h; gy += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      const cx = w / 2;
+      const baseY = h - 30;
+      const pivotY = 112;
+      const halfBeam = Math.min(185, w * 0.33);
+      const chainLen = 135;
+
+      // Ground line
+      ctx.strokeStyle = colors.navy;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(24, baseY);
+      ctx.lineTo(w - 24, baseY);
+      ctx.stroke();
+
+      // Base block
+      ctx.fillStyle = colors.navy;
+      ctx.beginPath();
+      ctx.roundRect(cx - 72, baseY - 18, 144, 18, 4);
+      ctx.fill();
+
+      // Pillar
+      ctx.fillStyle = colors.blue;
+      ctx.strokeStyle = colors.navy;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(cx - 10, pivotY, 20, baseY - pivotY - 18, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // Top balance degree arc
+      ctx.strokeStyle = colors.navy;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, pivotY, 44, -Math.PI * 0.72, -Math.PI * 0.28);
+      ctx.stroke();
+      // Center zero tick
+      ctx.strokeStyle = leftG === rightG && leftG > 0 ? colors.green : colors.magenta;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx, pivotY - 40);
+      ctx.lineTo(cx, pivotY - 52);
+      ctx.stroke();
+
+      // Rotating Beam & Pointer
+      ctx.save();
+      ctx.translate(cx, pivotY);
+      ctx.rotate(currentAngle);
+
+      // Pointer needle (points straight up when angle = 0)
+      const isBalanced = leftG === rightG && leftG > 0;
+      ctx.fillStyle = isBalanced ? colors.green : colors.magenta;
+      ctx.strokeStyle = colors.navy;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -48);
+      ctx.lineTo(-6, -12);
+      ctx.lineTo(6, -12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Beam bar
+      ctx.fillStyle = colors.navy;
+      ctx.beginPath();
+      ctx.roundRect(-halfBeam - 10, -7, (halfBeam + 10) * 2, 14, 7);
+      ctx.fill();
+
+      // End hooks
+      ctx.fillStyle = colors.yellow;
+      ctx.beginPath();
+      ctx.arc(-halfBeam, 0, 6, 0, Math.PI * 2);
+      ctx.arc(halfBeam, 0, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Pivot cap
+      ctx.fillStyle = colors.yellow;
+      ctx.strokeStyle = colors.navy;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(cx, pivotY, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Calculate exact pan anchor coordinates in world space
+      const leftHookX = cx - halfBeam * Math.cos(currentAngle);
+      const leftHookY = pivotY - halfBeam * Math.sin(currentAngle);
+      const rightHookX = cx + halfBeam * Math.cos(currentAngle);
+      const rightHookY = pivotY + halfBeam * Math.sin(currentAngle);
+
+      const leftPanY = leftHookY + chainLen;
+      const rightPanY = rightHookY + chainLen;
+      const panHalfW = Math.min(72, halfBeam * 0.44);
+
+      canvasHitBoxes = [];
+
+      // Helper to draw hanging pan
+      function drawPan(hookX, hookY, panY, panColor, panLabel, weightText) {
+        // Chains
+        ctx.strokeStyle = colors.navy;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(hookX, hookY);
+        ctx.lineTo(hookX - panHalfW + 8, panY);
+        ctx.moveTo(hookX, hookY);
+        ctx.lineTo(hookX + panHalfW - 8, panY);
+        ctx.stroke();
+
+        // Dish
+        ctx.fillStyle = panColor;
+        ctx.strokeStyle = colors.navy;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(hookX - panHalfW, panY);
+        ctx.lineTo(hookX + panHalfW, panY);
+        ctx.quadraticCurveTo(hookX, panY + 24, hookX - panHalfW, panY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Label below dish
+        ctx.fillStyle = colors.navy;
+        ctx.font = `700 11px "Space Mono", monospace`;
+        ctx.textAlign = `center`;
+        ctx.fillText(panLabel, hookX, panY + 28);
+        ctx.fillStyle = colors.blue;
+        ctx.fillText(weightText, hookX, panY + 43);
+      }
+
+      const leftLabelText = state.scaleMode === `item` && state.selectedItemId === `mystery` && !isBalanced
+        ? `? g`
+        : formatGramsReadable(leftG, state.readoutFormat);
+
+      drawPan(leftHookX, leftHookY, leftPanY, colors.pink, `LEFT PAN`, leftLabelText);
+      drawPan(rightHookX, rightHookY, rightPanY, colors.blue, `RIGHT PAN`, formatGramsReadable(rightG, state.readoutFormat));
+
+      // Draw Left Pan Contents
+      if (state.scaleMode === `item`) {
+        drawItemIllustration(ctx, leftHookX, leftPanY, state.selectedItemId, colors);
+      } else {
+        drawPanWeightsStack(ctx, leftHookX, leftPanY, state.leftWeights, `left`, colors);
+      }
+
+      // Draw Right Pan Contents
+      drawPanWeightsStack(ctx, rightHookX, rightPanY, state.rightWeights, `right`, colors);
+
+      // Status Pill at top corners
+      ctx.fillStyle = isBalanced ? colors.green : colors.navy;
+      ctx.beginPath();
+      ctx.roundRect(14, 14, isBalanced ? 175 : 195, 30, 15);
+      ctx.fill();
+      ctx.fillStyle = colors.white;
+      ctx.font = `700 11px "Space Mono", monospace`;
+      ctx.textAlign = `left`;
+      ctx.textBaseline = `middle`;
+      ctx.fillText(
+        isBalanced ? `✓ BALANCED AT 0°` : (leftG > rightG ? `◀ LEFT PAN HEAVIER` : (rightG > leftG ? `RIGHT PAN HEAVIER ▶` : `READY TO WEIGH`)),
+        26,
+        29
+      );
+
+      ctx.restore();
+      animFrameId = requestAnimationFrame(renderScaleFrame);
+    }
+
+    function handleCanvasClick(event) {
+      const canvas = document.getElementById(`scale-canvas`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      for (let i = canvasHitBoxes.length - 1; i >= 0; i--) {
+        const box = canvasHitBoxes[i];
+        if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+          removeWeightAt(box.pan, box.index);
+          return;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 5: VERTICAL COLUMN ARITHMETIC STEPPER
+    // =========================================================================
+    function setArithOp(op) {
+      state.arithOp = op;
+      if (op === `add`) {
+        loadArithPreset(`add`, 4, 750, 2, 650);
+      } else {
+        loadArithPreset(`sub`, 8, 250, 3, 700);
+      }
+    }
+
+    function loadArithPreset(op, kg1, g1, kg2, g2) {
+      state.arithOp = op;
+      state.arithKg1 = kg1;
+      state.arithG1 = g1;
+      state.arithKg2 = kg2;
+      state.arithG2 = g2;
+      state.arithStep = 4;
+
+      const elKg1 = document.getElementById(`arith-kg1`);
+      const elG1 = document.getElementById(`arith-g1`);
+      const elKg2 = document.getElementById(`arith-kg2`);
+      const elG2 = document.getElementById(`arith-g2`);
+      if (elKg1) elKg1.value = kg1;
+      if (elG1) elG1.value = g1;
+      if (elKg2) elKg2.value = kg2;
+      if (elG2) elG2.value = g2;
+      const errEl = document.getElementById(`arith-input-error`);
+      if (errEl) errEl.textContent = ``;
+
+      renderArithBoard();
+    }
+
+    function updateCustomArith() {
+      const kg1 = parseInt(document.getElementById(`arith-kg1`).value || `0`, 10);
+      const g1 = parseInt(document.getElementById(`arith-g1`).value || `0`, 10);
+      const kg2 = parseInt(document.getElementById(`arith-kg2`).value || `0`, 10);
+      const g2 = parseInt(document.getElementById(`arith-g2`).value || `0`, 10);
+      const errEl = document.getElementById(`arith-input-error`);
+
+      if (isNaN(kg1) || isNaN(g1) || isNaN(kg2) || isNaN(g2) || kg1 < 0 || kg2 < 0 || g1 < 0 || g2 < 0 || g1 > 999 || g2 > 999) {
+        if (errEl) errEl.textContent = `Keep kg ≥ 0 and grams between 0 and 999.`;
+        return;
+      }
+      if (state.arithOp === `sub` && (kg1 * 1000 + g1) < (kg2 * 1000 + g2)) {
+        if (errEl) errEl.textContent = `For subtraction, the top weight must be greater than or equal to the bottom weight.`;
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+
+      state.arithKg1 = kg1;
+      state.arithG1 = g1;
+      state.arithKg2 = kg2;
+      state.arithG2 = g2;
+      renderArithBoard();
+    }
+
+    function setArithStep(stepNum) {
+      state.arithStep = stepNum;
+      renderArithBoard();
+    }
+
+    function renderArithBoard() {
+      const addBtn = document.getElementById(`op-add-btn`);
+      const subBtn = document.getElementById(`op-sub-btn`);
+      if (addBtn) addBtn.className = state.arithOp === `add` ? `btn btn-active` : `btn btn-secondary`;
+      if (subBtn) subBtn.className = state.arithOp === `sub` ? `btn btn-active` : `btn btn-secondary`;
+
+      const title = document.getElementById(`arith-board-title`);
+      const stepBadge = document.getElementById(`arith-step-badge`);
+      const opSym = document.getElementById(`col-op-symbol`);
+      const carryKgCell = document.getElementById(`carry-kg-cell`);
+      const carryGCell = document.getElementById(`carry-g-cell`);
+      const r1Kg = document.getElementById(`row1-kg-cell`);
+      const r1G = document.getElementById(`row1-g-cell`);
+      const r2Kg = document.getElementById(`row2-kg-cell`);
+      const r2G = document.getElementById(`row2-g-cell`);
+      const ansKg = document.getElementById(`ans-kg-cell`);
+      const ansG = document.getElementById(`ans-g-cell`);
+      const stepText = document.getElementById(`arith-step-text`);
+
+      if (stepBadge) stepBadge.textContent = `Step ${state.arithStep} of 4`;
+
+      for (let s = 1; s <= 4; s++) {
+        const sBtn = document.getElementById(`arith-step-${s}`);
+        if (sBtn) sBtn.className = s === state.arithStep ? `btn btn-yellow` : `btn btn-secondary`;
+      }
+
+      const { arithOp, arithKg1, arithG1, arithKg2, arithG2, arithStep } = state;
+
+      if (arithOp === `add`) {
+        if (title) title.textContent = `Vertical Addition with Carry-Over`;
+        if (opSym) opSym.textContent = `+`;
+
+        const rawG = arithG1 + arithG2;
+        const carry = rawG >= 1000 ? Math.floor(rawG / 1000) : 0;
+        const finalG = rawG % 1000;
+        const finalKg = arithKg1 + arithKg2 + carry;
+
+        if (r1Kg) r1Kg.textContent = `${arithKg1}`;
+        if (r1G) r1G.textContent = `${String(arithG1).padStart(3, `0`)}`;
+        if (r2Kg) r2Kg.textContent = `${arithKg2}`;
+        if (r2G) r2G.textContent = `${String(arithG2).padStart(3, `0`)}`;
+
+        if (carryKgCell) carryKgCell.textContent = (arithStep >= 3 && carry > 0) ? `+${carry} kg` : ``;
+        if (carryGCell) carryGCell.textContent = (arithStep >= 3 && carry > 0) ? `(−${carry * 1000} g)` : ``;
+
+        if (ansKg) ansKg.textContent = arithStep >= 4 ? `${finalKg}` : `?`;
+        if (ansG) {
+          if (arithStep === 1) ansG.textContent = `?`;
+          else if (arithStep === 2) ansG.textContent = `${rawG}`;
+          else ansG.textContent = `${String(finalG).padStart(3, `0`)}`;
+        }
+
+        if (stepText) {
+          if (arithStep === 1) {
+            stepText.innerHTML = `<strong>Step 1 (Align):</strong> Place <strong>${arithKg1} kg ${arithG1} g</strong> above <strong>${arithKg2} kg ${arithG2} g</strong> with kg and g lined up.`;
+          } else if (arithStep === 2) {
+            stepText.innerHTML = `<strong>Step 2 (Add Grams):</strong> Add the grams column first: <span class="mono-num">${arithG1} + ${arithG2} = ${rawG} g</span>.`;
+          } else if (arithStep === 3) {
+            stepText.innerHTML = carry > 0
+              ? `<strong>Step 3 (Carry Over):</strong> Because <span class="mono-num">${rawG} g ≥ 1,000 g</span>, split it into <span class="mono-num">${carry} kg + ${finalG} g</span>. Write <span class="mono-num">${finalG}</span> in grams and carry <span class="mono-num">+${carry} kg</span>!`
+              : `<strong>Step 3 (Check Carry):</strong> <span class="mono-num">${rawG} g</span> is less than 1,000 g, so no carry-over is needed.`;
+          } else {
+            stepText.innerHTML = `<strong>Step 4 (Final Sum):</strong> Add kilograms: <span class="mono-num">${arithKg1} + ${arithKg2}${carry > 0 ? ` + ${carry} (carried)` : ``} = ${finalKg} kg</span>. Final answer: <strong>${finalKg} kg ${finalG} g</strong>.`;
+          }
+        }
+      } else {
+        if (title) title.textContent = `Vertical Subtraction with Borrowing`;
+        if (opSym) opSym.textContent = `−`;
+
+        const needsBorrow = arithG1 < arithG2;
+        const adjKg1 = needsBorrow ? arithKg1 - 1 : arithKg1;
+        const adjG1 = needsBorrow ? arithG1 + 1000 : arithG1;
+        const finalG = adjG1 - arithG2;
+        const finalKg = adjKg1 - arithKg2;
+
+        if (r2Kg) r2Kg.textContent = `${arithKg2}`;
+        if (r2G) r2G.textContent = `${String(arithG2).padStart(3, `0`)}`;
+
+        if (arithStep >= 3 && needsBorrow) {
+          if (carryKgCell) carryKgCell.textContent = `−1 kg →`;
+          if (carryGCell) carryGCell.textContent = `+1,000 g`;
+          if (r1Kg) r1Kg.innerHTML = `<span class="crossed-val">${arithKg1}</span>${adjKg1}`;
+          if (r1G) r1G.innerHTML = `<span class="crossed-val">${arithG1}</span>${adjG1}`;
+        } else {
+          if (carryKgCell) carryKgCell.textContent = ``;
+          if (carryGCell) carryGCell.textContent = ``;
+          if (r1Kg) r1Kg.textContent = `${arithKg1}`;
+          if (r1G) r1G.textContent = `${String(arithG1).padStart(3, `0`)}`;
+        }
+
+        if (ansKg) ansKg.textContent = arithStep >= 4 ? `${finalKg}` : `?`;
+        if (ansG) ansG.textContent = arithStep >= 4 ? `${String(finalG).padStart(3, `0`)}` : `?`;
+
+        if (stepText) {
+          if (arithStep === 1) {
+            stepText.innerHTML = `<strong>Step 1 (Align):</strong> Place <strong>${arithKg1} kg ${arithG1} g</strong> above <strong>${arithKg2} kg ${arithG2} g</strong>.`;
+          } else if (arithStep === 2) {
+            stepText.innerHTML = needsBorrow
+              ? `<strong>Step 2 (Check Grams):</strong> Look at grams: <span class="mono-num">${arithG1} g &lt; ${arithG2} g</span>. We cannot subtract yet—we must borrow 1 kg!`
+              : `<strong>Step 2 (Check Grams):</strong> <span class="mono-num">${arithG1} g ≥ ${arithG2} g</span>, so we can subtract directly without borrowing.`;
+          } else if (arithStep === 3) {
+            stepText.innerHTML = needsBorrow
+              ? `<strong>Step 3 (Borrow 1 kg = 1,000 g):</strong> Borrow 1 kg from <span class="mono-num">${arithKg1} kg</span> (leaving <span class="mono-num">${adjKg1} kg</span>) and add <span class="mono-num">1,000 g</span> to <span class="mono-num">${arithG1} g</span> to get <span class="mono-num">${adjG1} g</span>.`
+              : `<strong>Step 3 (No Borrow Needed):</strong> Keep <span class="mono-num">${arithKg1} kg</span> and <span class="mono-num">${arithG1} g</span> unchanged.`;
+          } else {
+            stepText.innerHTML = `<strong>Step 4 (Final Difference):</strong> Grams: <span class="mono-num">${adjG1} − ${arithG2} = ${finalG} g</span>. Kilograms: <span class="mono-num">${adjKg1} − ${arithKg2} = ${finalKg} kg</span>. Answer: <strong>${finalKg} kg ${finalG} g</strong>.`;
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 6: PRACTICE QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const list = document.getElementById(`quiz-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      QUIZ_QUESTIONS.forEach((q, qIdx) => {
+        const chosen = state.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        if (isAnswered) {
+          answeredCount++;
+          if (chosen === q.correctIndex) correctCount++;
+        }
+
+        const card = document.createElement(`article`);
+        card.className = `quiz-card`;
+
+        const head = document.createElement(`div`);
+        head.innerHTML = `<span class="kicker-magenta">Question ${qIdx + 1} · ${q.topic}</span><h3 style="margin-top:4px;">${q.prompt}</h3>`;
+        card.appendChild(head);
+
+        const optsWrap = document.createElement(`div`);
+        optsWrap.className = `quiz-options`;
+
+        const letters = [`A`, `B`, `C`, `D`];
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (optIdx === q.correctIndex) btn.classList.add(`opt-correct`);
+            else if (optIdx === chosen) btn.classList.add(`opt-wrong`);
+            btn.disabled = true;
+          }
+          btn.innerHTML = `<span class="mono-num" style="font-weight:700;">${letters[optIdx]}.</span> <span>${optText}</span>`;
+          btn.onclick = function () { answerQuiz(q.id, optIdx); };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        if (isAnswered) {
+          const isRight = chosen === q.correctIndex;
+          const fb = document.createElement(`div`);
+          fb.className = `quiz-feedback ${isRight ? `fb-correct` : `fb-wrong`}`;
+          fb.innerHTML = `<strong>${isRight ? `Correct!` : `Not quite — Option ${letters[q.correctIndex]} is right.`}</strong> ${q.explanation}`;
+          card.appendChild(fb);
+        }
+
+        list.appendChild(card);
+      });
+
+      const scoreBanner = document.getElementById(`quiz-score-banner`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      const heroScore = document.getElementById(`hero-quiz-score`);
+
+      if (scoreBanner) {
+        scoreBanner.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Correct (${answeredCount} Answered)`;
+      }
+      if (progressFill) {
+        progressFill.style.width = `${Math.round((answeredCount / QUIZ_QUESTIONS.length) * 100)}%`;
+      }
+      if (heroScore) {
+        heroScore.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      state.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        btn.className = `btn btn-primary`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Quiz`;
+            btn.className = `btn btn-secondary`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Quiz`;
+      btn.className = `btn btn-secondary`;
+      state.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      const saved = await loadAppState();
+      if (saved) {
+        if (Array.isArray(saved.balancedItems)) {
+          state.balancedItems = new Set(saved.balancedItems);
+        }
+        if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+          state.quizAnswers = saved.quizAnswers;
+        }
+        if (saved.scaleMode === `item` || saved.scaleMode === `equiv`) {
+          state.scaleMode = saved.scaleMode;
+        }
+        if (typeof saved.selectedItemId === `string`) {
+          state.selectedItemId = saved.selectedItemId;
+          const sel = document.getElementById(`item-select`);
+          if (sel) sel.value = saved.selectedItemId;
+        }
+      }
+
+      // Wire canvas click
+      const canvas = document.getElementById(`scale-canvas`);
+      if (canvas) {
+        canvas.addEventListener(`click`, handleCanvasClick);
+      }
+      window.addEventListener(`resize`, resizeScaleCanvas);
+
+      // Initial renders
+      setScaleMode(state.scaleMode);
+      selectPlaygroundItem(state.selectedItemId);
+      renderArithBoard();
+      renderQuiz();
+      updateConversionDisplay(1500);
+
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      renderScaleFrame();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
