@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Grade 4 Mathematics — Chapter 6: Fractions, Decimals, and Percentages</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --focus: #c2207f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.42rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      align-items: center;
+    }
+    .hero-lede {
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      margin-bottom: var(--space-lg);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .hero-summary-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-stat {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      box-shadow: var(--shadow-sky);
+    }
+    .mini-stat-value {
+      display: block;
+      font-weight: 900;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-stat-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .progress-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Buttons, pills, badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.7rem var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover { background: var(--surface-container-high); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) 0.8rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) 0.75rem;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-pink {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Section header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Cards with rotating Sticker shadows */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+    }
+
+    /* Concept visual well */
+    .concept-visual {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 168px;
+    }
+    .concept-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .concept-rule {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+
+    /* Chip switcher inside cards */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .chip {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: 0.4rem 0.9rem;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chip-grape.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Fraction display typography */
+    .frac-inline {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 0 0.15rem;
+    }
+    .frac-inline .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 0.25rem 0.1rem;
+    }
+    .frac-inline .den {
+      padding: 0.1rem 0.25rem 0;
+    }
+
+    .big-figure {
+      font-size: clamp(1.8rem, 1.3rem + 1.2vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .big-figure em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    /* Place value mini table */
+    .pv-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container-low);
+      font-variant-numeric: tabular-nums;
+    }
+    .pv-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+    }
+    .pv-table td {
+      padding: var(--space-sm);
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .pv-table td.pv-accent {
+      color: var(--primary);
+    }
+
+    /* Benchmark strip */
+    .benchmark-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .benchmark-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .benchmark-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: flex-start;
+    }
+    .benchmark-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .benchmark-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+    }
+
+    /* Interactive Canvas Playground */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-card-sky {
+      box-shadow: var(--shadow-sky);
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.5rem 1.1rem;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover { transform: var(--pop-scale); }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .canvas-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .canvas-box {
+      width: 100%;
+      min-height: 270px;
+      height: 270px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-box-grid {
+      min-height: 300px;
+      height: 300px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: none;
+      border-radius: var(--rounded);
+    }
+    .canvas-hint {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .stepper-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs);
+      min-height: 48px;
+    }
+    .stepper-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .stepper-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--pop-scale);
+    }
+    .stepper-num {
+      flex: 1;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 32px;
+      border-radius: var(--rounded-full);
+    }
+
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+    .readout-tile-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .readout-tile-value {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .readout-tile-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Practice Quiz Section */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .quiz-score-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .quiz-q-visual {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.75rem 1.15rem;
+      min-height: 48px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .quiz-opt-letter {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .quiz-opt.is-correct .quiz-opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .quiz-opt.is-wrong .quiz-opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .quiz-feedback.show { display: flex; }
+    .quiz-feedback.correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .quiz-summary-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .quiz-summary-banner.show { display: flex; }
+
+    /* Footer */
+    .source-footer {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container query example on playground/cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .readout-strip { grid-template-columns: 1fr; }
+      .controls-row { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive mobile breakpoint */
+    @media (max-width: 860px) {
+      .hero-panel { grid-template-columns: 1fr; padding: var(--space-xl) var(--space-lg); }
+      .card-grid-asymmetric { grid-template-columns: 1fr; }
+      .quiz-q-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { grid-template-columns: 1fr; padding: var(--space-md); gap: var(--space-xl); }
+      .hero-stat-row { grid-template-columns: 1fr; }
+      .quiz-shell { padding: var(--space-lg) var(--space-md); }
+      .lab-card { padding: var(--space-lg) var(--space-md); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Section -->
+    <header class="hero-panel">
+      <div>
+        <span class="kicker">Grade 4 Mathematics · Chapter 6</span>
+        <h1 class="display"><em>Fractions</em>, Decimals, and Percentages</h1>
+        <p class="hero-lede">
+          Fractions, decimals, and percentages are three languages for the exact same idea: describing parts of a whole. Explore interactive visual cards, shade shapes and hundred-grids in the playground, and test your skills with instant feedback.
+        </p>
+        <div class="hero-actions">
+          <a href="#concepts" class="btn btn-primary">Explore Concept Cards</a>
+          <a href="#playground" class="btn btn-secondary">Open Canvas Playground</a>
+          <a href="#quiz" class="btn btn-soft">Jump to Practice Quiz</a>
+        </div>
+      </div>
+
+      <aside class="hero-summary-card" aria-label="Chapter quick overview">
+        <div class="hero-stat-row">
+          <div class="mini-stat">
+            <span class="mini-stat-value">1/2</span>
+            <span class="mini-stat-label">Fraction</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value">0.50</span>
+            <span class="mini-stat-label">Decimal</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value">50%</span>
+            <span class="mini-stat-label">Percent</span>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>Chapter Practice Progress</span>
+            <span id="hero-quiz-status" class="tabular">0 / 8 Answered</span>
+          </div>
+          <div class="progress-track">
+            <div id="hero-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Section 1: Visual Concept Cards -->
+    <section id="concepts" aria-labelledby="concepts-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Part 1 · Core Concepts</span>
+          <h2 id="concepts-heading">How fractions grow from parts to <em>wholes</em></h2>
+          <p class="section-sub">
+            Every fraction has a <strong>numerator</strong> on top (how many equal parts are shaded) and a <strong>denominator</strong> on the bottom (how many equal parts make one whole). Tap the example pills on each card to inspect the model.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1A: Proper, Improper, Mixed Fractions -->
+      <div class="card-grid-3">
+        <!-- Card 1: Proper Fractions -->
+        <article class="card">
+          <div class="concept-header-row">
+            <div>
+              <span class="badge">Less than 1 Whole</span>
+              <h3 style="margin-top: var(--space-sm);">Proper Fractions</h3>
+            </div>
+            <div class="big-figure" id="proper-fig"><em>3</em>/4</div>
+          </div>
+          <p>
+            The numerator is <strong>smaller than</strong> the denominator, so the value is always less than one complete whole.
+          </p>
+          <div class="concept-visual" id="proper-svg-wrap"></div>
+          <div class="concept-rule" id="proper-explain">
+            <strong>3</strong> out of <strong>4</strong> equal parts are shaded. Because 3 &lt; 4, this is less than 1 whole.
+          </div>
+          <div class="chip-row" role="group" aria-label="Proper fraction examples">
+            <button type="button" class="chip" onclick="selectProperExample(1, 2, this)">1/2</button>
+            <button type="button" class="chip active" onclick="selectProperExample(3, 4, this)">3/4</button>
+            <button type="button" class="chip" onclick="selectProperExample(2, 5, this)">2/5</button>
+          </div>
+        </article>
+
+        <!-- Card 2: Improper Fractions -->
+        <article class="card">
+          <div class="concept-header-row">
+            <div>
+              <span class="badge">1 Whole or More</span>
+              <h3 style="margin-top: var(--space-sm);">Improper Fractions</h3>
+            </div>
+            <div class="big-figure" id="improper-fig"><em>7</em>/4</div>
+          </div>
+          <p>
+            The numerator is <strong>greater than or equal to</strong> the denominator, meaning you have at least one complete whole.
+          </p>
+          <div class="concept-visual" id="improper-svg-wrap"></div>
+          <div class="concept-rule" id="improper-explain">
+            <strong>7</strong> fourths fill 1 complete whole (4/4) plus 3/4 of a second whole.
+          </div>
+          <div class="chip-row" role="group" aria-label="Improper fraction examples">
+            <button type="button" class="chip" onclick="selectImproperExample(4, 4, this)">4/4</button>
+            <button type="button" class="chip active" onclick="selectImproperExample(7, 4, this)">7/4</button>
+            <button type="button" class="chip" onclick="selectImproperExample(8, 3, this)">8/3</button>
+          </div>
+        </article>
+
+        <!-- Card 3: Mixed Numbers -->
+        <article class="card">
+          <div class="concept-header-row">
+            <div>
+              <span class="tag">Whole + Fraction</span>
+              <h3 style="margin-top: var(--space-sm);">Mixed Numbers</h3>
+            </div>
+            <div class="big-figure" id="mixed-fig">1 <em>3</em>/4</div>
+          </div>
+          <p>
+            A mixed number combines a <strong>whole number</strong> and a <strong>proper fraction</strong>. It names the same amount as an improper fraction.
+          </p>
+          <div class="concept-visual" id="mixed-svg-wrap"></div>
+          <div class="concept-rule" id="mixed-explain">
+            7 ÷ 4 = <strong>1</strong> whole with remainder <strong>3</strong>, so 7/4 = <strong>1 3/4</strong>.
+          </div>
+          <div class="chip-row" role="group" aria-label="Mixed number examples">
+            <button type="button" class="chip chip-grape" onclick="selectMixedExample(1, 1, 4, this)">1 1/4</button>
+            <button type="button" class="chip chip-grape active" onclick="selectMixedExample(1, 3, 4, this)">1 3/4</button>
+            <button type="button" class="chip chip-grape" onclick="selectMixedExample(2, 2, 3, this)">2 2/3</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 1B: Decimal Tenths & Hundredths -->
+      <div class="section-head" style="margin-top: var(--space-2xl);">
+        <div>
+          <span class="kicker">Part 2 · Decimal Place Value</span>
+          <h2>Splitting 1 whole into <em>tenths</em> and hundredths</h2>
+          <p class="section-sub">
+            Decimals are special fractions whose denominators are 10 or 100. The decimal point separates whole units on the left from fractional parts on the right.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Card 4: Decimal Tenths -->
+        <article class="card">
+          <div class="concept-header-row">
+            <div>
+              <span class="badge">1 Whole = 10 Strips</span>
+              <h3 style="margin-top: var(--space-sm);">Decimal Tenths (0.1)</h3>
+            </div>
+            <div class="big-figure" id="tenths-fig">0.<em>3</em></div>
+          </div>
+          <p>
+            Cutting 1 whole into <strong>10 equal strips</strong> makes tenths. One shaded strip equals <strong>1/10 = 0.1</strong>.
+          </p>
+          <div class="concept-visual" id="tenths-svg-wrap"></div>
+          <table class="pv-table" aria-label="Tenths place value table">
+            <thead>
+              <tr>
+                <th>Ones</th>
+                <th>Point</th>
+                <th>Tenths (1/10)</th>
+                <th>Fraction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="pv-t-ones">0</td>
+                <td>.</td>
+                <td id="pv-t-tenths" class="pv-accent">3</td>
+                <td id="pv-t-frac">3/10</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="chip-row" role="group" aria-label="Decimal tenths examples">
+            <button type="button" class="chip" onclick="selectTenthsExample(1, this)">0.1</button>
+            <button type="button" class="chip active" onclick="selectTenthsExample(3, this)">0.3</button>
+            <button type="button" class="chip" onclick="selectTenthsExample(5, this)">0.5</button>
+            <button type="button" class="chip" onclick="selectTenthsExample(8, this)">0.8</button>
+          </div>
+        </article>
+
+        <!-- Card 5: Decimal Hundredths -->
+        <article class="card">
+          <div class="concept-header-row">
+            <div>
+              <span class="tag tag-pink">1 Whole = 100 Squares</span>
+              <h3 style="margin-top: var(--space-sm);">Decimal Hundredths (0.01)</h3>
+            </div>
+            <div class="big-figure" id="hundredths-fig">0.<em>25</em></div>
+          </div>
+          <p>
+            Cutting 1 whole into <strong>100 equal squares</strong> makes hundredths. Ten squares make one full column (1 tenth = 0.10).
+          </p>
+          <div class="concept-visual" id="hundredths-svg-wrap"></div>
+          <table class="pv-table" aria-label="Hundredths place value table">
+            <thead>
+              <tr>
+                <th>Ones</th>
+                <th>Tenths</th>
+                <th>Hundredths</th>
+                <th>Fraction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0</td>
+                <td id="pv-h-tenths">2</td>
+                <td id="pv-h-hundredths" class="pv-accent">5</td>
+                <td id="pv-h-frac">25/100</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="chip-row" role="group" aria-label="Decimal hundredths examples">
+            <button type="button" class="chip chip-grape" onclick="selectHundredthsExample(5, this)">0.05</button>
+            <button type="button" class="chip chip-grape active" onclick="selectHundredthsExample(25, this)">0.25</button>
+            <button type="button" class="chip chip-grape" onclick="selectHundredthsExample(48, this)">0.48</button>
+            <button type="button" class="chip chip-grape" onclick="selectHundredthsExample(70, this)">0.70</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 1C: Percentages & Equivalence Bridge -->
+      <div class="section-head" style="margin-top: var(--space-2xl);">
+        <div>
+          <span class="kicker">Part 3 · Percentages &amp; Benchmarks</span>
+          <h2>Percent simply means <em>out of 100</em></h2>
+          <p class="section-sub">
+            Whenever you shade squares on a 100-grid, you can read the exact same picture as a fraction out of 100, a decimal hundredth, and a percentage.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid-asymmetric">
+        <article class="card">
+          <div class="concept-header-row">
+            <div>
+              <span class="badge">% = Per Hundred</span>
+              <h3 style="margin-top: var(--space-sm);">Understanding Percentages</h3>
+            </div>
+            <div class="big-figure" id="percent-fig"><em>50</em>%</div>
+          </div>
+          <p id="percent-explain">
+            <strong>50%</strong> means 50 out of 100 squares. That is half of the grid: <strong>50/100 = 1/2 = 0.50</strong>.
+          </p>
+          <div class="concept-visual" id="percent-svg-wrap"></div>
+          <div class="chip-row" role="group" aria-label="Percentage examples">
+            <button type="button" class="chip" onclick="selectPercentExample(10, this)">10%</button>
+            <button type="button" class="chip" onclick="selectPercentExample(25, this)">25%</button>
+            <button type="button" class="chip active" onclick="selectPercentExample(50, this)">50%</button>
+            <button type="button" class="chip" onclick="selectPercentExample(75, this)">75%</button>
+            <button type="button" class="chip" onclick="selectPercentExample(100, this)">100%</button>
+          </div>
+        </article>
+
+        <aside class="benchmark-strip" aria-label="Fraction, decimal, and percentage benchmarks">
+          <div>
+            <span class="kicker">Quick Memory Benchmarks</span>
+            <h3>Five Equivalents to Know by Heart</h3>
+          </div>
+          <div class="benchmark-row">
+            <div class="benchmark-pill">
+              <strong class="tabular">1/10 = 0.10 = 10%</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">1 column out of 10</span>
+              <div class="benchmark-bar-track"><div class="benchmark-bar-fill" style="width: 10%;"></div></div>
+            </div>
+            <div class="benchmark-pill">
+              <strong class="tabular">1/4 = 0.25 = 25%</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">One quarter of 100</span>
+              <div class="benchmark-bar-track"><div class="benchmark-bar-fill" style="width: 25%; background: var(--data-2);"></div></div>
+            </div>
+            <div class="benchmark-pill">
+              <strong class="tabular">1/2 = 0.50 = 50%</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Exactly half</span>
+              <div class="benchmark-bar-track"><div class="benchmark-bar-fill" style="width: 50%; background: var(--data-3);"></div></div>
+            </div>
+            <div class="benchmark-pill">
+              <strong class="tabular">3/4 = 0.75 = 75%</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">Three quarters</span>
+              <div class="benchmark-bar-track"><div class="benchmark-bar-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="benchmark-pill">
+              <strong class="tabular">1 whole = 1.00 = 100%</strong>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">All parts shaded</span>
+              <div class="benchmark-bar-track"><div class="benchmark-bar-fill" style="width: 100%; background: var(--data-2);"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Canvas Playground -->
+    <section id="playground" aria-labelledby="playground-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Interactive Canvas Lab</span>
+          <h2 id="playground-heading">Shade models and watch numbers <em>transform</em></h2>
+          <p class="section-sub">
+            Click directly inside either canvas—or use the steppers and sliders—to build proper fractions, improper fractions, mixed numbers, decimals, and percentages in real time.
+          </p>
+        </div>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Lab 1: Visual Fraction Model (Pie / Bar) -->
+        <div class="card-wrapper">
+          <div class="lab-card">
+            <div class="concept-header-row" style="flex-wrap: wrap;">
+              <div>
+                <span class="kicker">Lab A · Fraction Model</span>
+                <h3>Pie &amp; Bar Shading Explorer</h3>
+              </div>
+              <div class="segmented" role="group" aria-label="Fraction model shape">
+                <button type="button" class="seg-btn active" id="mode-pie-btn" onclick="setFractionMode('pie')">
+                  <i data-lucide="pie-chart" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+                  Pie
+                </button>
+                <button type="button" class="seg-btn" id="mode-bar-btn" onclick="setFractionMode('bar')">
+                  <i data-lucide="columns-3" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+                  Bar
+                </button>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <div class="canvas-box">
+                <canvas id="fraction-canvas" aria-label="Interactive fraction pie and bar shading canvas"></canvas>
+              </div>
+              <div class="canvas-hint">Tip: Click any slice or segment on the canvas to change the numerator!</div>
+            </div>
+
+            <div class="controls-row">
+              <div class="control-group">
+                <label class="control-label" for="frac-num-slider">Numerator (Parts Shaded)</label>
+                <div class="stepper-wrap">
+                  <button type="button" class="stepper-btn" aria-label="Decrease numerator" onclick="stepNumerator(-1)">−</button>
+                  <span class="stepper-num" id="frac-num-display">3</span>
+                  <button type="button" class="stepper-btn" aria-label="Increase numerator" onclick="stepNumerator(1)">+</button>
+                </div>
+                <input type="range" id="frac-num-slider" min="0" max="16" value="3" oninput="syncNumeratorFromSlider(this.value)">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="frac-den-slider">Denominator (Parts per Whole)</label>
+                <div class="stepper-wrap">
+                  <button type="button" class="stepper-btn" aria-label="Decrease denominator" onclick="stepDenominator(-1)">−</button>
+                  <span class="stepper-num" id="frac-den-display">4</span>
+                  <button type="button" class="stepper-btn" aria-label="Increase denominator" onclick="stepDenominator(1)">+</button>
+                </div>
+                <input type="range" id="frac-den-slider" min="1" max="8" value="4" oninput="syncDenominatorFromSlider(this.value)">
+              </div>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-tile">
+                <span class="readout-tile-label">Fraction</span>
+                <span class="readout-tile-value" id="lab-frac-value">3/4</span>
+                <span class="readout-tile-sub" id="lab-frac-type">Proper Fraction</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-tile-label">Mixed / Simplified</span>
+                <span class="readout-tile-value" id="lab-mixed-value">3/4</span>
+                <span class="readout-tile-sub" id="lab-mixed-sub">Less than 1 whole</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-tile-label">Decimal &amp; %</span>
+                <span class="readout-tile-value" id="lab-dec-pct">0.75</span>
+                <span class="readout-tile-sub" id="lab-pct-sub">75% of 1 whole</span>
+              </div>
+            </div>
+
+            <div class="chip-row" role="group" aria-label="Fraction model presets">
+              <span class="control-label" style="margin-right: var(--space-xs);">Try:</span>
+              <button type="button" class="chip" onclick="setFractionValues(1, 2)">1/2</button>
+              <button type="button" class="chip" onclick="setFractionValues(3, 4)">3/4</button>
+              <button type="button" class="chip" onclick="setFractionValues(7, 4)">7/4 (Improper)</button>
+              <button type="button" class="chip" onclick="setFractionValues(5, 3)">5/3 (Improper)</button>
+              <button type="button" class="chip" onclick="setFractionValues(6, 6)">6/6 (1 Whole)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: 10x10 Decimal & Percent Grid Visualizer -->
+        <div class="card-wrapper">
+          <div class="lab-card lab-card-sky">
+            <div class="concept-header-row" style="flex-wrap: wrap;">
+              <div>
+                <span class="kicker">Lab B · Hundred-Grid Visualizer</span>
+                <h3>Decimal &amp; Percent Grid</h3>
+              </div>
+              <div class="segmented" role="group" aria-label="Grid paint brush mode">
+                <button type="button" class="seg-btn active" id="brush-cell-btn" onclick="setGridBrush('cell')">
+                  1 Square (0.01)
+                </button>
+                <button type="button" class="seg-btn" id="brush-col-btn" onclick="setGridBrush('col')">
+                  1 Column (0.10)
+                </button>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <div class="canvas-box canvas-box-grid">
+                <canvas id="grid-canvas" aria-label="Interactive 10 by 10 decimal and percentage grid canvas"></canvas>
+              </div>
+              <div class="canvas-hint">Tip: Click or drag across the 10×10 grid to paint hundredths or full tenths!</div>
+            </div>
+
+            <div class="controls-row">
+              <div class="control-group" style="grid-column: span 2;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <label class="control-label" for="grid-slider">Shaded Hundredths (0 to 100)</label>
+                  <span class="tabular" id="grid-count-label" style="font-weight: 800; color: var(--primary);">25 / 100 squares</span>
+                </div>
+                <input type="range" id="grid-slider" min="0" max="100" value="25" oninput="syncGridFromSlider(this.value)">
+              </div>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-tile">
+                <span class="readout-tile-label">Fraction</span>
+                <span class="readout-tile-value" id="grid-frac-value">25/100</span>
+                <span class="readout-tile-sub" id="grid-simp-sub">Simplified: 1/4</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-tile-label">Decimal</span>
+                <span class="readout-tile-value" id="grid-dec-value">0.25</span>
+                <span class="readout-tile-sub" id="grid-pv-sub">2 tenths, 5 hundredths</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-tile-label">Percentage</span>
+                <span class="readout-tile-value" id="grid-pct-value">25%</span>
+                <span class="readout-tile-sub">Out of 100 total</span>
+              </div>
+            </div>
+
+            <div class="chip-row" role="group" aria-label="Hundred-grid presets">
+              <span class="control-label" style="margin-right: var(--space-xs);">Presets:</span>
+              <button type="button" class="chip chip-grape" onclick="setGridCount(10)">0.10 (10%)</button>
+              <button type="button" class="chip chip-grape" onclick="setGridCount(25)">0.25 (25%)</button>
+              <button type="button" class="chip chip-grape" onclick="setGridCount(37)">0.37 (37%)</button>
+              <button type="button" class="chip chip-grape" onclick="setGridCount(50)">0.50 (50%)</button>
+              <button type="button" class="chip chip-grape" onclick="setGridCount(75)">0.75 (75%)</button>
+              <button type="button" class="btn btn-soft" style="min-height: 44px; padding: 0.4rem 0.9rem;" onclick="setGridCount(0)">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Practice Quiz -->
+    <section id="quiz" aria-labelledby="quiz-heading">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Check Your Understanding</span>
+          <h2 id="quiz-heading">Practical <em>Practice Quiz</em> with instant feedback</h2>
+          <p class="section-sub">
+            Apply what you discovered in the cards and canvas labs. Every answer gives immediate feedback and shows the mathematical reasoning behind it.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-score-group">
+            <span class="badge" id="quiz-score-badge">Score: 0 / 8</span>
+            <span class="tabular" id="quiz-answered-text" style="font-weight: 700; color: var(--on-surface-variant);">0 of 8 questions answered</span>
+          </div>
+          <button type="button" class="btn btn-soft" id="quiz-reset-btn" data-armed="false" onclick="handleResetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i>
+            Reset Quiz
+          </button>
+        </div>
+
+        <div id="quiz-summary-banner" class="quiz-summary-banner" role="status" aria-live="polite">
+          <div>
+            <h3 id="quiz-summary-title" style="margin: 0;">Quiz Complete!</h3>
+            <p id="quiz-summary-msg" style="margin: 0; font-weight: 600;"></p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="handleResetQuiz(document.getElementById('quiz-reset-btn'))">Practice Again</button>
+        </div>
+
+        <div class="quiz-list" id="quiz-list"></div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Grade 4 Mathematics — Chapter 6: Fractions, Decimals, and Percentages.</span>
+      <span>Grounded in Grade 4 Mathematics curriculum and Grade 4–5 Specification Grid Model Questions.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       Theme Color Resolution (reads strictly from :root CSS custom properties)
+       ========================================================================= */
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const read = (v) => s.getPropertyValue(v).trim();
+      return {
+        primary: read('--primary'),
+        primaryContainer: read('--primary-container'),
+        secondary: read('--secondary'),
+        secondaryContainer: read('--secondary-container'),
+        tertiary: read('--tertiary'),
+        tertiaryContainer: read('--tertiary-container'),
+        surfaceLow: read('--surface-container-low'),
+        surface: read('--surface-container'),
+        surfaceHigh: read('--surface-container-high'),
+        onSurface: read('--on-surface'),
+        onSurfaceVariant: read('--on-surface-variant'),
+        outline: read('--outline'),
+        outlineVariant: read('--outline-variant'),
+        data1: read('--data-1'),
+        data2: read('--data-2'),
+        data3: read('--data-3'),
+        data4: read('--data-4')
+      };
+    }
+
+    /* =========================================================================
+       Math Utilities
+       ========================================================================= */
+    function gcd(a, b) {
+      let x = Math.abs(a);
+      let y = Math.abs(b);
+      while (y !== 0) {
+        const t = y;
+        y = x % y;
+        x = t;
+      }
+      return x || 1;
+    }
+
+    /* =========================================================================
+       Concept Cards Interactive SVG Renderers
+       ========================================================================= */
+    function renderBarSvg(num, den, fillToken, labelText) {
+      const wholes = Math.max(1, Math.ceil(num / den));
+      const barW = 220;
+      const barH = 32;
+      const gap = 12;
+      const totalH = wholes * (barH + gap) + 8;
+      let shapes = ``;
+
+      for (let w = 0; w < wholes; w++) {
+        const y = 6 + w * (barH + gap);
+        const segW = barW / den;
+        for (let i = 0; i < den; i++) {
+          const idx = w * den + i;
+          const isShaded = idx < num;
+          const x = 10 + i * segW;
+          const fill = isShaded ? fillToken : `var(--surface-container-low)`;
+          shapes += `<rect x="${x}" y="${y}" width="${segW}" height="${barH}" rx="4" fill="${fill}" stroke="var(--on-surface)" stroke-width="2" />`;
+        }
+      }
+      return `
+        <svg viewBox="0 0 240 ${totalH}" width="100%" style="max-width: 260px; height: auto;" role="img" aria-label="${labelText}">
+          ${shapes}
+        </svg>
+      `;
+    }
+
+    function renderPieSvg(num, den, fillToken, labelText) {
+      const wholes = Math.max(1, Math.ceil(num / den));
+      const r = 42;
+      const spacing = 102;
+      const totalW = wholes * spacing + 10;
+      let items = ``;
+
+      for (let w = 0; w < wholes; w++) {
+        const cx = 56 + w * spacing;
+        const cy = 54;
+        if (den === 1) {
+          const isShaded = w < num;
+          items += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${isShaded ? fillToken : 'var(--surface-container-low)'}" stroke="var(--on-surface)" stroke-width="2.2" />`;
+        } else {
+          for (let i = 0; i < den; i++) {
+            const idx = w * den + i;
+            const isShaded = idx < num;
+            const a1 = (i / den) * Math.PI * 2 - Math.PI / 2;
+            const a2 = ((i + 1) / den) * Math.PI * 2 - Math.PI / 2;
+            const x1 = cx + r * Math.cos(a1);
+            const y1 = cy + r * Math.sin(a1);
+            const x2 = cx + r * Math.cos(a2);
+            const y2 = cy + r * Math.sin(a2);
+            const largeArc = (a2 - a1) > Math.PI ? 1 : 0;
+            const d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+            items += `<path d="${d}" fill="${isShaded ? fillToken : 'var(--surface-container-low)'}" stroke="var(--on-surface)" stroke-width="2" stroke-linejoin="round" />`;
+          }
+        }
+      }
+      return `
+        <svg viewBox="0 0 ${totalW} 108" width="100%" style="max-width: ${Math.min(310, totalW)}px; height: auto;" role="img" aria-label="${labelText}">
+          ${items}
+        </svg>
+      `;
+    }
+
+    function renderHundredGridSvg(count, fillToken, labelText) {
+      const size = 140;
+      const cell = 12;
+      const gap = 1.5;
+      let rects = ``;
+      for (let c = 0; c < 10; c++) {
+        for (let r = 0; r < 10; r++) {
+          const idx = c * 10 + r;
+          const isShaded = idx < count;
+          const x = 4 + c * (cell + gap);
+          const y = 4 + r * (cell + gap);
+          rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" fill="${isShaded ? fillToken : 'var(--surface-container-low)'}" stroke="var(--outline-variant)" stroke-width="1" />`;
+        }
+      }
+      return `
+        <svg viewBox="0 0 ${size} ${size}" width="140" height="140" role="img" aria-label="${labelText}">
+          ${rects}
+        </svg>
+      `;
+    }
+
+    function setActiveChip(btn) {
+      if (!btn || !btn.parentElement) return;
+      const siblings = btn.parentElement.querySelectorAll('.chip');
+      siblings.forEach((el) => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectProperExample(num, den, btn) {
+      if (btn) setActiveChip(btn);
+      const fig = document.getElementById('proper-fig');
+      const wrap = document.getElementById('proper-svg-wrap');
+      const exp = document.getElementById('proper-explain');
+      if (fig) fig.innerHTML = `<em>${num}</em>/${den}`;
+      if (wrap) wrap.innerHTML = renderBarSvg(num, den, `var(--data-1)`, `Fraction bar showing ${num} out of ${den} equal parts shaded`);
+      if (exp) exp.innerHTML = `<strong>${num}</strong> out of <strong>${den}</strong> equal parts are shaded. Because ${num} &lt; ${den}, this is less than 1 whole.`;
+    }
+
+    function selectImproperExample(num, den, btn) {
+      if (btn) setActiveChip(btn);
+      const fig = document.getElementById('improper-fig');
+      const wrap = document.getElementById('improper-svg-wrap');
+      const exp = document.getElementById('improper-explain');
+      const wholes = Math.floor(num / den);
+      const rem = num % den;
+      if (fig) fig.innerHTML = `<em>${num}</em>/${den}`;
+      if (wrap) wrap.innerHTML = renderPieSvg(num, den, `var(--data-3)`, `Fraction pies showing ${num} out of ${den} parts shaded`);
+      if (exp) {
+        if (rem === 0) {
+          exp.innerHTML = `<strong>${num}</strong> parts of size 1/${den} make <strong>${wholes}</strong> complete whole (${num}/${den} = ${wholes}).`;
+        } else {
+          exp.innerHTML = `<strong>${num}</strong> parts fill ${wholes} complete whole (${wholes * den}/${den}) plus ${rem}/${den} of another whole.`;
+        }
+      }
+    }
+
+    function selectMixedExample(whole, num, den, btn) {
+      if (btn) setActiveChip(btn);
+      const totalNum = whole * den + num;
+      const fig = document.getElementById('mixed-fig');
+      const wrap = document.getElementById('mixed-svg-wrap');
+      const exp = document.getElementById('mixed-explain');
+      if (fig) fig.innerHTML = `${whole} <em>${num}</em>/${den}`;
+      if (wrap) wrap.innerHTML = renderPieSvg(totalNum, den, `var(--data-2)`, `Mixed number model showing ${whole} wholes and ${num}/${den}`);
+      if (exp) exp.innerHTML = `${totalNum} ÷ ${den} = <strong>${whole}</strong> whole${whole > 1 ? 's' : ''} with remainder <strong>${num}</strong>, so ${totalNum}/${den} = <strong>${whole} ${num}/${den}</strong>.`;
+    }
+
+    function selectTenthsExample(tenths, btn) {
+      if (btn) setActiveChip(btn);
+      const fig = document.getElementById('tenths-fig');
+      const wrap = document.getElementById('tenths-svg-wrap');
+      const onesCell = document.getElementById('pv-t-ones');
+      const tCell = document.getElementById('pv-t-tenths');
+      const fCell = document.getElementById('pv-t-frac');
+      if (fig) fig.innerHTML = `0.<em>${tenths}</em>`;
+      if (wrap) wrap.innerHTML = renderBarSvg(tenths, 10, `var(--data-1)`, `Tenths strip showing ${tenths} out of 10 parts shaded`);
+      if (onesCell) onesCell.textContent = `0`;
+      if (tCell) tCell.textContent = `${tenths}`;
+      if (fCell) fCell.textContent = `${tenths}/10`;
+    }
+
+    function selectHundredthsExample(hundredths, btn) {
+      if (btn) setActiveChip(btn);
+      const str = hundredths < 10 ? `0${hundredths}` : `${hundredths}`;
+      const tDigit = Math.floor(hundredths / 10);
+      const hDigit = hundredths % 10;
+      const fig = document.getElementById('hundredths-fig');
+      const wrap = document.getElementById('hundredths-svg-wrap');
+      const tCell = document.getElementById('pv-h-tenths');
+      const hCell = document.getElementById('pv-h-hundredths');
+      const fCell = document.getElementById('pv-h-frac');
+      if (fig) fig.innerHTML = `0.<em>${str}</em>`;
+      if (wrap) wrap.innerHTML = renderHundredGridSvg(hundredths, `var(--data-2)`, `100-grid showing ${hundredths} out of 100 squares shaded`);
+      if (tCell) tCell.textContent = `${tDigit}`;
+      if (hCell) hCell.textContent = `${hDigit}`;
+      if (fCell) fCell.textContent = `${hundredths}/100`;
+    }
+
+    function selectPercentExample(pct, btn) {
+      if (btn) setActiveChip(btn);
+      const fig = document.getElementById('percent-fig');
+      const wrap = document.getElementById('percent-svg-wrap');
+      const exp = document.getElementById('percent-explain');
+      const dec = (pct / 100).toFixed(2);
+      const g = gcd(pct, 100);
+      const simp = pct === 0 ? `0` : `${pct / g}/${100 / g}`;
+      if (fig) fig.innerHTML = `<em>${pct}</em>%`;
+      if (wrap) wrap.innerHTML = renderHundredGridSvg(pct, `var(--data-3)`, `100-grid showing ${pct} percent shaded`);
+      if (exp) {
+        if (pct === 100) {
+          exp.innerHTML = `<strong>100%</strong> means all 100 out of 100 squares are shaded: <strong>100/100 = 1.00 = 1 whole</strong>.`;
+        } else {
+          exp.innerHTML = `<strong>${pct}%</strong> means ${pct} out of 100 squares: <strong>${pct}/100 = ${simp} = ${dec}</strong>.`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       Interactive Playground State & Renderers
+       ========================================================================= */
+    const playgroundState = {
+      fracMode: 'pie',
+      num: 3,
+      den: 4,
+      gridBrush: 'cell',
+      gridCount: 25
+    };
+
+    let fractionCanvasRegions = [];
+    let gridPaintActive = false;
+    let gridPaintMode = true; // true = fill, false = erase
+    let gridCells = new Array(100).fill(false);
+
+    function initGridCellsFromCount(count) {
+      const clamped = Math.max(0, Math.min(100, count));
+      playgroundState.gridCount = clamped;
+      for (let i = 0; i < 100; i++) {
+        gridCells[i] = i < clamped;
+      }
+    }
+
+    function setFractionMode(mode) {
+      playgroundState.fracMode = mode === 'bar' ? 'bar' : 'pie';
+      const pieBtn = document.getElementById('mode-pie-btn');
+      const barBtn = document.getElementById('mode-bar-btn');
+      if (pieBtn) pieBtn.classList.toggle('active', playgroundState.fracMode === 'pie');
+      if (barBtn) barBtn.classList.toggle('active', playgroundState.fracMode === 'bar');
+      drawFractionCanvas();
+      persistAppState();
+    }
+
+    function stepNumerator(delta) {
+      setFractionValues(playgroundState.num + delta, playgroundState.den);
+    }
+
+    function stepDenominator(delta) {
+      setFractionValues(playgroundState.num, playgroundState.den + delta);
+    }
+
+    function syncNumeratorFromSlider(val) {
+      const n = parseInt(val, 10);
+      if (Number.isNaN(n)) return;
+      playgroundState.num = Math.max(0, Math.min(16, n));
+      updateFractionUI(false, true);
+      persistAppState();
+    }
+
+    function syncDenominatorFromSlider(val) {
+      const d = parseInt(val, 10);
+      if (Number.isNaN(d)) return;
+      playgroundState.den = Math.max(1, Math.min(8, d));
+      const maxNum = Math.min(16, playgroundState.den * 3);
+      if (playgroundState.num > maxNum) playgroundState.num = maxNum;
+      updateFractionUI(true, false);
+      persistAppState();
+    }
+
+    function setFractionValues(n, d) {
+      const den = Math.max(1, Math.min(8, d));
+      const maxNum = Math.min(16, den * 3);
+      const num = Math.max(0, Math.min(maxNum, n));
+      playgroundState.den = den;
+      playgroundState.num = num;
+      updateFractionUI(true, true);
+      persistAppState();
+    }
+
+    function updateFractionUI(updateNumSlider, updateDenSlider) {
+      const num = playgroundState.num;
+      const den = playgroundState.den;
+      const maxNum = Math.min(16, den * 3);
+
+      const numDisplay = document.getElementById('frac-num-display');
+      const denDisplay = document.getElementById('frac-den-display');
+      const numSlider = document.getElementById('frac-num-slider');
+      const denSlider = document.getElementById('frac-den-slider');
+
+      if (numDisplay) numDisplay.textContent = `${num}`;
+      if (denDisplay) denDisplay.textContent = `${den}`;
+      if (numSlider) {
+        numSlider.max = `${maxNum}`;
+        if (updateNumSlider) numSlider.value = `${num}`;
+      }
+      if (denSlider && updateDenSlider) {
+        denSlider.value = `${den}`;
+      }
+
+      const fracValEl = document.getElementById('lab-frac-value');
+      const fracTypeEl = document.getElementById('lab-frac-type');
+      const mixedValEl = document.getElementById('lab-mixed-value');
+      const mixedSubEl = document.getElementById('lab-mixed-sub');
+      const decPctEl = document.getElementById('lab-dec-pct');
+      const pctSubEl = document.getElementById('lab-pct-sub');
+
+      if (fracValEl) fracValEl.textContent = `${num}/${den}`;
+
+      let typeLabel = `Proper Fraction`;
+      if (num === 0) typeLabel = `Zero Parts`;
+      else if (num >= den) typeLabel = `Improper Fraction`;
+      if (fracTypeEl) fracTypeEl.textContent = typeLabel;
+
+      const whole = Math.floor(num / den);
+      const rem = num % den;
+      const g = gcd(num, den);
+      const simpNum = num / g;
+      const simpDen = den / g;
+
+      if (mixedValEl && mixedSubEl) {
+        if (num === 0) {
+          mixedValEl.textContent = `0`;
+          mixedSubEl.textContent = `No parts shaded`;
+        } else if (rem === 0) {
+          mixedValEl.textContent = `${whole}`;
+          mixedSubEl.textContent = `${whole} complete whole${whole > 1 ? 's' : ''}`;
+        } else if (num > den) {
+          const rg = gcd(rem, den);
+          mixedValEl.textContent = `${whole} ${rem / rg}/${den / rg}`;
+          mixedSubEl.textContent = `Mixed number form`;
+        } else {
+          mixedValEl.textContent = `${simpNum}/${simpDen}`;
+          mixedSubEl.textContent = g > 1 ? `Simplified from ${num}/${den}` : `Already simplest form`;
+        }
+      }
+
+      const dec = num / den;
+      const pct = Math.round(dec * 1000) / 10;
+      if (decPctEl) decPctEl.textContent = Number.isInteger(dec) ? `${dec}.0` : `${parseFloat(dec.toFixed(2))}`;
+      if (pctSubEl) pctSubEl.textContent = `${pct}% of 1 whole`;
+
+      drawFractionCanvas();
+    }
+
+    function drawFractionCanvas() {
+      const canvas = document.getElementById('fraction-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
+      const cssW = Math.max(240, Math.floor(rect.width));
+      const cssH = Math.max(260, Math.floor(rect.height));
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const colors = getThemeColors();
+      const num = playgroundState.num;
+      const den = playgroundState.den;
+      const wholes = Math.max(1, Math.ceil(Math.max(1, num) / den));
+      fractionCanvasRegions = [];
+
+      if (playgroundState.fracMode === 'pie') {
+        const padX = 18;
+        const availW = cssW - padX * 2;
+        const maxR = Math.min(82, (availW / wholes - 14) / 2, cssH * 0.36);
+        const totalDrawW = wholes * (maxR * 2) + (wholes - 1) * 16;
+        const startX = (cssW - totalDrawW) / 2 + maxR;
+        const cy = cssH / 2;
+
+        for (let w = 0; w < wholes; w++) {
+          const cx = startX + w * (maxR * 2 + 16);
+          if (den === 1) {
+            const idx = w;
+            const isShaded = idx < num;
+            ctx.beginPath();
+            ctx.arc(cx, cy, maxR, 0, Math.PI * 2);
+            ctx.fillStyle = isShaded ? colors.data1 : colors.surfaceLow;
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = colors.onSurface;
+            ctx.stroke();
+
+            fractionCanvasRegions.push({
+              type: 'circle',
+              cx, cy, r: maxR,
+              index: idx + 1
+            });
+          } else {
+            for (let i = 0; i < den; i++) {
+              const idx = w * den + i;
+              const isShaded = idx < num;
+              const a1 = (i / den) * Math.PI * 2 - Math.PI / 2;
+              const a2 = ((i + 1) / den) * Math.PI * 2 - Math.PI / 2;
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.arc(cx, cy, maxR, a1, a2);
+              ctx.closePath();
+              ctx.fillStyle = isShaded ? colors.data1 : colors.surfaceLow;
+              ctx.fill();
+              ctx.lineWidth = 2.2;
+              ctx.lineJoin = 'round';
+              ctx.strokeStyle = colors.onSurface;
+              ctx.stroke();
+
+              fractionCanvasRegions.push({
+                type: 'wedge',
+                cx, cy, r: maxR, a1, a2,
+                index: idx + 1
+              });
+            }
+          }
+
+          ctx.fillStyle = colors.onSurfaceVariant;
+          ctx.font = `700 12px ${getComputedStyle(document.documentElement).getPropertyValue('--font-label')}`;
+          ctx.textAlign = `center`;
+          ctx.fillText(`Whole ${w + 1}`, cx, cy + maxR + 22);
+        }
+      } else {
+        const barW = Math.min(cssW - 44, 380);
+        const barH = wholes === 1 ? 76 : wholes === 2 ? 58 : 44;
+        const rowGap = 18;
+        const totalH = wholes * barH + (wholes - 1) * rowGap;
+        const startX = (cssW - barW) / 2;
+        const startY = (cssH - totalH) / 2;
+
+        for (let w = 0; w < wholes; w++) {
+          const y = startY + w * (barH + rowGap);
+          const segW = barW / den;
+          for (let i = 0; i < den; i++) {
+            const idx = w * den + i;
+            const isShaded = idx < num;
+            const x = startX + i * segW;
+            ctx.beginPath();
+            ctx.roundRect(x + 1.5, y, segW - 3, barH, 8);
+            ctx.fillStyle = isShaded ? colors.data3 : colors.surfaceLow;
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = colors.onSurface;
+            ctx.stroke();
+
+            fractionCanvasRegions.push({
+              type: 'rect',
+              x: x + 1.5, y, w: segW - 3, h: barH,
+              index: idx + 1
+            });
+          }
+        }
+      }
+    }
+
+    function handleFractionCanvasClick(evt) {
+      const canvas = document.getElementById('fraction-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = evt.clientX - rect.left;
+      const py = evt.clientY - rect.top;
+
+      for (const reg of fractionCanvasRegions) {
+        if (reg.type === 'rect') {
+          if (px >= reg.x && px <= reg.x + reg.w && py >= reg.y && py <= reg.y + reg.h) {
+            const nextNum = reg.index === playgroundState.num ? reg.index - 1 : reg.index;
+            setFractionValues(nextNum, playgroundState.den);
+            return;
+          }
+        } else if (reg.type === 'circle') {
+          const dx = px - reg.cx;
+          const dy = py - reg.cy;
+          if (Math.hypot(dx, dy) <= reg.r) {
+            const nextNum = reg.index === playgroundState.num ? reg.index - 1 : reg.index;
+            setFractionValues(nextNum, playgroundState.den);
+            return;
+          }
+        } else if (reg.type === 'wedge') {
+          const dx = px - reg.cx;
+          const dy = py - reg.cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist <= reg.r) {
+            let ang = Math.atan2(dy, dx);
+            if (ang < -Math.PI / 2) ang += Math.PI * 2;
+            if (ang >= reg.a1 && ang <= reg.a2) {
+              const nextNum = reg.index === playgroundState.num ? reg.index - 1 : reg.index;
+              setFractionValues(nextNum, playgroundState.den);
+              return;
+            }
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       Interactive 10x10 Decimal & Percent Grid Canvas
+       ========================================================================= */
+    function setGridBrush(mode) {
+      playgroundState.gridBrush = mode === 'col' ? 'col' : 'cell';
+      const cellBtn = document.getElementById('brush-cell-btn');
+      const colBtn = document.getElementById('brush-col-btn');
+      if (cellBtn) cellBtn.classList.toggle('active', playgroundState.gridBrush === 'cell');
+      if (colBtn) colBtn.classList.toggle('active', playgroundState.gridBrush === 'col');
+      persistAppState();
+    }
+
+    function syncGridFromSlider(val) {
+      const n = parseInt(val, 10);
+      if (Number.isNaN(n)) return;
+      initGridCellsFromCount(n);
+      updateGridReadouts(false);
+      drawGridCanvas();
+      persistAppState();
+    }
+
+    function setGridCount(count) {
+      initGridCellsFromCount(count);
+      updateGridReadouts(true);
+      drawGridCanvas();
+      persistAppState();
+    }
+
+    function updateGridReadouts(updateSlider) {
+      let count = 0;
+      for (let i = 0; i < 100; i++) {
+        if (gridCells[i]) count++;
+      }
+      playgroundState.gridCount = count;
+
+      const slider = document.getElementById('grid-slider');
+      const countLbl = document.getElementById('grid-count-label');
+      const fracEl = document.getElementById('grid-frac-value');
+      const simpEl = document.getElementById('grid-simp-sub');
+      const decEl = document.getElementById('grid-dec-value');
+      const pvEl = document.getElementById('grid-pv-sub');
+      const pctEl = document.getElementById('grid-pct-value');
+
+      if (slider && updateSlider) slider.value = `${count}`;
+      if (countLbl) countLbl.textContent = `${count} / 100 squares`;
+      if (fracEl) fracEl.textContent = `${count}/100`;
+
+      if (simpEl) {
+        if (count === 0) simpEl.textContent = `Simplified: 0`;
+        else if (count === 100) simpEl.textContent = `Simplified: 1 whole`;
+        else {
+          const g = gcd(count, 100);
+          simpEl.textContent = `Simplified: ${count / g}/${100 / g}`;
+        }
+      }
+
+      const decStr = (count / 100).toFixed(2);
+      const tDigit = Math.floor(count / 10);
+      const hDigit = count % 10;
+      if (decEl) decEl.textContent = decStr;
+      if (pvEl) pvEl.textContent = `${tDigit} tenth${tDigit === 1 ? '' : 's'}, ${hDigit} hundredth${hDigit === 1 ? '' : 's'}`;
+      if (pctEl) pctEl.textContent = `${count}%`;
+    }
+
+    let gridMetrics = { x0: 0, y0: 0, cell: 24, gap: 3 };
+
+    function drawGridCanvas() {
+      const canvas = document.getElementById('grid-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : canvas.getBoundingClientRect();
+      const cssW = Math.max(250, Math.floor(rect.width));
+      const cssH = Math.max(280, Math.floor(rect.height));
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const colors = getThemeColors();
+      const gridSize = Math.min(cssW - 28, cssH - 28, 272);
+      const gap = 3;
+      const cell = (gridSize - gap * 9) / 10;
+      const x0 = (cssW - gridSize) / 2;
+      const y0 = (cssH - gridSize) / 2;
+      gridMetrics = { x0, y0, cell, gap };
+
+      for (let c = 0; c < 10; c++) {
+        for (let r = 0; r < 10; r++) {
+          const idx = c * 10 + r;
+          const x = x0 + c * (cell + gap);
+          const y = y0 + r * (cell + gap);
+          ctx.beginPath();
+          ctx.roundRect(x, y, cell, cell, 4);
+          ctx.fillStyle = gridCells[idx] ? colors.data2 : colors.surfaceLow;
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = gridCells[idx] ? colors.secondary : colors.outlineVariant;
+          ctx.stroke();
+        }
+      }
+    }
+
+    function applyGridPointerAt(clientX, clientY, isStart) {
+      const canvas = document.getElementById('grid-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const { x0, y0, cell, gap } = gridMetrics;
+      const step = cell + gap;
+      const col = Math.floor((px - x0) / step);
+      const row = Math.floor((py - y0) / step);
+      if (col < 0 || col > 9 || row < 0 || row > 9) return;
+
+      if (playgroundState.gridBrush === 'col') {
+        const startIdx = col * 10;
+        let allFilled = true;
+        for (let r = 0; r < 10; r++) {
+          if (!gridCells[startIdx + r]) allFilled = false;
+        }
+        if (isStart) gridPaintMode = !allFilled;
+        for (let r = 0; r < 10; r++) {
+          gridCells[startIdx + r] = gridPaintMode;
+        }
+      } else {
+        const idx = col * 10 + row;
+        if (isStart) gridPaintMode = !gridCells[idx];
+        gridCells[idx] = gridPaintMode;
+      }
+      updateGridReadouts(true);
+      drawGridCanvas();
+    }
+
+    /* =========================================================================
+       Practical Interactive Practice Quiz
+       ========================================================================= */
+    const quizQuestions = [
+      {
+        id: 'q1',
+        topic: `Improper & Mixed Fractions`,
+        prompt: `Look at the shaded fraction bars. Each whole bar is divided into 4 equal parts. Which improper fraction shows the total shaded amount?`,
+        svg: () => renderBarSvg(5, 4, `var(--data-1)`, `Two bars split into fourths, with 5 fourths shaded`),
+        options: [`5/4`, `5/8`, `4/5`, `1/4`],
+        correctIdx: 0,
+        feedbackCorrect: `Spot on! 1 whole bar has 4 fourths plus 1 more fourth = 5/4 (which is also 1 1/4).`,
+        feedbackWrong: `Count the equal parts in ONE whole bar—that is 4, so the denominator stays 4. With 5 shaded parts, the fraction is 5/4.`
+      },
+      {
+        id: 'q2',
+        topic: `Improper to Mixed Conversion`,
+        prompt: `Convert the improper fraction 9/4 into a mixed number.`,
+        svg: null,
+        options: [`1 5/4`, `2 1/4`, `2 3/4`, `3 1/4`],
+        correctIdx: 1,
+        feedbackCorrect: `Great dividing! 9 ÷ 4 = 2 wholes with a remainder of 1, giving 2 1/4.`,
+        feedbackWrong: `Divide the numerator by the denominator: 9 ÷ 4 = 2 wholes (that uses 8/4) with 1/4 left over, so 2 1/4.`
+      },
+      {
+        id: 'q3',
+        topic: `Mixed to Improper Conversion`,
+        prompt: `Maya walked 2 3/5 km to visit her grandmother. How is 2 3/5 written as an improper fraction?`,
+        svg: null,
+        options: [`11/5`, `8/5`, `13/5`, `23/5`],
+        correctIdx: 2,
+        feedbackCorrect: `Nice work! 2 wholes = 2 × 5 = 10 fifths, and 10 + 3 = 13 fifths (13/5).`,
+        feedbackWrong: `Multiply the whole number by the denominator (2 × 5 = 10), then add the numerator (10 + 3 = 13). Keep the denominator 5 to get 13/5.`
+      },
+      {
+        id: 'q4',
+        topic: `Comparing Fractions`,
+        prompt: `In a math test, Pemba scored 3/4 of the total marks and Rahaman scored 4/5 of the total marks. Who scored more, and why?`,
+        svg: () => `
+          <div style="display: grid; gap: 6px; width: 100%; max-width: 220px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--on-surface-variant);">Pemba: 3/4</div>
+            ${renderBarSvg(3, 4, `var(--data-1)`, `Pemba bar 3/4`)}
+            <div style="font-size: 12px; font-weight: 700; color: var(--on-surface-variant);">Rahaman: 4/5</div>
+            ${renderBarSvg(4, 5, `var(--data-2)`, `Rahaman bar 4/5`)}
+          </div>
+        `,
+        options: [
+          `Pemba (3/4), because 4 is smaller than 5`,
+          `Rahaman (4/5), because 16/20 is greater than 15/20`,
+          `They scored the exact same marks`,
+          `Pemba (3/4), because 3 + 4 = 7`
+        ],
+        correctIdx: 1,
+        feedbackCorrect: `Excellent reasoning! Using a common denominator of 20: 3/4 = 15/20 and 4/5 = 16/20, so Rahaman scored more.`,
+        feedbackWrong: `To compare 3/4 and 4/5 fairly, rewrite both out of 20: 3/4 = 15/20 and 4/5 = 16/20. Because 16/20 > 15/20, Rahaman scored more.`
+      },
+      {
+        id: 'q5',
+        topic: `Decimal Tenths`,
+        prompt: `A 1-meter ribbon is cut into 10 equal strips, and 7 strips are painted pink. What decimal shows the painted part?`,
+        svg: () => renderBarSvg(7, 10, `var(--data-1)`, `10 equal strips with 7 shaded`),
+        options: [`0.07`, `7.0`, `0.7`, `1.7`],
+        correctIdx: 2,
+        feedbackCorrect: `Correct! 7 out of 10 equal parts is 7 tenths = 7/10 = 0.7.`,
+        feedbackWrong: `Look at place value: 7 parts out of 10 goes in the tenths place right after the decimal point (0.7). 0.07 would be 7 out of 100.`
+      },
+      {
+        id: 'q6',
+        topic: `Decimal Hundredths`,
+        prompt: `On this 100-square grid, 3 full columns and 6 extra squares are shaded. Which decimal and fraction match the shaded part?`,
+        svg: () => renderHundredGridSvg(36, `var(--data-2)`, `100-grid with 36 squares shaded`),
+        options: [
+          `3.6 and 36/10`,
+          `0.36 and 36/100`,
+          `0.63 and 63/100`,
+          `0.036 and 36/1000`
+        ],
+        correctIdx: 1,
+        feedbackCorrect: `You got it! 3 full columns (3 tenths) + 6 squares (6 hundredths) = 36/100 = 0.36.`,
+        feedbackWrong: `Each full column has 10 squares, so 3 columns + 6 squares = 36 out of 100 squares, which is 36/100 = 0.36.`
+      },
+      {
+        id: 'q7',
+        topic: `Meaning of Percentage`,
+        prompt: `Out of 100 Grade 4 students surveyed, 45 students chose cycling as their favorite sport. What percentage chose cycling?`,
+        svg: null,
+        options: [`4.5%`, `55%`, `45%`, `0.45%`],
+        correctIdx: 2,
+        feedbackCorrect: `Right on! Percent means "out of 100", so 45 out of 100 students is 45%.`,
+        feedbackWrong: `Remember that "%" means out of 100. Since 45 out of 100 students chose cycling, the percentage is 45%.`
+      },
+      {
+        id: 'q8',
+        topic: `Connecting All Three`,
+        prompt: `A juice bottle is 3/4 full. Which choice shows the matching decimal and percentage for 3/4?`,
+        svg: () => renderPieSvg(3, 4, `var(--data-3)`, `Pie showing 3/4 shaded`),
+        options: [
+          `0.34 and 34%`,
+          `0.25 and 25%`,
+          `0.75 and 75%`,
+          `0.70 and 70%`
+        ],
+        correctIdx: 2,
+        feedbackCorrect: `Awesome! Because 1/4 = 0.25 = 25%, three quarters equals 3 × 25% = 75% = 0.75.`,
+        feedbackWrong: `One fourth (1/4) is 25/100 = 0.25 = 25%. Multiply by 3 for 3/4: 75/100 = 0.75 = 75%.`
+      }
+    ];
+
+    let quizAnswers = {}; // { q1: chosenIdx }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-list');
+      if (!container) return;
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      quizQuestions.forEach((q, idx) => {
+        const chosen = quizAnswers[q.id];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === q.correctIdx;
+
+        let optionsHtml = ``;
+        q.options.forEach((optText, optIdx) => {
+          let cls = `quiz-opt`;
+          if (isAnswered) {
+            if (optIdx === q.correctIdx) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          optionsHtml += `
+            <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuizQuestion('${q.id}', ${optIdx})">
+              <span class="quiz-opt-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        const visualHtml = q.svg ? `<div class="quiz-q-visual">${q.svg()}</div>` : ``;
+        const feedbackCls = isAnswered ? `quiz-feedback show ${isCorrect ? 'correct' : 'wrong'}` : `quiz-feedback`;
+        const feedbackText = isAnswered ? (isCorrect ? q.feedbackCorrect : q.feedbackWrong) : ``;
+
+        html += `
+          <article class="quiz-card" id="card-${q.id}">
+            <div class="quiz-q-layout">
+              <div>
+                <span class="kicker">Question ${idx + 1} · ${q.topic}</span>
+                <h3 style="margin-bottom: 0;">${q.prompt}</h3>
+              </div>
+              ${visualHtml}
+            </div>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="${feedbackCls}" role="status" aria-live="polite">
+              <span>${feedbackText}</span>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateQuizProgress();
+    }
+
+    function answerQuizQuestion(qId, optIdx) {
+      if (typeof quizAnswers[qId] === 'number') return;
+      quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistAppState();
+    }
+
+    function updateQuizProgress() {
+      const total = quizQuestions.length;
+      let answered = 0;
+      let score = 0;
+      quizQuestions.forEach((q) => {
+        if (typeof quizAnswers[q.id] === 'number') {
+          answered++;
+          if (quizAnswers[q.id] === q.correctIdx) score++;
+        }
+      });
+
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const ansText = document.getElementById('quiz-answered-text');
+      const heroStatus = document.getElementById('hero-quiz-status');
+      const heroFill = document.getElementById('hero-progress-fill');
+      const banner = document.getElementById('quiz-summary-banner');
+      const summaryTitle = document.getElementById('quiz-summary-title');
+      const summaryMsg = document.getElementById('quiz-summary-msg');
+
+      if (scoreBadge) scoreBadge.textContent = `Score: ${score} / ${total}`;
+      if (ansText) ansText.textContent = `${answered} of ${total} questions answered`;
+      if (heroStatus) heroStatus.textContent = `${answered} / ${total} Answered`;
+      if (heroFill) heroFill.style.width = `${Math.round((answered / total) * 100)}%`;
+
+      if (banner && summaryTitle && summaryMsg) {
+        if (answered === total) {
+          banner.classList.add('show');
+          const pct = Math.round((score / total) * 100);
+          summaryTitle.textContent = score >= 7 ? `Brilliant Mastery (${score}/${total} · ${pct}%)` : `Practice Complete (${score}/${total} · ${pct}%)`;
+          summaryMsg.textContent = score >= 7
+            ? `You connected fractions, decimals, and percentages like a pro!`
+            : `Great effort! Review the feedback cards or experiment with the Canvas Playground and try again.`;
+        } else {
+          banner.classList.remove('show');
+        }
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i> Reset Quiz`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width: 16px; height: 16px;"></i> Reset Quiz`;
+      if (window.lucide) window.lucide.createIcons();
+      quizAnswers = {};
+      renderQuiz();
+      persistAppState();
+    }
+
+    /* =========================================================================
+       State Persistence via Gemini Notebook Shim API
+       ========================================================================= */
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          playground: {
+            fracMode: playgroundState.fracMode,
+            num: playgroundState.num,
+            den: playgroundState.den,
+            gridBrush: playgroundState.gridBrush,
+            gridCount: playgroundState.gridCount,
+            gridCells: gridCells
+          },
+          quizAnswers: quizAnswers
+        });
+      } catch (_err) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.playground) {
+        const p = saved.playground;
+        if (p.fracMode === 'pie' || p.fracMode === 'bar') playgroundState.fracMode = p.fracMode;
+        if (typeof p.den === 'number') playgroundState.den = Math.max(1, Math.min(8, p.den));
+        if (typeof p.num === 'number') playgroundState.num = Math.max(0, Math.min(16, p.num));
+        if (p.gridBrush === 'cell' || p.gridBrush === 'col') playgroundState.gridBrush = p.gridBrush;
+        if (Array.isArray(p.gridCells) && p.gridCells.length === 100) {
+          gridCells = p.gridCells.map(Boolean);
+        } else if (typeof p.gridCount === 'number') {
+          initGridCellsFromCount(p.gridCount);
+        }
+      }
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+        quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    /* =========================================================================
+       Initialization
+       ========================================================================= */
+    async function initApp() {
+      // Default state setup
+      initGridCellsFromCount(25);
+
+      // Load persisted state if available
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (_err) {
+          // Proceed with defaults
+        }
+      }
+
+      // Render initial concept cards
+      selectProperExample(3, 4, null);
+      selectImproperExample(7, 4, null);
+      selectMixedExample(1, 3, 4, null);
+      selectTenthsExample(3, null);
+      selectHundredthsExample(25, null);
+      selectPercentExample(50, null);
+
+      // Sync playground UI & canvases
+      const pieBtn = document.getElementById('mode-pie-btn');
+      const barBtn = document.getElementById('mode-bar-btn');
+      if (pieBtn) pieBtn.classList.toggle('active', playgroundState.fracMode === 'pie');
+      if (barBtn) barBtn.classList.toggle('active', playgroundState.fracMode === 'bar');
+
+      const cellBtn = document.getElementById('brush-cell-btn');
+      const colBtn = document.getElementById('brush-col-btn');
+      if (cellBtn) cellBtn.classList.toggle('active', playgroundState.gridBrush === 'cell');
+      if (colBtn) colBtn.classList.toggle('active', playgroundState.gridBrush === 'col');
+
+      updateFractionUI(true, true);
+      updateGridReadouts(true);
+      drawGridCanvas();
+
+      // Render quiz
+      renderQuiz();
+
+      // Wire canvas interactions
+      const fracCanvas = document.getElementById('fraction-canvas');
+      if (fracCanvas) {
+        fracCanvas.addEventListener('click', handleFractionCanvasClick);
+      }
+
+      const gCanvas = document.getElementById('grid-canvas');
+      if (gCanvas) {
+        gCanvas.addEventListener('pointerdown', (e) => {
+          gridPaintActive = true;
+          gCanvas.setPointerCapture(e.pointerId);
+          applyGridPointerAt(e.clientX, e.clientY, true);
+        });
+        gCanvas.addEventListener('pointermove', (e) => {
+          if (!gridPaintActive) return;
+          applyGridPointerAt(e.clientX, e.clientY, false);
+        });
+        const endGridPaint = () => {
+          if (gridPaintActive) {
+            gridPaintActive = false;
+            persistAppState();
+          }
+        };
+        gCanvas.addEventListener('pointerup', endGridPaint);
+        gCanvas.addEventListener('pointercancel', endGridPaint);
+      }
+
+      // Keep canvases crisp on resize
+      window.addEventListener('resize', () => {
+        drawFractionCanvas();
+        drawGridCanvas();
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
